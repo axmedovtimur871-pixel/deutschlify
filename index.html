@@ -1373,6 +1373,15 @@ button.pc:hover:not(:disabled),.hubc:hover{transform:translateY(-3px)}
 .live-log p{margin:0;line-height:1.5}
 .live-log .live-you b{color:var(--gold-ink)}
 .live-log .live-ai b{color:#a78bfa}
+/* ---------- AI Sprecher entry hero ---------- */
+.talk-hero{max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:8px 0 24px}
+.talk-hero h1{margin:0;font-size:clamp(26px,5vw,34px)}
+.talk-hero-art{display:block;width:100%;max-width:340px;height:200px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.talk-hero-lead{margin:0;max-width:44ch;line-height:1.55}
+.talk-hero-cta{min-height:54px;padding:0 28px;font-size:17px;border-radius:16px}
+.talk-hero-alt{background:none;border:none;color:var(--gold-ink);font:inherit;text-decoration:underline;cursor:pointer;padding:6px}
+.talk-hero-live{width:100%;margin-top:12px;text-align:left}
+.talk-hero-live .live-card{margin-bottom:0}
 /* ---------- Lesson management (admin) and learning path (student) ---------- */
 .lm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 12px}
 .lm-head h3{margin:0}
@@ -4002,18 +4011,32 @@ function talkBubble(P,m){
   return h('div',{class:'msg bot tbot'},...kids);
 }
 
-function vSpeak(tab,pid){
+/* Entry screen: one hero panel and one clear action. Persona picker and exercises are one tap away. */
+function talkHero(){
+  return h('div',{class:'talk-hero'},
+    h('span',{class:'talk-hero-art fart fart-sprecher','aria-hidden':'true'}),
+    h('h1',{text:'AI Sprecher'}),
+    h('p',{class:'tr talk-hero-lead',text:'Nemischa gapiring. AI sizning darajangizni suhbatdan o‘zi aniqlaydi, mavzuni ham siz tanlamaysiz.'}),
+    h('button',{class:'b talk-hero-cta',text:'Suhbatni boshlash',onclick:()=>{store.set('persona',store.get('persona',null)||'friendly');vSpeak('talk')}}),
+    h('button',{class:'talk-hero-alt',text:'Suhbatdosh tanlash',onclick:()=>vSpeak('talk',null,true)}),
+    h('div',{class:'talk-hero-live'},liveCard()));
+}
+
+function vSpeak(tab,pid,pick){
   const root=$('sprecher');if(!root)return;
   talkLeave();
   if(pid)store.set('persona',pid);
   const t=tab||store.get('sptab','talk');store.set('sptab',t);
   root.innerHTML='';
-  root.append(h('div',{class:'segc'+(t==='drill'?' r':''),role:'tablist',style:'max-width:340px;margin-bottom:18px'},
-    h('button',{class:t==='talk'?'on':'',role:'tab',text:'Talk',onclick:()=>vSpeak('talk')}),
-    h('button',{class:t==='drill'?'on':'',role:'tab',text:'Exercises',onclick:()=>vSpeak('drill')})));
-  if(t==='drill'){root.append(h('div',{id:'spk-drill'}));vSprecher();return}
   const P=PERSONA(store.get('persona',null));
-  root.append(P?talkView(P):talkPicker());
+  if(t==='drill'||P||pick){
+    root.append(h('div',{class:'segc'+(t==='drill'?' r':''),role:'tablist',style:'max-width:340px;margin-bottom:18px'},
+      h('button',{class:t==='talk'?'on':'',role:'tab',text:'Talk',onclick:()=>vSpeak('talk')}),
+      h('button',{class:t==='drill'?'on':'',role:'tab',text:'Exercises',onclick:()=>vSpeak('drill')})));
+  }
+  if(t==='drill'){root.append(h('div',{id:'spk-drill'}));vSprecher();return}
+  if(P&&!pick){root.append(talkView(P));return}
+  root.append(pick?talkPicker():talkHero());
 }
 
 function talkPicker(){
@@ -4122,14 +4145,12 @@ function talkView(P){
   const voiceT=tgl('Speak replies',S.voice,on=>{S.voice=on;store.set('talk_voice',on);if(!on)stopSpeech()});
   const autoT=tgl('Listen after reply',S.auto,on=>{S.auto=on;store.set('talk_auto',on)});
   const clearB=h('button',{class:'tgl',text:'Clear chat',onclick:()=>{stopSpeech();S.msgs=[];talkSave(P.id,[]);render()}});
-  const [ls,lw]=sel2('Level',LV6.map(x=>[x,x]),S.level);lw.className='fld lv-pick';
-  ls.onchange=()=>{S.level=ls.value;store.set('slevel',ls.value)};
+  /* No level or topic picker: the tutor works out the learner's level from the conversation itself. */
 
   const head=h('div',{class:'talk-head'},
-    h('button',{class:'b alt',text:'← Partners',onclick:()=>{store.set('persona',null);vSpeak('talk')}}),
+    h('button',{class:'b alt',text:'← Partners',onclick:()=>{store.set('persona',null);vSpeak('talk',null,true)}}),
     h('div',{class:'talk-who c-'+P.color},h('span',{class:'pers-orb'},h('b',{text:P.name.charAt(0)})),
-      h('div',{},h('b',{text:P.name}),h('small',{text:P.tone}))),
-    lw);
+      h('div',{},h('b',{text:P.name}),h('small',{text:P.tone}))));
   const bar=h('div',{class:'talk-bar'},seg,h('div',{class:'talk-tools'},voiceT,autoT,clearB));
   const voiceDock=()=>h('div',{class:'talk-dock'},mic,status,live,
     h('div',{class:'row'},explainB,h('button',{class:'b alt',text:'Type instead',onclick:()=>setMode('text')})),left);
@@ -4179,11 +4200,9 @@ async function liveConnect(level,style,onEvent){
 function liveCard(){
   const card=document.createElement('div');card.className='card live-card';
   const status=document.createElement('p');status.className='live-status tr';status.textContent='Jonli suhbat hali boshlanmagan.';
-  const level=document.createElement('select');level.className='live-in';
-  ['A1','A2','B1','B2','C1','C2'].forEach(l=>level.append(new Option(l,l)));
-  level.value=(store.get('me',null)||{}).profile?.level||'A1';
-  const style=document.createElement('select');style.className='live-in';
-  LIVE_STYLES.forEach(([v,t])=>style.append(new Option(t,v)));
+  /* No level or style pickers: the level comes from the learner's profile (or the tutor finds it out in conversation). */
+  const level={value:(store.get('me',null)||{}).profile?.level||'A1'};
+  const style={value:'friendly'};
   const start=document.createElement('button');start.className='b';start.type='button';start.textContent='Jonli suhbatni boshlash';
   const stop=document.createElement('button');stop.className='b alt';stop.type='button';stop.textContent='To‘xtatish';stop.disabled=true;
   const log=document.createElement('div');log.className='live-log';
@@ -4212,7 +4231,7 @@ function liveCard(){
     }
   };
   stop.onclick=()=>{if(LIVE){LIVE.stop();LIVE=null}status.textContent='Suhbat tugadi.';stop.disabled=true;start.disabled=false};
-  const row=document.createElement('div');row.className='live-row';row.append(level,style,start,stop);
+  const row=document.createElement('div');row.className='live-row';row.append(start,stop);
   card.append(document.createElement('h3'),status,row,log);
   card.querySelector('h3').textContent='Jonli ovozli suhbat';
   return card;
@@ -4222,7 +4241,8 @@ function liveCard(){
 function liveWatch(){
   if(typeof MutationObserver==='undefined'||typeof requestAnimationFrame==='undefined'||!document.body)return;
   const attach=()=>{
-    ['sprecher','lehrer'].forEach(id=>{
+    /* AI Sprecher gets its live card inside the hero panel (talkHero), so only AI Lehrer gets it on top. */
+    ['lehrer'].forEach(id=>{
       const root=document.getElementById(id);
       if(root&&!root.querySelector(':scope > .live-card'))root.prepend(liveCard());
     });
