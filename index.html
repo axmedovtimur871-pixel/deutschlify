@@ -4152,17 +4152,23 @@ async function liveConnect(level,style,onEvent){
   if(!navigator.mediaDevices||!window.RTCPeerConnection)throw new Error('unsupported');
   const mic=await navigator.mediaDevices.getUserMedia({audio:true});
   const pc=new RTCPeerConnection();
-  const audio=new Audio();audio.autoplay=true;
-  pc.ontrack=e=>{audio.srcObject=e.streams[0]};
+  const audio=new Audio();audio.autoplay=true;audio.setAttribute('playsinline','');
+  pc.ontrack=e=>{audio.srcObject=e.streams[0];audio.play().catch(()=>onEvent({type:'client.audio_blocked'}))};
+  pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed'||pc.connectionState==='disconnected')onEvent({type:'client.disconnected'})};
   mic.getTracks().forEach(t=>pc.addTrack(t,mic));
   const dc=pc.createDataChannel('oai-events');
+  dc.onopen=()=>{
+    // Ask the tutor to start: greet in Uzbek, then ask the topic (the learner does not have to speak first).
+    dc.send(JSON.stringify({type:'response.create',response:{instructions:'Salomlash: o‘zbekcha qisqa salom ber, bugun qanday o‘tganini so‘ra va qaysi mavzuda gaplashmoqchi ekanini so‘ra.'}}));
+    onEvent({type:'client.ready'});
+  };
   dc.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}onEvent(m)};
   await pc.setLocalDescription(await pc.createOffer());
   const sdp=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',body:pc.localDescription.sdp,
     headers:{Authorization:'Bearer '+d.value,'Content-Type':'application/sdp'}});
   if(!sdp.ok)throw new Error('sdp '+sdp.status);
   await pc.setRemoteDescription({type:'answer',sdp:await sdp.text()});
-  return {stop(){mic.getTracks().forEach(t=>t.stop());try{pc.close()}catch(e){}}};
+  return {stop(){mic.getTracks().forEach(t=>t.stop());try{dc.close()}catch(e){}try{pc.close()}catch(e){}}};
 }
 
 function liveCard(){
@@ -4177,10 +4183,16 @@ function liveCard(){
   const stop=document.createElement('button');stop.className='b alt';stop.type='button';stop.textContent='To‘xtatish';stop.disabled=true;
   const log=document.createElement('div');log.className='live-log';
   const line=(who,text)=>{const p=document.createElement('p');p.className='live-'+who;const b=document.createElement('b');b.textContent=who==='you'?'Siz: ':'O‘qituvchi: ';p.append(b,document.createTextNode(text));log.append(p);log.scrollTop=log.scrollHeight};
+  const logErr=(msg)=>{console.error('[live]',msg);status.textContent=msg};
   const onEvent=m=>{
+    if(m.type==='client.ready')status.textContent='Ulandi. O‘qituvchi salomlashmoqda…';
+    if(m.type==='client.audio_blocked')logErr('Brauzer ovozni ijro etishga ruxsat bermadi. Sahifani bosing yoki ovoz tugmasini yoqing.');
+    if(m.type==='client.disconnected')logErr('Ulanish uzildi. Qayta boshlang.');
     if(m.type==='conversation.item.input_audio_transcription.completed'&&m.transcript)line('you',m.transcript);
+    if(m.type==='conversation.item.input_audio_transcription.failed')logErr('Ovozingiz matnga aylanmadi. Yana gapiring, aniqroq va sekinroq.');
     if(m.type==='response.output_audio_transcript.done'&&m.transcript)line('ai',m.transcript);
-    if(m.type==='error')status.textContent='Xatolik: '+((m.error&&m.error.message)||'noma’lum');
+    if(m.type==='response.done'&&m.response&&m.response.status==='failed')logErr('O‘qituvchi javob bera olmadi: '+((m.response.status_details&&m.response.status_details.error&&m.response.status_details.error.message)||'noma’lum xato'));
+    if(m.type==='error'){console.error('[live]',m.error);status.textContent='Xatolik: '+((m.error&&m.error.message)||'noma’lum')}
   };
   start.onclick=async()=>{
     start.disabled=true;status.textContent='Ulanmoqda…';
