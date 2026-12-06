@@ -162,8 +162,8 @@ function talkPrompt(level: string, persona: string): string {
     `Speak German at CEFR level ${level}: ${LEVEL_GUIDE[level]}.`,
     PERSONA_GUIDE[persona],
     "reply_de is your German reply: at most two short sentences and under 220 characters. End it with a question that invites the learner to answer.",
-    "corrections: list only real grammar, word-order or word-choice mistakes in the learner's LAST message. Quote the wrong part exactly as written, give the corrected version, and explain briefly in Uzbek (Latin script) in why_uz. Do not correct style preferences. If there are no mistakes, return an empty array.",
-    "uz: leave it an empty string unless the learner asks for an Uzbek explanation. When they ask, explain your previous German reply in simple Uzbek (Latin script) and keep reply_de as a short German follow-up.",
+    "corrections: list only real grammar, word-order or word-choice mistakes in the learner's LAST message. Quote the wrong part exactly as written, give the corrected version, and explain briefly in German in why_uz (the field name is kept for the app; write the explanation in German, simple German for A1 and A2). Do not correct style preferences. If there are no mistakes, return an empty array.",
+    "uz: leave it an empty string unless the learner explicitly asks for an Uzbek explanation or translation. When they ask, explain briefly in Uzbek (Latin script) and keep reply_de as a short German follow-up.",
     "tip_uz: one short, encouraging Uzbek tip for improving, or an empty string.",
     "Stay on learning German and everyday conversation. If asked about something unrelated, say briefly in German that you talk about German, and ask a question.",
   ].join("\n");
