@@ -2165,7 +2165,7 @@ body.as-open{overflow:hidden}
     <button class="hubc" data-go="read"><em>Lesen</em><b>Reading</b><small>Short texts with audio and translation.</small><span class="ic" data-ic="arrow"></span></button>
     <button class="hubc" data-go="listen"><em>Hören</em><b>Listening</b><small>Listen and write what you hear.</small><span class="ic" data-ic="arrow"></span></button>
     <button class="hubc" data-go="speak"><em>Sprechen</em><b>Speaking</b><small>Say a phrase and see what was recognised.</small><span class="ic" data-ic="arrow"></span></button>
-    <button class="hubc" data-go="mock"><em>Prüfung</em><b>Prüfungsvorbereitung</b><small>telc-Niveaus, offizielle Übungstests und Simulation.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" data-go="mock"><em>Prüfung</em><b>Prüfungsvorbereitung</b><small>Offizielle Übungstests und Simulation.</small><span class="ic" data-ic="arrow"></span></button>
     <button class="hubc" disabled><em>Grammatik</em><b>Grammar</b><small>A separate grammar course is not ready yet. Grammar topics are inside the lessons.</small><span class="chip soon">Coming soon</span></button>
   </div>
   <h3 class="sect sm">With your vocabulary</h3>
@@ -3193,46 +3193,50 @@ const EXAM_AVAILABLE=code=>!!examBankFor(code);
 const examSkill=id=>EXAM_SKILLS.find(s=>s.id===id)||null;
 function examOpen(code,skill){openPage('p-exam');vExam(code,skill||null)}
 
-/* Mock Test home: Full Mock first, then the four single skills. */
+/* Single shared Mock Test catalog. Users pick a test, not a level. A level code stays in the data model
+   (EXAM_LEVELS / EXAM_BANK) so level-based grouping can be added later without changing the stored attempts. */
+function examCatalog(){return EXAM_LEVELS.filter(l=>EXAM_AVAILABLE(l.code))}
+
+/* Mock Test home: Full Mock first, then the four single skills, for every test in the catalog. */
 function vMockHub(){
   const hub=document.getElementById('ex-hub');if(!hub)return;
   hub.innerHTML='';
-  hub.append(
+  const tests=examCatalog();
+  if(!tests.length){hub.append(h('div',{class:'card'},h('p',{text:'Hier erscheinen Mock Tests, sobald sie veröffentlicht sind.'})));return}
+  tests.forEach(t=>hub.append(
     h('article',{class:'mk-full'},
       h('span',{class:'mk-tag',text:'Full Mock'}),
-      h('h2',{text:'Die komplette Deutschprüfung – alle vier Fertigkeiten in einer Simulation.'}),
-      h('button',{class:'b',text:'Full Mock starten',onclick:()=>examPick(null)})),
+      h('h2',{text:t.title}),
+      h('p',{class:'tr',text:'Alle vier Fertigkeiten in einer Simulation, in Reihenfolge.'}),
+      h('button',{class:'b',text:'Full Mock starten',onclick:()=>examPick(null,t.code)})),
     h('div',{class:'mk-grid'},...EXAM_SKILLS.map(s=>h('article',{class:'mk-card mk-'+s.id},
       h('h3',{text:s.name}),
       h('p',{text:s.desc}),
-      h('button',{class:'b alt',text:'Einzeltraining',onclick:()=>examPick(s.id)})))));
+      h('button',{class:'b alt',text:'Einzeltraining',onclick:()=>examPick(s.id,t.code)}))))));
 }
 
-/* Level picker for Full Mock (skill null) or a single skill. */
-function examPick(skill){
+/* Starts a test directly (no level step). Full Mock when skill is null, otherwise one skill. */
+function examPick(skill,code){
   openPage('p-exam');
-  const root=$('exam');if(!root)return;
-  const sk=examSkill(skill);
-  root.innerHTML='';
-  root.append(
-    h('button',{class:'b alt',text:'← Mock Test',onclick:()=>nav('mock')}),
-    h('div',{class:'ptitle',style:'margin-top:14px'},h('h1',{text:sk?sk.name+' · Einzeltraining':'Full Mock'}),h('p',{text:'Wählen Sie Ihr Niveau.'})),
-    h('div',{class:'mk-levels'},...EXAM_LEVELS.map(l=>{
-      const on=EXAM_AVAILABLE(l.code);
-      return h('button',{class:'mk-level'+(on?'':' soon'),...(on?{onclick:()=>vExam(l.code,skill)}:{disabled:''})},
-        h('b',{text:l.code}),
-        h('span',{text:on?l.name:'In Vorbereitung'}));
-    })));
+  const t=code?examLevel(code):examCatalog()[0];
+  if(!t||!EXAM_AVAILABLE(t.code)){
+    const root=$('exam');if(!root)return;
+    root.innerHTML='';
+    root.append(h('button',{class:'b alt',text:'← Mock Test',onclick:()=>nav('mock')}),
+      h('div',{class:'ptitle',style:'margin-top:14px'},h('h1',{text:'Mock Test'}),h('p',{text:'Derzeit ist kein Mock Test verfügbar.'})));
+    return;
+  }
+  vExam(t.code,skill);
 }
 
 /* Rules and order for one level. Starting here creates or resumes the attempt. */
 function vExam(code,skill){
   const root=$('exam');if(!root)return;
   const L=examLevel(code);
-  if(!L)return examPick(skill||null);
+  if(!L)return examPick(skill||null,null);
   const sk=examSkill(skill);
   root.innerHTML='';
-  const back=h('button',{class:'b alt',text:'← Niveaus',onclick:()=>examPick(skill||null)});
+  const back=h('button',{class:'b alt',text:'← Mock Test',onclick:()=>nav('mock')});
   if(!EXAM_AVAILABLE(L.code)){
     root.append(back,h('div',{class:'ptitle',style:'margin-top:14px'},h('h1',{text:L.name}),h('p',{text:'Die Aufgaben für dieses Niveau sind noch in Vorbereitung.'})),
       h('div',{class:'card'},h('p',{text:'Dieses Niveau wird freigeschaltet, sobald die Übungsaufgaben fertig sind. Bis dahin können Sie A1 üben.'})));
