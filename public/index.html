@@ -1722,6 +1722,10 @@ body.as-open{overflow:hidden}
 :root[data-theme="light"] .emp-no-results{background-image:url(assets/empty-states/dk-empty-no-results-light.svg)}
 :root[data-theme="light"] .emp-no-lessons{background-image:url(assets/empty-states/dk-empty-no-lessons-light.svg)}
 
+/* Google sign-in and account deletion */
+.gslot{display:grid;gap:10px;margin-top:10px}
+.gdiv{text-align:center;color:var(--muted);font-size:13px}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -8955,7 +8959,8 @@ function vAuth(mode,next){
     if(!emailOk(em))return note(msg,'Enter your email first, then press this link.',1);
     try{await sendPasswordReset(em);note(msg,'If this email has an account, a reset link has been sent to it.')}catch(e){note(msg,'Something went wrong. Please try again.',1)}
   }});
-  const form=h('form',{novalidate:'',onsubmit:e=>{e.preventDefault();go()}},reg?N.w:null,E.w,P.w,reg?P2.w:null,btn,reg?null:forgot,msg);
+  const gslot=h('div',{class:'gslot'});googleSlot(gslot);
+  const form=h('form',{novalidate:'',onsubmit:e=>{e.preventDefault();go()}},reg?N.w:null,E.w,P.w,reg?P2.w:null,btn,reg?null:forgot,gslot,msg);
   r.append(h('div',{class:'auth'},side,h('div',{class:'auth-main'},h('div',{class:'auth-box vin'},
     h('h1',{},reg?'Create your ':'Welcome ',h('span',{class:'serif',text:reg?'account.':'back.'})),
     h('p',{text:reg?'Set up your personal space for learning German.':'Log in to continue with your vocabulary.'}),
@@ -8965,6 +8970,44 @@ function vAuth(mode,next){
     h('button',{class:'linkb',type:'button',text:'← Back to home',onclick:()=>{if(next==='admin'){location.hash='#admin';chkAdmin()}else nav('home')}})))));
   (reg?N:E).i.focus();
 }
+
+
+/* Google sign-in (Supabase Auth, OAuth). The button appears only when the provider is enabled in Supabase,
+   so nothing is shown that does not work. After Google returns, Supabase puts the tokens in the URL fragment. */
+let GOOGLE_ON=null;
+async function googleEnabled(){
+  if(GOOGLE_ON!==null)return GOOGLE_ON;
+  try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});const d=await r.json();GOOGLE_ON=!!(d.external&&d.external.google)}
+  catch(e){GOOGLE_ON=false}
+  return GOOGLE_ON;
+}
+function googleSlot(slot){
+  googleEnabled().then(on=>{
+    if(!on||!slot.isConnected)return;
+    slot.append(
+      h('div',{class:'gdiv',text:'or'}),
+      h('button',{class:'b alt lg',type:'button',text:'Continue with Google',onclick:()=>{
+        location.href=SB_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);
+      }}));
+  });
+}
+async function oauthReturn(){
+  const q=new URLSearchParams(location.hash.replace(/^#/,''));
+  const at=q.get('access_token');
+  if(!at)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  try{
+    const r=await fetch(SB_URL+'/auth/v1/user',{headers:{apikey:SB_KEY,Authorization:'Bearer '+at}});
+    const u=await r.json();
+    if(!r.ok||!u.id)throw new Error('user');
+    cloud.set({access_token:at,refresh_token:q.get('refresh_token'),expires_in:parseInt(q.get('expires_in')||'3600',10),user:u});
+    await loadMe();
+    renderAuth();
+    toast('Signed in with Google.');
+    nav('home');
+  }catch(e){toast('Google sign-in did not complete. Please try again.')}
+}
+window.addEventListener('load',()=>{try{oauthReturn()}catch(e){}});
 function aGate(){
   const r=adm(),u=curUser();
   r.append(h('div',{class:'row'},back('Saytga qaytish',()=>{location.hash='';openPage('home')})),
@@ -9023,6 +9066,7 @@ function badges(c){
 /*DASH_END*/
 /* --- UI helpers: icons, toast, modal, count-up --- */
 const IC={
+  mock:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v2.5H9z"/><path d="M9 11.5h6M9 15.5h3"/><path d="M14.2 15.3l1.6 1.6 3-3.2"/>',
   overview:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
   home:'<path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.5 21v-6h5v6"/>',
   vocab:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9 8h6"/>',
@@ -9386,6 +9430,34 @@ D.profile=(u,box)=>{
       ...goals.map((g,i)=>h('div',{class:'act'},h('span',{class:'dot t',text:String(i+3)}),h('span',{text:g.type==='level'&&g.target?'Reach level '+g.target:g.label})))));
 };
 
+/* Account deletion (Google Play requirement). Calls public.delete_my_account(), which removes only the signed-in user. */
+function dangerCard(){
+  const pmsg=h('div',{class:'res','aria-live':'polite'});
+  const inp=h('input',{type:'text',autocomplete:'off',autocapitalize:'characters',placeholder:'DELETE',style:'max-width:220px'});
+  const btn=h('button',{class:'b alt',type:'button',text:'Delete my account',style:'color:var(--red)'});
+  btn.disabled=true;
+  inp.addEventListener('input',()=>{btn.disabled=inp.value.trim()!=='DELETE'});
+  btn.onclick=async()=>{
+    btn.classList.add('busy');
+    try{
+      const tk=await cloud.token();if(!tk)throw new Error('signin');
+      const r=await fetch(SB_URL+'/rest/v1/rpc/delete_my_account',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tk},body:'{}'});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok){
+        const staff=String(d.message||'').indexOf('staff_account')>=0;
+        note(pmsg,staff?'Admin or reviewer accounts cannot be deleted here. Contact the administrator.':'Could not delete the account. Check your connection and try again.',1);
+        return;
+      }
+      cloud.signOut();store.set('session',null);
+      toast('Your account has been deleted.');
+      location.hash='';renderAuth();openPage('home');
+    }catch(e){note(pmsg,'Could not delete the account. Check your connection and try again.',1)}
+    finally{btn.classList.remove('busy')}
+  };
+  return h('div',{class:'card'},h('h3',{text:'Delete account'}),
+    h('p',{class:'tr',style:'margin-top:0',text:'This permanently deletes your account, learning progress, vocabulary, test results, writing, payment history and subscription. It cannot be undone. Type DELETE to confirm.'}),
+    h('div',{class:'row'},inp,btn),pmsg);
+}
 D.settings=(u,box)=>{
   const P=prefs(),msg=h('div',{class:'res'}),pmsg=h('div',{class:'res','aria-live':'polite'});
   const [th,thw]=sel2('Theme',[['dark','Dark'],['light','Light']],P.theme==='light'?'light':'dark'),[lg,lgw]=sel2('Default translation language',[['uz','Uzbek'],['en','English'],['ru','Russian']],P.lang),[ul,ulw]=sel2('Interface language',[['en','English'],['uz','O‘zbekcha']],lang());
@@ -9407,6 +9479,7 @@ D.settings=(u,box)=>{
     h('div',{class:'card'},h('h3',{text:'Reminders'}),h('label',{class:'chk',for:'rm'},rm,' Show a daily reminder on my overview'),h('p',{class:'tr',text:'The reminder appears inside DEUTSCH KOMPASS. No push notifications are sent.'})),
     h('div',{class:'card'},h('h3',{text:'Profile'}),h('div',{class:'row'},h('button',{class:'b alt',text:'Edit profile',onclick:()=>editProfile(u)}),h('button',{class:'b alt',text:'Learning goals',onclick:()=>renderProfile('goals')}))),
     h('div',{class:'card'},h('h3',{text:'Password'}),c0w,h('div',{class:'two'},c1w,c2w),pb,pmsg),
+    dangerCard(),
     h('div',{class:'card'},h('h3',{text:'Account'}),h('p',{class:'tr',style:'margin-top:0',text:'Your account is stored on the server and works on every device. Vocabulary and test results are still saved in this browser.'}),
       h('div',{class:'row'},isAdmin()?h('button',{class:'b alt',text:'Admin panel',onclick:()=>nav('admin')}):null,h('button',{class:'b alt',text:'Sign out',onclick:()=>nav('logout')}))));
 };
@@ -9532,11 +9605,11 @@ addEventListener('hashchange',chkAdmin);chkAdmin();
 (()=>{
 const MAIN=[['home','Home'],['teacher','AI Lehrer'],['speak','AI Sprecher'],['lessons','Lessons'],['vocab','My Vocabulary'],['learn','Exercises'],['stats','My results'],['profile','Profile']];
 const MORE=[['assess','Shaxsiy xarita'],['flash','Flashcards'],['translate','Translator'],['settings','Settings']];
-const BAR=[['home','Home'],['teacher','Lehrer'],['speak','Sprecher'],['lessons','Darslar'],['profile','Profile']];
-const TITLE={exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
-const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'learn',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
+const BAR=[['home','Home'],['teacher','Lehrer'],['speak','Sprecher'],['mock','Mock Test'],['profile','Profile']];
+const TITLE={mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
 const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
-const PK={'p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'learn','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin'};
+const PK={'p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin'};
 const TAB={overview:'home',tests:'stats',goals:'stats',ach:'stats'};
 const KEEP=new Set(['vocab','learn','stats','flash','home','profile','lessons']);
 const body=document.body,q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
