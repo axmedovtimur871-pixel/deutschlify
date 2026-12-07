@@ -1244,6 +1244,25 @@ button.pc:hover:not(:disabled),.hubc:hover{transform:translateY(-3px)}
 .lvl-note{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line-2)}
 .lvl-note p{margin:0 0 6px}
 .lvl-admin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+
+/* Mock Test home */
+.mk-full{padding:28px;border-radius:var(--r-l);background:linear-gradient(135deg,var(--card),var(--bg-2));border:1px solid var(--gold);margin-bottom:18px;display:grid;gap:12px;justify-items:start}
+.mk-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+.mk-full h2{margin:0;font-size:clamp(1.15rem,3.6vw,1.5rem);line-height:1.35;font-weight:700}
+.mk-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:640px){.mk-grid{grid-template-columns:1fr 1fr}}
+.mk-card{padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.mk-card h3{margin:0;font-size:1.05rem}
+.mk-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+.mk-levels{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:640px){.mk-levels{grid-template-columns:repeat(3,1fr)}}
+.mk-level{display:grid;gap:4px;text-align:left;padding:16px;min-height:64px;border-radius:var(--r);background:var(--card);border:1px solid var(--line-2);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+.mk-level:hover{border-color:var(--gold);transform:translateY(-1px)}
+.mk-level b{font-size:1.15rem}
+.mk-level span{color:var(--muted);font-size:.88rem}
+.mk-level.soon{opacity:.5;cursor:not-allowed;transform:none;border-color:var(--line)}
+.mk-steps{margin:0;padding-left:20px;display:grid;gap:8px}
+.mk-steps span{color:var(--muted)}
 /* ---------- A1 course ---------- */
 .course-card{display:grid;gap:10px;margin-top:14px}
 .course-card h3{margin:0}
@@ -2170,19 +2189,8 @@ body.as-open{overflow:hidden}
 </div></div>
 
 <div class="page" id="p-mock"><div class="wrap">
-  <section class="ex-hero">
-    <span class="kicker">Prüfungsvorbereitung</span>
-    <h1>Bereit für deine Prüfung?</h1>
-    <p class="grad-sub">Zeig, was du kannst.</p>
-    <p class="ex-desc">Bereite dich realistisch auf deine Deutschprüfung vor. Trainiere alle Prüfungsteile, arbeite unter Zeitdruck und analysiere deine Ergebnisse.</p>
-    <button class="b ex-cta" data-go="exam">Prüfungssimulation starten →</button>
-  </section>
-  <h3 class="sect sm">Prüfungsniveaus</h3>
+  <div class="ptitle"><h1>Mock Test</h1><p>Full Mock oder Einzeltraining: Lesen, Hören, Schreiben, Sprechen.</p></div>
   <div id="ex-hub"></div>
-  <h3 class="sect sm">Materialien (telc.net)</h3>
-  <div id="ex-lib"></div>
-  <h3 class="sect sm">Grammatik-Schnelltest · DEUTSCH KOMPASS</h3>
-  <div class="card"><div id="mbox"></div></div>
 </div></div>
 <div class="page" id="p-exam"><div class="wrap narrow"><div id="exam"></div></div></div>
 
@@ -3141,88 +3149,88 @@ const examTab=(head,rows)=>h('div',{class:'ex-tw'},h('table',{class:'ex-table'},
   h('thead',{},h('tr',{},...head.map(x=>h('th',{},tn(x))))),
   h('tbody',{},...rows.map(r=>h('tr',{},...r.map(c=>h('td',{},tn(c))))))));
 
-/* Level cards: on the Prüfungsvorbereitung page and on the exam picker */
-function examHub(root){
-  root.innerHTML='';
-  root.append(h('div',{class:'exb-row'},...[['lesen','Lesen'],['hoeren','Hören'],['schreiben','Schreiben'],['sprechen','Sprechen']].map(([k,t])=>h('span',{class:'exb exb-'+k,role:'img','aria-label':t},h('b',{class:'exb-t',text:t})))));
-  root.append(h('div',{class:'ex-grid'},...EXAM_LEVELS.map(l=>{
-    const parts=l.written.length+l.oral.length;
-    return h('article',{class:'ex-card'},
-      h('div',{class:'ex-top'},h('span',{class:'ex-lv',text:l.code}),h('small',{text:'Verified '+EXAM_VERIFIED})),
-      h('h3',{text:l.name}),
-      h('p',{class:'tr',text:'Format: schriftlich und mündlich · '+parts+' Prüfungsteile'}),
-      h('ul',{class:'ex-list'},
-        ...l.written.map(s=>h('li',{},h('b',{text:s[0]}),h('span',{text:' · '+s[1]+' · '+s[2]}))),
-        ...l.oral.map(s=>h('li',{},h('b',{text:s[0]}),h('span',{text:' · '+s[1]+' · '+s[2]+' · '+s[3]})))),
-      h('div',{class:'ex-mat',text:'Übungstest und Audio: bepul, telc.net da'}),
-      h('div',{class:'row',style:'margin-top:auto'},
-        h('button',{class:'b',text:'Start',onclick:()=>nav('exam',l.code)})))})));
+/* Mock Test: Full Mock (all four skills in order) and Einzeltraining (one skill). Practice tasks currently exist for A1;
+   the other levels are shown as "in preparation" and cannot be started, so nothing fake is offered. */
+const EXAM_AVAILABLE=code=>!!examBankFor(code);
+const examSkill=id=>EXAM_SKILLS.find(s=>s.id===id)||null;
+function examOpen(code,skill){openPage('p-exam');vExam(code,skill||null)}
+
+/* Mock Test home: Full Mock first, then the four single skills. */
+function vMockHub(){
+  const hub=document.getElementById('ex-hub');if(!hub)return;
+  hub.innerHTML='';
+  hub.append(
+    h('article',{class:'mk-full'},
+      h('span',{class:'mk-tag',text:'Full Mock'}),
+      h('h2',{text:'Die komplette Deutschprüfung – alle vier Fertigkeiten in einer Simulation.'}),
+      h('button',{class:'b',text:'Full Mock starten',onclick:()=>examPick(null)})),
+    h('div',{class:'mk-grid'},...EXAM_SKILLS.map(s=>h('article',{class:'mk-card mk-'+s.id},
+      h('h3',{text:s.name}),
+      h('p',{text:s.desc}),
+      h('button',{class:'b alt',text:'Einzeltraining',onclick:()=>examPick(s.id)})))));
 }
 
-/* Resource library: official sources only, with the verification date */
-function examLibrary(root){
-  const rows=EXAM_LEVELS.map(l=>[l.code,l.name+' — Übungstest 1',
-    h('a',{href:l.page,target:'_blank',rel:'noopener'},tn('telc.net-Seite')),
-    h('a',{href:l.zip,target:'_blank',rel:'noopener'},tn('ZIP yuklash')),
-    tn('Bepul (rasmiy sahifada)'),tn('Audio: Übungstest bilan birga'),tn(EXAM_VERIFIED)]);
-  root.append(h('div',{class:'ex-tw'},h('table',{class:'ex-table ex-lib'},
-    h('thead',{},h('tr',{},...['Daraja','Material','Rasmiy manba','Yuklab olish','Bepul / pullik','Audio','Oxirgi tekshiruv'].map(x=>h('th',{},tn(x))))),
-    h('tbody',{},...rows.map(r=>h('tr',{},...r.map(c=>c instanceof Node?h('td',{},c):h('td',{},tn(c)))))))),
-    h('p',{class:'tr small',text:'Materiallar telc.net ning o‘z sahifalaridan ochiladi. DEUTSCH KOMPASS telc materialini nusxalamaydi va saqlamaydi. DEUTSCH KOMPASS telc’ning rasmiy hamkori emas.'}));
-}
-
-/* The exam module: rules and confirmation. Tasks are added in the next stage. */
-function vExam(code){
+/* Level picker for Full Mock (skill null) or a single skill. */
+function examPick(skill){
+  openPage('p-exam');
   const root=$('exam');if(!root)return;
-  if(!code){
-    root.innerHTML='';
-    root.append(h('button',{class:'b alt',text:'← Prüfungsvorbereitung',onclick:()=>nav('mock')}),
-      h('div',{class:'ptitle',style:'margin-top:14px'},h('h1',{text:'Prüfungssimulation'}),h('p',{text:'Wählen Sie das Prüfungsniveau. Format und Zeiten stammen von der offiziellen telc-Seite.'})),
-      h('div',{id:'ex-picker'}));
-    examHub($('ex-picker'));
+  const sk=examSkill(skill);
+  root.innerHTML='';
+  root.append(
+    h('button',{class:'b alt',text:'← Mock Test',onclick:()=>nav('mock')}),
+    h('div',{class:'ptitle',style:'margin-top:14px'},h('h1',{text:sk?sk.name+' · Einzeltraining':'Full Mock'}),h('p',{text:'Wählen Sie Ihr Niveau.'})),
+    h('div',{class:'mk-levels'},...EXAM_LEVELS.map(l=>{
+      const on=EXAM_AVAILABLE(l.code);
+      return h('button',{class:'mk-level'+(on?'':' soon'),...(on?{onclick:()=>vExam(l.code,skill)}:{disabled:''})},
+        h('b',{text:l.code}),
+        h('span',{text:on?l.name:'In Vorbereitung'}));
+    })));
+}
+
+/* Rules and order for one level. Starting here creates or resumes the attempt. */
+function vExam(code,skill){
+  const root=$('exam');if(!root)return;
+  const L=examLevel(code);
+  if(!L)return examPick(skill||null);
+  const sk=examSkill(skill);
+  root.innerHTML='';
+  const back=h('button',{class:'b alt',text:'← Niveaus',onclick:()=>examPick(skill||null)});
+  if(!EXAM_AVAILABLE(L.code)){
+    root.append(back,h('div',{class:'ptitle',style:'margin-top:14px'},h('h1',{text:L.name}),h('p',{text:'Die Aufgaben für dieses Niveau sind noch in Vorbereitung.'})),
+      h('div',{class:'card'},h('p',{text:'Dieses Niveau wird freigeschaltet, sobald die Übungsaufgaben fertig sind. Bis dahin können Sie A1 üben.'})));
     return;
   }
-  const L=examLevel(code)||EXAM_LEVELS[0];
+  const bank=examSkillBank(L.code,sk?sk.id:null);
   const c1=h('input',{type:'checkbox',id:'ex-c1'}),c2=h('input',{type:'checkbox',id:'ex-c2'});
   const go=h('button',{class:'b',disabled:'',text:'Simulation starten'});
   const sync=()=>{if(c1.checked&&c2.checked)go.removeAttribute('disabled');else go.setAttribute('disabled','')};
   c1.onchange=sync;c2.onchange=sync;
-  go.onclick=()=>{if(!(c1.checked&&c2.checked))return;examStart(L)};
-  root.innerHTML='';
+  go.onclick=()=>{if(c1.checked&&c2.checked)examStart(L,{skill:sk?sk.id:null})};
+  const hasSpeak=bank.sections.some(s=>s.id==='sprechen');
   root.append(
-    h('button',{class:'b alt',text:'← Niveaus',onclick:()=>nav('exam')}),
-    h('div',{class:'ptitle',style:'margin-top:14px'},h('h1',{text:L.name}),h('p',{text:'Format, Zeiten und Regeln sind aus der offiziellen telc-Seite übernommen.'})),
-    h('div',{class:'card ex-rules'},
-      h('div',{class:'k',text:'Schriftliche Prüfung'}),examTab(['Teil','Anzahl','Dauer'],L.written.map(s=>[s[0],s[1],s[2]])),
-      h('div',{class:'k',style:'margin-top:16px',text:'Mündliche Prüfung'}),examTab(['Teil','Anzahl','Dauer','Teilnehmende','Vorbereitung'],L.oral),
-      h('div',{class:'k',style:'margin-top:16px',text:'Regeln der Simulation'}),
+    back,
+    h('div',{class:'ptitle',style:'margin-top:14px'},h('h1',{text:(sk?sk.name+' · Einzeltraining':'Full Mock')+' · '+L.name}),h('p',{text:'Ablauf und Zeiten vor dem Start.'})),
+    h('div',{class:'card'},h('div',{class:'k',text:'Ablauf'}),
+      h('ol',{class:'mk-steps'},...bank.sections.map(s=>h('li',{},h('b',{text:s.name}),h('span',{text:' · '+s.minutes+' Min. · '+s.items.length+' Aufgaben'}))))),
+    h('div',{class:'card ex-rules'},h('div',{class:'k',text:'Regeln'}),
       h('ul',{class:'ex-list'},
-        h('li',{},tn('Die Zeit läuft ab dem Start. Sie kann nicht angehalten werden.')),
-        h('li',{},tn('Antworten werden automatisch gespeichert.')),
+        h('li',{},tn('Die Zeit jedes Abschnitts läuft ab seinem Start und kann nicht angehalten werden.')),
+        sk?null:h('li',{},tn('Abgeschlossene Abschnitte können nicht noch einmal geöffnet werden.')),
+        h('li',{},tn('Antworten werden automatisch gespeichert. Nach dem Neuladen der Seite geht es an derselben Stelle weiter.')),
+        h('li',{},tn('Läuft die Zeit ab, wird der Abschnitt gesperrt und der nächste beginnt.')),
+        hasSpeak?h('li',{},tn('Für Sprechen wird das Mikrofon benötigt.')):null,
         h('li',{},tn('Diese Simulation ist ein Übungsgerät. Sie ist keine offizielle telc-Prüfung und liefert kein offizielles Ergebnis.')))),
     h('div',{class:'card'},
       h('label',{class:'chk'},c1,tn(' Ich habe die Regeln gelesen.')),
       h('label',{class:'chk'},c2,tn(' Ich verstehe, dass der Timer ab dem Start läuft.')),
-      h('div',{class:'row'},go),
-      h('p',{class:'tr small',text:'Die Simulation mit eigenen Übungsaufgaben wird im nächsten Bauschritt freigeschaltet. Bis dahin können Sie den offiziellen Übungstest bei telc herunterladen.'}),
-      h('div',{class:'row'},h('a',{class:'b alt',href:L.zip,target:'_blank',rel:'noopener',text:'Offiziellen Übungstest öffnen (telc.net)'}),
-        h('a',{class:'b alt',href:L.page,target:'_blank',rel:'noopener',text:'telc-Seite'}))));
+      h('div',{class:'row'},go)));
+  /* Lesen practice also keeps the existing grammar quick test (Sprachbausteine-style gap filling). */
+  if(sk&&sk.id==='lesen'){
+    const qb=h('div',{class:'mk-quick'});
+    root.append(h('div',{class:'card'},h('div',{class:'k',text:'Schnelltest · Sprachbausteine'}),qb));
+    mi=0;ms=0;if(typeof mockShow==='function')mockShow(qb);
+  }
   root.scrollIntoView&&root.scrollIntoView({block:'start'});
-}
-/* The Prüfungsvorbereitung page: level cards and the resource library. */
-function vMockHub(){
-  const hub=document.getElementById('ex-hub'),lib=document.getElementById('ex-lib');
-  if(hub)examHub(hub);
-  if(lib){lib.innerHTML='';examLibrary(lib)}
-}
-
-/* Placeholder reached only after both confirmations; it does not start a timer until tasks exist. */
-function examConfirmed(L){
-  const root=$('exam');if(!root)return;
-  root.innerHTML='';
-  root.append(h('div',{class:'card'},h('div',{class:'k',text:'Bestätigt'}),
-    h('p',{text:'Die Prüfungssimulation für '+L.name+' ist bestätigt. Die Aufgaben sind noch nicht freigeschaltet, deshalb startet der Timer hier noch nicht.'}),
-    h('div',{class:'row'},h('button',{class:'b alt',text:'← Zurück',onclick:()=>vExam(L.code)}))));
 }
 
 /* ---------- Prüfungssimulation: the examination interface ----------
@@ -3259,6 +3267,27 @@ const EXAM_BANK={
 };
 
 const examBankFor=code=>EXAM_BANK[code]||null;
+/* Four skill sections for the Mock Test. Lesen and Schreiben come from the same bank section and are split here.
+   Times are DEUTSCH KOMPASS practice timings (A1 total 45 min for Lesen and Schreiben, as in the official format). */
+const EXAM_ORDER=['lesen','hoeren','schreiben','sprechen'];
+const EXAM_SKILLS=[
+  {id:'lesen',name:'Lesen',desc:'Texte lesen und Fragen beantworten.'},
+  {id:'hoeren',name:'Hören',desc:'Audio hören und Fragen beantworten.'},
+  {id:'schreiben',name:'Schreiben',desc:'Kurze Texte schreiben, mit KI-Feedback.'},
+  {id:'sprechen',name:'Sprechen',desc:'Sprechen mit dem Mikrofon, mit KI-Feedback.'}
+];
+function examSkillBank(code,skill){
+  const base=EXAM_BANK[code];if(!base)return null;
+  const find=id=>base.sections.find(s=>s.id===id);
+  const lesen=find('lesen').items;
+  const secs={
+    lesen:{id:'lesen',name:'Lesen',minutes:25,items:lesen.filter(it=>it.type!=='write')},
+    hoeren:{id:'hoeren',name:'Hören',minutes:20,items:find('hoeren').items},
+    schreiben:{id:'schreiben',name:'Schreiben',minutes:20,items:lesen.filter(it=>it.type==='write')},
+    sprechen:{id:'sprechen',name:'Sprechen',minutes:15,items:find('sprechen').items}
+  };
+  return {sections:(skill?[skill]:EXAM_ORDER).map(id=>secs[id])};
+}
 const examNorm=s=>String(s||'').toLowerCase().replace(/[.,!?;:„“"‘’']/g,'').replace(/\s+/g,' ').trim();
 const examWords=s=>String(s||'').trim().split(/\s+/).filter(Boolean).length;
 const examFmt=sec=>{const m=Math.floor(sec/60),s=Math.max(0,sec%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
@@ -3301,32 +3330,55 @@ const examCorrect=item=>{
 };
 
 /* ---- entry: from the level picker (after the rules and both confirmations) ---- */
-async function examStart(L){
+async function examStart(L,opts){
+  opts=opts||{};
   const root=$('exam');if(!root)return;
-  const bank=examBankFor(L.code);
+  const bank=examSkillBank(L.code,opts.skill||null);
   if(!bank){
     root.innerHTML='';
     root.append(h('div',{class:'card'},h('div',{class:'k',text:'Noch nicht verfügbar'}),
-      h('p',{text:'Die Simulation mit Übungsaufgaben ist für '+L.name+' noch nicht fertig. Sie können den offiziellen Übungstest bei telc ausprobieren.'}),
-      h('div',{class:'row'},h('a',{class:'b alt',href:L.zip,target:'_blank',rel:'noopener',text:'Offiziellen Übungstest öffnen (telc.net)'}),h('button',{class:'b alt',text:'← Zurück',onclick:()=>vExam(L.code)}))));
+      h('p',{text:'Die Aufgaben für '+L.name+' sind noch in Vorbereitung.'}),
+      h('div',{class:'row'},h('button',{class:'b alt',text:'← Zurück',onclick:()=>vExam(L.code,opts.skill||null)}))));
     return;
   }
   if(!cloud.get()){
     root.innerHTML='';
-    root.append(h('div',{class:'ptitle',style:'margin-top:0'},h('h1',{text:'Prüfungssimulation'}),h('p',{text:'Melden Sie sich an. Ihre Antworten und Ergebnisse werden in Ihrem Konto gespeichert.'})),cloudCard(()=>examStart(L)));
+    root.append(h('div',{class:'ptitle',style:'margin-top:0'},h('h1',{text:'Prüfungssimulation'}),h('p',{text:'Melden Sie sich an. Ihre Antworten und Ergebnisse werden in Ihrem Konto gespeichert.'})),cloudCard(()=>examStart(L,opts)));
     return;
   }
+  const mode=opts.skill?'skill':'full';
+  const lvl=L.code.replace('·','');
   root.innerHTML='';
-  root.append(h('div',{class:'card'},h('div',{class:'k',text:'Wird vorbereitet…'}),h('p',{text:'Der Versuch wird angelegt. Der Timer startet erst mit dem ersten Abschnitt.'})));
+  root.append(h('div',{class:'card'},h('div',{class:'k',text:'Wird vorbereitet…'}),h('p',{text:'Der Versuch wird geladen. Der Timer startet erst mit dem jeweiligen Abschnitt.'})));
   try{
     const uid=examUid((await cloud.token())||'');
+    // Resume an unfinished attempt of the same level, mode and skill (after a reload or on another visit).
+    const open=(await sbRest('GET','exam_attempts?select=*&user_id=eq.'+uid+'&level=eq.'+lvl+'&mode=eq.'+mode+'&status=eq.in_progress&order=started_at.desc&limit=5'))||[];
+    const row=open.find(r=>(r.skill||null)===(opts.skill||null));
+    if(row){
+      const saved=(await sbRest('GET','exam_answers?select=item_id,answer&attempt_id=eq.'+row.id))||[];
+      const answers={};saved.forEach(r=>{answers[r.item_id]=r.answer});
+      const dl=row.deadlines||{},ends=dl.ends||{},done=dl.done||{};
+      const now=Date.now();
+      const S={L,level:L,bank,uid,mode,skill:opts.skill||null,attemptId:row.id,cur:0,idx:0,answers,dirty:{},locked:{},expired:{},secEnd:{},started:new Date(row.started_at).getTime()||Date.now(),saveState:'saved'};
+      bank.sections.forEach((_,i)=>{
+        if(ends[i]!==undefined)S.secEnd[i]=Number(ends[i]);
+        const over=S.secEnd[i]!==undefined&&S.secEnd[i]<=now;
+        if(done[i]||over){S.locked[i]=true;if(over&&!done[i])S.expired[i]=true}
+      });
+      const first=bank.sections.findIndex((_,i)=>!S.locked[i]);
+      if(first<0){examSubmit(S);return}
+      S.cur=first;
+      examRender(S);
+      return;
+    }
     const total=bank.sections.reduce((a,s)=>a+s.minutes*60,0);
-    const row=(await sbRest('POST','exam_attempts',{user_id:uid,level:L.code.replace('·',''),status:'in_progress',time_limit_s:total}))[0];
-    const S={L,level:L,bank,uid,attemptId:row.id,cur:0,idx:0,answers:{},dirty:{},locked:{},secEnd:{},started:Date.now(),saveState:'saved'};
+    const created=(await sbRest('POST','exam_attempts',{user_id:uid,level:lvl,status:'in_progress',time_limit_s:total,mode,skill:opts.skill||null,deadlines:{}}))[0];
+    const S={L,level:L,bank,uid,mode,skill:opts.skill||null,attemptId:created.id,cur:0,idx:0,answers:{},dirty:{},locked:{},expired:{},secEnd:{},started:Date.now(),saveState:'saved'};
     examRender(S);
   }catch(e){
     root.innerHTML='';
-    root.append(h('div',{class:'card'},h('div',{class:'k',text:'Fehler'}),h('p',{text:e.message==='signin'?'Bitte melden Sie sich erneut an.':'Der Versuch konnte nicht angelegt werden. Prüfen Sie Ihre Verbindung.'}),h('button',{class:'b alt',text:'← Zurück',onclick:()=>vExam(L.code)})));
+    root.append(h('div',{class:'card'},h('div',{class:'k',text:'Fehler'}),h('p',{text:e.message==='signin'?'Bitte melden Sie sich erneut an.':'Der Versuch konnte nicht geladen werden. Prüfen Sie Ihre Verbindung.'}),h('button',{class:'b alt',text:'← Zurück',onclick:()=>vExam(L.code,opts.skill||null)})));
   }
 }
 
@@ -3345,41 +3397,55 @@ async function examSave(S){
 /* ---- the screen ---- */
 function examUi(S){const el=document.getElementById('ex-save');if(!el)return;el.textContent=S.saveState==='saved'?'Gespeichert':S.saveState==='pending'?'Speichern…':'Speichern fehlgeschlagen — erneut versucht';
   const bar=document.getElementById('ex-prog');if(bar){const all=S.bank.sections.flatMap(s=>s.items);const done=all.filter(it=>examAnswered(S,it)).length;bar.style.width=Math.round(done/all.length*100)+'%'}}
-function examGoSection(S,i){
-  if(!S.secEnd[i]&&!S.locked[i])S.secEnd[i]=Date.now()+S.bank.sections[i].minutes*60000;
-  S.cur=i;S.idx=0;examRender(S);
+/* Saves section deadlines and finished sections so a reload resumes with the correct remaining time. */
+function examPersist(S){
+  if(!S.attemptId)return;
+  const done={};Object.keys(S.locked).forEach(k=>{if(S.locked[k])done[k]=true});
+  sbRest('PATCH','exam_attempts?id=eq.'+S.attemptId,{deadlines:{ends:S.secEnd,done}},{Prefer:'return=minimal'}).catch(()=>{});
+}
+/* Sections are taken in order: the next one opens only after the current one is finished or its time is up. */
+function examGoSection(S,i){S.cur=i;S.idx=0;examRender(S)}
+function examFinishSection(S){
+  S.locked[S.cur]=true;examStopTimer();examPersist(S);
+  examGoSection(S,S.cur+1);
 }
 function examRender(S){
   const root=$('exam');if(!root)return;
   examStopTimer();
   const sec=S.bank.sections[S.cur];
-  if(!S.secEnd[S.cur]&&!S.locked[S.cur]){S.secEnd[S.cur]=Date.now()+sec.minutes*60000}
+  if(!S.secEnd[S.cur]&&!S.locked[S.cur]){S.secEnd[S.cur]=Date.now()+sec.minutes*60000;examPersist(S)}
   const locked=!!S.locked[S.cur];
+  const expired=!!S.expired[S.cur];
+  const last=S.cur===S.bank.sections.length-1;
   const item=sec.items[S.idx];
+  const tabOk=i=>i===S.cur||(i===S.cur+1&&S.locked[S.cur]);
   root.innerHTML='';
   const timer=h('div',{class:'ex-timer',id:'ex-timer',text:''});
   root.append(
     h('div',{class:'ex-sim-head'},
-      h('div',{},h('small',{class:'muted',text:'telc Deutsch '+S.level.code+' · Simulation'}),h('div',{class:'ex-sec',text:sec.name})),
+      h('div',{},h('small',{class:'muted',text:(S.mode==='full'?'Full Mock':'Einzeltraining')+' · telc Deutsch '+S.level.code+' · Simulation'}),h('div',{class:'ex-sec',text:sec.name})),
       timer,
       h('small',{id:'ex-save',class:'muted'})),
     h('div',{class:'ex-bar'},h('i',{id:'ex-prog',style:'width:0%'})),
-    h('div',{class:'segc',role:'tablist'},...S.bank.sections.map((s,i)=>h('button',{class:i===S.cur?'on':'',text:s.name,onclick:()=>examGoSection(S,i)}))),
+    h('div',{class:'segc',role:'tablist'},...S.bank.sections.map((s,i)=>h('button',{class:(i===S.cur?'on':''),text:s.name,...(tabOk(i)?{}:{disabled:''}),onclick:()=>{if(tabOk(i)&&i!==S.cur)examGoSection(S,i)}}))),
     h('div',{class:'ex-sim'},
       h('nav',{class:'ex-nav',"aria-label":'Aufgaben'},...sec.items.map((it,k)=>h('button',{class:(k===S.idx?'cur ':'')+(examAnswered(S,it)?'done':''),text:String(k+1),onclick:()=>{S.idx=k;examRender(S)}}))),
       h('div',{class:'ex-main card'},
-        locked?h('div',{class:'ex-lock',text:'Die Zeit für diesen Abschnitt ist abgelaufen. Die Antworten sind gesperrt.'}):null,
+        locked?h('div',{class:'ex-lock',text:expired?'Die Zeit für diesen Abschnitt ist abgelaufen. Die Antworten sind gesperrt.':'Dieser Abschnitt ist abgeschlossen. Die Antworten sind gesperrt.'}):null,
         item?examItem(S,item,locked):h('p',{text:'Keine Aufgaben.'}),
         h('div',{class:'row ex-foot'},
           h('button',{class:'b alt',text:'← Zurück',...(S.idx===0?{disabled:''}:{}),onclick:()=>{S.idx=Math.max(0,S.idx-1);examRender(S)}}),
           h('button',{class:'b alt',text:'Weiter →',...(S.idx>=sec.items.length-1?{disabled:''}:{}),onclick:()=>{S.idx=Math.min(sec.items.length-1,S.idx+1);examRender(S)}}),
+          (!locked&&!last)?h('button',{class:'b alt',text:'Abschnitt abschließen',onclick:()=>examFinishSection(S)}):null,
           h('button',{class:'b',text:'Prüfung abgeben',onclick:()=>examConfirmSubmit(S)})))));
   examUi(S);
   const tick=()=>{
     const left=Math.max(0,Math.round((S.secEnd[S.cur]-Date.now())/1000));
     const t=document.getElementById('ex-timer');if(t)t.textContent=examFmt(left);
-    if(left<=0&&!S.locked[S.cur]){S.locked[S.cur]=true;examStopTimer();
-      if(S.cur<S.bank.sections.length-1&&!S.locked[S.cur+1])examGoSection(S,S.cur+1);else examRender(S);return}
+    if(left<=0&&!S.locked[S.cur]){
+      S.locked[S.cur]=true;S.expired[S.cur]=true;examStopTimer();examPersist(S);
+      if(!last)examGoSection(S,S.cur+1);else examSubmit(S);
+    }
   };
   tick();EXAM_TIMER=setInterval(tick,1000);
 }
@@ -3541,7 +3607,7 @@ async function examShowResult(attemptId,level,justSubmitted){
       h('div',{class:'card'},h('div',{class:'k',text:'Schreiben und Sprechen · KI-Praxisfeedback'}),
         h('p',{class:'muted',text:'Das ist eine Schätzung zur Übung, kein offizielles telc-Ergebnis.'}),
         ...Object.entries(items).filter(([id,x])=>x.type==='write'||x.type==='speak').map(([id,x])=>examAiBlock(id,x))),
-      h('div',{class:'row'},h('button',{class:'b',text:'Neue Prüfung',onclick:()=>vExam(S_LEVEL_CODE(level))}),h('button',{class:'b alt',text:'Verlauf',onclick:()=>examHistory()})));
+      h('div',{class:'row'},h('button',{class:'b',text:'Neue Prüfung',onclick:()=>nav('mock')}),h('button',{class:'b alt',text:'Verlauf',onclick:()=>examHistory()})));
   }catch(e){
     root.append(h('div',{class:'card'},h('p',{text:e.message==='signin'?'Bitte melden Sie sich erneut an.':'Das Ergebnis konnte nicht geladen werden.'})));
   }
@@ -5000,13 +5066,13 @@ const mq=[
  ['Danke! – ___',['Bitte','Hallo','Tschüss'],0]
 ];
 let mi=0,ms=0;
-function mockShow(){
-  const box=$('mbox');box.innerHTML='';
+function mockShow(box){
+  box=box||$('mbox');if(!box)return;box.innerHTML='';
   if(mi>=mq.length){
     store.set('best',Math.max(store.get('best',0),ms));
     const h=document.createElement('h3');h.textContent=T('Result: '+ms+' / '+mq.length);
     const b=document.createElement('button');b.className='b';b.textContent=T('Start again');
-    b.onclick=()=>{mi=0;ms=0;mockShow()};
+    b.onclick=()=>{mi=0;ms=0;mockShow(box)};
     box.append(h,b);return;
   }
   const [q,o,a]=mq[mi];
@@ -5016,7 +5082,7 @@ function mockShow(){
     b.onclick=()=>{
       box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===a)x.classList.add('right')});
       if(k===a)ms++;else b.classList.add('wrong');
-      setTimeout(()=>{mi++;mockShow()},900);
+      setTimeout(()=>{mi++;mockShow(box)},900);
     };
     box.appendChild(b);
   });
