@@ -1504,6 +1504,35 @@ body.as-open{overflow:hidden}
 .as-opts .as-opt{animation:asIn .42s var(--ease) both}
 .as-opts .as-opt:nth-child(2){animation-delay:.06s}.as-opts .as-opt:nth-child(3){animation-delay:.12s}.as-opts .as-opt:nth-child(4){animation-delay:.18s}.as-opts .as-opt:nth-child(5){animation-delay:.24s}.as-opts .as-opt:nth-child(6){animation-delay:.3s}.as-opts .as-opt:nth-child(7){animation-delay:.36s}.as-opts .as-opt:nth-child(8){animation-delay:.42s}
 @media (prefers-reduced-motion:reduce){.as-vis img,.as-opts .as-opt{animation:none!important}}
+
+/* ---- Your next chapter hero ---- */
+.hv{position:relative;flex:0 0 auto;overflow:hidden;padding:26px 20px 22px;border-radius:var(--r-l);background:radial-gradient(120% 90% at 85% 0%,#2a2f8f 0%,#131c4f 45%,#0a1030 100%);border:1px solid rgba(143,166,255,.28);box-shadow:0 26px 60px -30px rgba(91,63,201,.8);animation:hvIn .9s var(--ease) both}
+.hv-glow{position:absolute;width:260px;height:260px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(231,185,74,.28),rgba(231,185,74,0) 65%);pointer-events:none;animation:hvPulse 5s ease-in-out infinite}
+.hv>*:not(.hv-glow){position:relative}
+.hv-kicker{margin:0 0 10px;font-size:11px;letter-spacing:.22em;color:#e7b94a;font-weight:600}
+.hv-title{margin:0;font-size:clamp(24px,7vw,32px);line-height:1.12;letter-spacing:-.01em;color:#fff;font-weight:800;text-wrap:balance}
+.hv-sub{margin:12px 0 0;font-size:15px;line-height:1.55;color:#b9c4ec;max-width:36ch}
+.hv-art{margin:18px -6px 4px}
+.hv-svg{display:block;width:100%;height:auto;overflow:visible}
+.hv-path{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:hvDraw 1.8s .3s var(--ease) forwards}
+.hv-path-glow{fill:none;stroke:#7c5cff;stroke-width:10;stroke-linecap:round;opacity:.28;filter:url(#hvGlow);stroke-dasharray:600;stroke-dashoffset:600;animation:hvDraw 1.8s .3s var(--ease) forwards}
+.hv-node{opacity:0;animation:hvPop .5s var(--ease) forwards}
+.hv-dot{fill:#c9d3ff}
+.hv-start{fill:none;stroke:#c9d3ff;stroke-width:2}
+.hv-goal{fill:#e7b94a;filter:url(#hvGlow)}
+.hv-halo{fill:rgba(231,185,74,.18);transform-box:fill-box;transform-origin:center;animation:hvBreathe 2.6s ease-in-out infinite}
+.hv-t{fill:#9fb0e6;font-size:12px;font-weight:600}
+.hv-tl{fill:#ffe39a;font-size:14px;font-weight:800}
+.hv-spark{fill:#fff;opacity:0}
+.hv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hv-chips span{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:700}
+.hv-chips small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0e6;font-weight:600}
+@keyframes hvIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hvPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes hvDraw{to{stroke-dashoffset:0}}
+@keyframes hvPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hvBreathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.35);opacity:.35}}
+@media (prefers-reduced-motion:reduce){.hv,.hv-glow,.hv-path,.hv-path-glow,.hv-node,.hv-halo{animation:none!important}.hv-path,.hv-path-glow{stroke-dashoffset:0}.hv-node{opacity:1}}
 /* ---------- Lucky Wheel ---------- */
 .wh-wrap{position:relative;width:min(340px,86vw);margin:4px auto 0}
 .wh-wheel{width:100%;filter:drop-shadow(0 18px 40px rgba(46,79,209,.35))}
@@ -4800,6 +4829,43 @@ function buildPlan(minutes,focus){
   return raw.map((r,i)=>({title:r.it.title,minutes:alloc[i]*5,feat:r.it.feat})).filter(p=>p.minutes>0);
 }
 
+/* Premium "YOUR NEXT CHAPTER" hero. Built only from the answers stored in the result. */
+const AS_GOAL_LABEL={study:'Germaniyada o‘qish',work:'Germaniyada ishlash',ausbildung:'Ausbildung',goethe:'Goethe imtihoni',telc:'TELC imtihoni',travel:'Sayohat',personal:'Shaxsiy rivojlanish',other:'Boshqa'};
+const AS_HERO_HEAD={study:'Kelajagingiz uchun yangi imkoniyatlar.',work:'Germaniyada ishlash sari yangi bosqich.',ausbildung:'Kasbingiz sari yangi bosqich.',goethe:'Sertifikatingiz sari yangi bosqich.',telc:'TELC sertifikati sari yangi bosqich.',travel:'Nemis tilida erkin sayohat qilish sari yo‘l.'};
+function asHeroSvg(r){
+  const LV=AS_LV;
+  const from=Math.max(0,r.curIdx),to=Math.max(from+1,r.tgtIdx);
+  const lv=LV.slice(from,to+1);
+  const n=lv.length,W=340,H=150;
+  const pts=lv.map((l,i)=>{const t=n>1?i/(n-1):1;return {l,x:28+t*(W-56),y:112-t*72+8*Math.sin(t*Math.PI*2)}});
+  let d='M'+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1);
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mx=(a.x+b.x)/2;d+=' C'+mx.toFixed(1)+' '+a.y.toFixed(1)+' '+mx.toFixed(1)+' '+b.y.toFixed(1)+' '+b.x.toFixed(1)+' '+b.y.toFixed(1)}
+  const last=pts[pts.length-1];
+  const nodes=pts.map((p,i)=>{
+    const isLast=i===pts.length-1,isFirst=i===0;
+    return '<g class="hv-node" style="animation-delay:'+(0.5+i*0.18).toFixed(2)+'s">'+
+      (isLast?'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="18" class="hv-halo"/>':'')+
+      '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(isLast?8:6)+'" class="'+(isLast?'hv-goal':(isFirst?'hv-start':'hv-dot'))+'"/>'+
+      '<text x="'+p.x.toFixed(1)+'" y="'+(p.y+(isLast?-18:24)).toFixed(1)+'" text-anchor="middle" class="'+(isLast?'hv-tl':'hv-t')+'">'+asEsc(p.l)+'</text></g>'}).join('');
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="hv-svg" aria-hidden="true" focusable="false">'+
+    '<defs><linearGradient id="hvLine" x1="0" x2="1"><stop offset="0" stop-color="#8fa6ff"/><stop offset=".7" stop-color="#7c5cff"/><stop offset="1" stop-color="#e7b94a"/></linearGradient>'+
+    '<filter id="hvGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+    '<path d="'+d+'" class="hv-path-glow"/><path d="'+d+'" class="hv-path" stroke="url(#hvLine)"/>'+nodes+
+    '<circle cx="'+last.x.toFixed(1)+'" cy="'+last.y.toFixed(1)+'" r="2" class="hv-spark"/></svg>';
+}
+function asHero(r){
+  const head=AS_HERO_HEAD[r.goal]||(r.tgt+' — BU SIZNING KEYINGI MANZILINGIZ.');
+  const goalLbl=AS_GOAL_LABEL[r.goal]||'Shaxsiy rivojlanish';
+  return '<section class="hv" aria-label="Your next chapter">'+
+    '<div class="hv-glow" aria-hidden="true"></div>'+
+    '<p class="hv-kicker">YOUR PERSONAL JOURNEY</p>'+
+    '<h2 class="hv-title">'+asEsc(head)+'</h2>'+
+    '<p class="hv-sub">Sizning maqsadingiz aniq. Endi unga olib boradigan shaxsiy yo‘lingiz ham tayyor.</p>'+
+    '<div class="hv-art">'+asHeroSvg(r)+'</div>'+
+    '<div class="hv-chips"><span><small>Daraja</small>'+asEsc(r.cur)+' → '+asEsc(r.tgt)+'</span><span><small>Yo‘nalish</small>'+asEsc(goalLbl)+'</span></div>'+
+    '</section>';
+}
+
 function asResult(r,unsaved){
   AS.view='result';AS.result=r;
   asProgress(100);
@@ -4819,7 +4885,7 @@ function asResult(r,unsaved){
     '<div class="as-score">'+ring(r.score)+'<div><small>Personal Learning Score</small><b>'+r.score+'</b><span>Tayyorlik indeksi: vaqt, odat va maqsadning mosligi. Imtihon natijasini kafolatlamaydi.</span></div></div>'+
     '<div class="as-card"><div><small>Hozirgi daraja'+(r.unknown?' (taxminiy)':'')+'</small><b>'+asEsc(r.cur)+'</b></div><span class="as-arrow">→</span><div><small>Maqsad</small><b>'+asEsc(r.tgt)+'</b></div></div>'+
     '<div class="as-facts"><div><small>Asosiy to‘siq</small><b>'+asEsc(r.obstacle)+'</b></div><div><small>Ustuvor ko‘nikmalar</small><b>'+asEsc(focusTxt)+'</b></div></div>'+
-    (r.deadlineWarn?'<p class="as-warn">'+asEsc(r.deadlineWarn)+'</p>':'')+
+    asHero(r)+
     '<h3 class="as-sec">Shaxsiy yo‘l xaritasi</h3>'+
     '<div class="as-road"><span class="as-start">START</span><ol class="as-stages">'+stages+'</ol></div>'+
     '<h3 class="as-sec">Kunlik reja · '+r.minutes+' daqiqa</h3>'+
