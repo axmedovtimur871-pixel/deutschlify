@@ -50,9 +50,20 @@ const BOARD_SCHEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["say", "heading", "kind", "lines", "items"],
+        required: ["say", "heading", "kind", "lines", "items", "check"],
         properties: {
           say: { type: "string" },
+          check: {
+            type: "object",
+            additionalProperties: false,
+            required: ["prompt", "options", "correct", "explain"],
+            properties: {
+              prompt: { type: "string" },
+              options: { type: "array", items: { type: "string" } },
+              correct: { type: "integer" },
+              explain: { type: "string" },
+            },
+          },
           heading: { type: "string" },
           kind: { type: "string", enum: ["rule", "examples", "compare", "warning"] },
           lines: {
@@ -195,6 +206,7 @@ function boardPrompt(level: string): string {
     "For each step: `say` is what you tell the learner in Uzbek (Latin script), one or two friendly sentences. `heading` is a short title for the board block. `lines` are one to four board lines: `de` holds the German form, pattern or example sentence (for instance \"spielen → gespielt\" or \"Ich habe Fußball gespielt.\"), `uz` holds its Uzbek meaning or a very short note, and may be empty.",
     "`kind` is \"rule\" for a rule or pattern, \"examples\" for example sentences, \"compare\" for two things set side by side, and \"warning\" for a typical mistake learners make.",
     "Include one \"warning\" step when the topic has a well-known trap.",
+    "Every step ends with `check`, a quick question that makes the learner use what the step just showed. `check.prompt` is in Uzbek and names the German point (for instance: \"Qaysi artikl to‘g‘ri?\"). `check.options` are exactly three short German answers. `check.correct` is the index (0, 1 or 2) of the right answer. The two wrong options should be typical learner mistakes. `check.explain` is one short Uzbek sentence with the reason.",
     "Finish with `question`: `prompt` asks in Uzbek for one short German answer that checks the lesson, `answers` lists every spelling you would accept, and `explain` gives the reason in Uzbek.",
     "Every German form and example must be correct standard German. If you are unsure about a detail, leave it out rather than guess.",
     "`items` is what is drawn on the board for a step, 0 to 4 items per step. Use `rule` to highlight a grammar rule (de = the rule, uz = its explanation); `example` for a German sentence (de) with its Uzbek translation (uz); `table` for a table with `header` (column titles) and `rows` (each row has `cells`), for instance the articles der, die, das with their nouns; `conjugation` for a verb table (header: ich, du, er/sie/es, wir, ihr, sie/Sie); `arrow` for how parts connect (de = the pattern, for instance \"Subjekt → Verb → Objekt\", uz = what it means); `note` for a short Uzbek remark (uz). Fill only the fields an item uses and leave the others as an empty string or empty array.",
@@ -206,6 +218,14 @@ function boardPrompt(level: string): string {
 const BOARD_KINDS = ["rule", "examples", "compare", "warning"];
 const ITEM_TYPES = ["rule", "example", "table", "conjugation", "arrow", "note"];
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.trim().slice(0, n) : "");
+// A step question is kept only when it is complete: prompt, three options and a valid index. Otherwise null.
+function cleanCheck(c: any) {
+  if (!c || typeof c !== "object") return null;
+  const options = (Array.isArray(c.options) ? c.options : []).map((o: unknown) => clip(o, 120)).filter(Boolean);
+  const correct = Number(c.correct);
+  if (!clip(c.prompt, 200) || options.length !== 3 || !Number.isInteger(correct) || correct < 0 || correct > 2) return null;
+  return { prompt: clip(c.prompt, 200), options, correct, explain: clip(c.explain, 300) };
+}
 // Keeps only well-formed visual items; anything malformed is dropped rather than shown half-drawn.
 function cleanItem(x: any) {
   if (!x || !ITEM_TYPES.includes(x.type)) return null;
@@ -224,6 +244,7 @@ function cleanBoard(b: any) {
     kind: BOARD_KINDS.includes(s?.kind) ? s.kind : "rule",
     lines: (Array.isArray(s?.lines) ? s.lines : []).slice(0, 4).map((l: any) => ({ de: clip(l?.de, 200), uz: clip(l?.uz, 200) })).filter((l: any) => l.de),
     items: (Array.isArray(s?.items) ? s.items : []).slice(0, 6).map(cleanItem).filter(Boolean),
+    check: cleanCheck(s?.check),
   })).filter((s: any) => s.heading && (s.lines.length || s.items.length));
   const q = b.question || {};
   return {
