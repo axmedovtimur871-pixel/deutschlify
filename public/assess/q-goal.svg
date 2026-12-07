@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 480" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#0a1030"/><stop offset=".55" stop-color="#1d3aa8"/><stop offset="1" stop-color="#5b3fc9"/>
+ </linearGradient>
+ <radialGradient id="glow" cx="0.5" cy="0.4" r=".6">
+  <stop offset="0" stop-color="#8fa6ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fa6ff" stop-opacity="0"/>
+ </radialGradient>
+ <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity=".10"/></pattern>
+</defs>
+<rect width="780" height="480" fill="url(#bg)"/>
+<rect width="780" height="480" fill="url(#dots)"/>
+<circle cx="390.0" cy="192.0" r="429.00000000000006" fill="url(#glow)"/>
+
+<circle cx="390" cy="240" r="128" fill-opacity=".14" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="390" cy="240" rx="56" ry="128" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262,240 H518 M280,180 H500 M280,300 H500" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M610,120 V330" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M610,122 H700 L672,150 L700,178 H610" fill="#f2c14e"/>
+<path d="M120,380 l0,-70 l56,-30 l56,30 v70 M184,380 v-60 M200,310 v70" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

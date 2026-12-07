@@ -1495,6 +1495,15 @@ body.as-open{overflow:hidden}
 .as-tiers span{color:var(--muted);font-size:14px;line-height:1.5}
 .as-stage .as-cta{width:100%}
 @media (prefers-reduced-motion:reduce){.as-in,.as-stage-i,.as-reflect,.as-orb,.as-spin,.as-dots i{animation:none!important}.as-prog i,.as-ring .fg{transition:none}}
+
+/* Question visuals: one per question, fade in, text and options follow */
+.as-vis{position:relative;flex:0 0 auto;height:240px;border-radius:var(--r-l);overflow:hidden;background:linear-gradient(135deg,#0a1030,#1d3aa8 55%,#5b3fc9);margin-bottom:6px;box-shadow:0 18px 40px -22px rgba(29,58,168,.7)}
+.as-vis img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 50%;animation:asVis .7s var(--ease) both}
+.as-vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,48,.05) 35%,rgba(10,16,48,.55));pointer-events:none}
+@keyframes asVis{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.as-opts .as-opt{animation:asIn .42s var(--ease) both}
+.as-opts .as-opt:nth-child(2){animation-delay:.06s}.as-opts .as-opt:nth-child(3){animation-delay:.12s}.as-opts .as-opt:nth-child(4){animation-delay:.18s}.as-opts .as-opt:nth-child(5){animation-delay:.24s}.as-opts .as-opt:nth-child(6){animation-delay:.3s}.as-opts .as-opt:nth-child(7){animation-delay:.36s}.as-opts .as-opt:nth-child(8){animation-delay:.42s}
+@media (prefers-reduced-motion:reduce){.as-vis img,.as-opts .as-opt{animation:none!important}}
 /* ---------- Lucky Wheel ---------- */
 .wh-wrap{position:relative;width:min(340px,86vw);margin:4px auto 0}
 .wh-wheel{width:100%;filter:drop-shadow(0 18px 40px rgba(46,79,209,.35))}
@@ -4620,7 +4629,11 @@ function asReturning(row){
   st.querySelector('[data-as="redo"]').onclick=()=>{AS.id=row.id;AS.answers=row.answers||{};AS.step=0;AS.status='in_progress';AS.view='q';asQuestion()};
 }
 
+const AS_VIS_IDS=['goal','level','target','deadline','exam','examdate','weak','speak_problem','minutes','style','topics','past','stopped','tutor','outcome','habit','time_of_day','name'];
+let AS_VIS_READY=false;
+function asPreloadVisuals(){if(AS_VIS_READY)return;AS_VIS_READY=true;AS_VIS_IDS.forEach(id=>{const i=new Image();i.decoding='async';i.src='assess/q-'+id+'.svg'})}
 function asQuestion(){
+  asPreloadVisuals();
   const list=asVisible();AS.list=list;
   if(AS.step>=list.length)return asFinish();
   const q=list[AS.step];
@@ -4641,8 +4654,10 @@ function asQuestion(){
     body='<input class="as-in-text" type="text" maxlength="60" placeholder="'+asEsc(q.placeholder||'')+'" value="'+asEsc(cur||'')+'" aria-label="'+asEsc(q.q)+'">';
   }
   const needNext=q.type!=='single';
+  /* Each question has its own visual (public/assess/q-<id>.svg); it fades in and the text follows. */
+  const vis='<div class="as-vis"><img src="assess/q-'+q.id+'.svg" alt="" decoding="async" fetchpriority="high"></div>';
   const st=asStage(
-    '<p class="as-kicker">'+(AS.step+1)+' / '+list.length+'</p>'+
+    vis+'<p class="as-kicker">'+(AS.step+1)+' / '+list.length+'</p>'+
     '<h2 class="as-q">'+asEsc(q.q)+'</h2>'+body+
     '<p class="as-reflect" aria-live="polite"></p>'+
     '<div class="as-row">'+
