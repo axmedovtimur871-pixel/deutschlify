@@ -181,10 +181,13 @@ body.sb-open #scrim{opacity:1;pointer-events:auto}
 body.app #topnav{display:none}body.app #appbar{display:flex}
 
 /* Bottom bar (signed-in, mobile) */
-#bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
-#bar button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;min-height:52px;border:0;background:none;color:var(--muted);font-size:.68rem;font-weight:600;cursor:pointer;transition:color .2s}
-#bar button .ic{transition:transform .3s var(--ease-s)}
-#bar button.on{color:var(--ink)}#bar button.on .ic{transform:translateY(-2px)}
+/* Bottom bar: fixed to the bottom of the visible viewport. --bar-lift is set by shell.js from visualViewport,
+   so the bar stays on the visible edge while Safari's toolbar shows/hides. Opaque, no backdrop blur (blur + fixed
+   causes repaint jitter on iOS), no transform transitions, so icons never move. */
+#bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;transform:translate3d(0,calc(-1 * var(--bar-lift,0px)),0);-webkit-transform:translate3d(0,calc(-1 * var(--bar-lift,0px)),0);backface-visibility:hidden;-webkit-backface-visibility:hidden;overscroll-behavior:contain}
+#bar button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 0 5px;min-height:52px;border:0;background:none;color:var(--muted);font-size:.68rem;font-weight:600;line-height:1.1;cursor:pointer;transition:color .2s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#bar button .ic{width:22px;height:22px}
+#bar button.on{color:var(--ink)}
 #bar button::before{content:"";position:absolute;top:-6px;left:50%;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--gold);transform:translateX(-50%) scaleX(0);transition:transform .3s var(--ease)}
 #bar button.on::before{transform:translateX(-50%) scaleX(1)}
 
@@ -790,6 +793,65 @@ button.wb-ex:hover .wb-de{color:var(--gold-ink)}
 .legal p,.legal li{color:var(--ink-2);line-height:1.7;font-size:.97rem}
 .legal ul{padding-left:20px;margin:6px 0 10px}
 .legal a{color:var(--gold-ink);text-underline-offset:3px;word-break:break-word}
+
+/* ---------- AI Lehrer layout (teacher, whiteboard, one input bar) ---------- */
+.lt-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 20px;flex-wrap:wrap;margin:0 0 20px}
+.lt-head h1{font-size:clamp(1.7rem,3.6vw,2.3rem)}
+.lt-sub{margin:6px 0 0;color:var(--muted)}
+.lt-chips{display:flex;gap:8px;flex-wrap:wrap}
+.lt-chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card);font-size:.88rem;color:var(--ink)}
+.lt-chip small{color:var(--muted);font-size:.8rem}
+.lt-chip b{font-weight:700}
+.lt-level{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;min-height:0;padding:0 2px;width:auto;cursor:pointer}
+.lt-stage{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:22px;align-items:start}
+.lt-teacher{display:grid;gap:14px;justify-items:center;position:sticky;top:92px}
+.lt-bubble{position:relative;width:100%;max-width:260px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--sh-1)}
+.lt-bubble small{display:block;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.lt-bubble b{font-weight:600;line-height:1.4;color:var(--ink)}
+.lt-bubble::after{content:"";position:absolute;left:30px;bottom:-8px;width:14px;height:14px;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.lt-robot{display:block;width:100%;max-width:240px;height:auto}
+.lt-board-col{min-width:0}
+.board-frame{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:18px 20px 20px;box-shadow:var(--sh-1);min-width:0}
+.board-frame>.board{background-image:none;background-color:transparent;padding:0}
+.lt-bh{display:flex;align-items:center;gap:12px;min-width:0}
+.lt-kick{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lt-bh .bprog{flex:1;min-width:60px}
+.lt-play{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.lt-play:hover{border-color:var(--ink)}
+.lt-say{margin:12px 0 4px;color:var(--ink-2);font-size:1.02rem;line-height:1.6}
+.lt-say:empty{display:none}
+.lt-empty h2{margin:10px 0 6px}
+.lt-bar{display:flex;align-items:center;gap:10px;margin-top:18px;padding:10px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1)}
+.lt-nav{min-height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font-weight:600;font-size:.92rem;white-space:nowrap;cursor:pointer;flex:none}
+.lt-nav:hover:not(:disabled){border-color:var(--ink)}
+.lt-nav:disabled{opacity:.4;cursor:default}
+.lt-field{flex:1;min-width:0}
+.lt-input{min-height:48px;border-radius:14px}
+.lt-mic,.lt-send{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;flex:none;cursor:pointer;background:var(--gold);color:var(--on-acc);padding:0}
+.lt-mic svg,.lt-send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lt-send svg{fill:currentColor;stroke:none}
+.lt-mic.on{box-shadow:0 0 0 6px rgba(124,149,255,.25)}
+.lt-send.busy,.lt-mic[disabled]{opacity:.6}
+.lt-msg{margin-top:10px}
+.lt-last{margin-top:14px;text-align:center}
+@media (max-width:900px){
+  .lt-stage{grid-template-columns:minmax(0,1fr)}
+  .lt-teacher{position:static;grid-template-columns:minmax(0,1fr) 96px;justify-items:stretch;align-items:center;gap:12px}
+  .lt-robot{max-width:96px}
+  .lt-bubble{max-width:none}
+  .lt-bubble::after{left:auto;right:-8px;bottom:22px;transform:rotate(-45deg)}
+}
+@media (max-width:640px){
+  .lt-teacher{grid-template-columns:minmax(0,1fr)}
+  .lt-robot{display:none}
+  .lt-bar{gap:8px;padding:8px}
+  .lt-nav{width:46px;padding:0;font-size:0;flex:none}
+  .lt-nav::before{font-size:1.2rem;font-weight:600}
+  .lt-prev::before{content:"←"}
+  .lt-next::before{content:"→"}
+  .lt-mic,.lt-send{width:44px;height:44px}
+  .board-frame{padding:14px 14px 16px}
+}
 /* ---------- Landing page (guests): navy, blue-violet accents, own navbar and footer ---------- */
 body.landing{--bg:#0E1630;--card:#16224A;--card-2:#111a40;--line:rgba(132,146,255,.16);--line-2:rgba(132,146,255,.28);
   --ink:#F2F5FF;--ink-2:#C5CDEB;--muted:#9AA5C6;--blu:#7C95FF;--vio:#6A4BD8;--grad:linear-gradient(120deg,#7C95FF 0%,#6A4BD8 100%);
@@ -1158,7 +1220,6 @@ button.pc:hover:not(:disabled),.hubc:hover{transform:translateY(-3px)}
 .b:hover:not(:disabled){box-shadow:0 10px 30px -14px rgba(124,149,255,.7)}
 .b:active:not(:disabled),.iconb:active{transform:scale(.97)}
 .segc button{transition:color .25s}
-#bar button.on{transition:transform .35s var(--ease-out)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
@@ -1627,7 +1688,7 @@ body.as-open{overflow:hidden}
 .stu-ov{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;grid-template-rows:auto 1fr}
 .stu-ovbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .stu-ovbody{padding:12px;overflow:auto}
-.stu-pdf{width:100%;height:calc(100vh - 90px);border:0}
+.stu-pdf{width:100%;height:calc(100vh - 90px);height:calc(100dvh - 90px);border:0}
 @media (max-width:640px){
   .lm-table th:nth-child(7),.lm-table td:nth-child(7){display:none}
   .stu-row-wrap{flex-wrap:wrap}
@@ -4118,39 +4179,80 @@ async function askFollow(b,level,q,hist){
 let BTIMER=null;
 function vBoard(){
   const root=$('lehrer');if(!root)return;root.innerHTML='';clearTimeout(BTIMER);
-  const lvl0=store.get('tlevel','A1'),head=h('div',{class:'ptitle',style:'margin-top:0'},h('h1',{text:'AI Lehrer'}),h('p',{text:'Name a topic and the teacher explains it on the board, step by step.'}));
-  if(!cloud.get())return put(root,lTabs('board'),head,cloudCard(()=>vLehrer()));
-  const [ls,lw]=sel2('Level',LV5.map(x=>[x,x]),LV5.includes(lvl0)?lvl0:'A1');ls.onchange=()=>{store.set('tlevel',ls.value);vBoard()};lw.className='fld lv-pick';
-  const inp=h('input',{type:'text','aria-label':'Topic',placeholder:'For example: Perfekt, Dativ, modal verbs…',autocomplete:'off',maxlength:'200'}),msg=h('div',{class:'res','aria-live':'polite'});
-  const goB=h('button',{class:'b',onclick:()=>start(inp.value)},'Explain',ic('arrow','go'));
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter')start(inp.value)});
+  const lvl0=store.get('tlevel','A1'),lvlOK=LV5.includes(lvl0)?lvl0:'A1';
+  if(!cloud.get())return put(root,lTabs('board'),h('div',{class:'lt-head'},h('h1',{text:'AI Lehrer'}),h('p',{class:'lt-sub',text:'Sizning shaxsiy nemis tili o‘qituvchingiz'})),cloudCard(()=>vLehrer()));
+
+  /* ----- header: title and the only two facts we really track (level and checked answers) ----- */
+  const ls=h('select',{class:'lt-level','aria-label':'Level',onchange:()=>{store.set('tlevel',ls.value)}},...LV5.map(x=>h('option',{value:x,text:x,...(x===lvlOK?{selected:''}:{})})));
+  const chips=h('div',{class:'lt-chips'},h('span',{class:'lt-chip'},h('small',{text:'Daraja'}),ls),h('span',{class:'lt-chip'},h('small',{text:'Tekshiruvlar'}),h('b',{text:String(lpAll().checked)})));
+  const head=h('div',{class:'lt-head'},h('div',{},h('h1',{text:'AI Lehrer'}),h('p',{class:'lt-sub',text:'Sizning shaxsiy nemis tili o‘qituvchingiz'})),chips);
+
+  /* ----- teacher column: speech bubble and the teacher figure (shown once the artwork file is in place) ----- */
+  const bub=h('div',{class:'lt-bubble',role:'status'},h('small',{text:'Mavzu'}),h('b',{text:'Mavzuni yozing, men tushuntiraman.'}));
+  const robot=h('img',{class:'lt-robot',alt:'',src:'assets/teacher/dk-teacher-robot.png'});robot.hidden=true;
+  robot.addEventListener('load',()=>{robot.hidden=false});
+  const teacher=h('div',{class:'lt-teacher'},bub,robot);
+
+  /* ----- board column ----- */
+  const area=h('div',{class:'lt-board-col'});
   const saved=store.get('boards',[]);
+  const msg=h('div',{class:'res lt-msg','aria-live':'polite'});
+  let lessonOn=false,ask=null;
+
+  /* ----- bottom input bar: topic entry before a lesson, follow-up question after it ----- */
+  const inp=h('input',{type:'text','aria-label':'Mavzu yoki savol',placeholder:'Mavzu yozing, masalan: Perfekt zamoni…',maxlength:'400',autocomplete:'off',class:'lt-input'});
+  const micB=h('button',{class:'lt-mic',type:'button','aria-label':'Ovoz bilan yozish',title:'Ovoz bilan yozish'});micB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  const sendB=h('button',{class:'lt-send',type:'button','aria-label':'Yuborish',title:'Yuborish'});sendB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 4l-6.5 17-2.6-6.9z"/></svg>';
+  const prevB=h('button',{class:'lt-nav lt-prev',type:'button',text:'Oldingi qadam','aria-label':'Oldingi qadam'}),nextB=h('button',{class:'lt-nav lt-next',type:'button',text:'Keyingi qadam','aria-label':'Keyingi qadam'});
+  const bar=h('div',{class:'lt-bar'},prevB,micB,h('div',{class:'lt-field'},inp),sendB,nextB);
+
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)micB.hidden=true;
+  else micB.onclick=()=>{
+    const r=new SR();r.lang=lessonOn?'de-DE':'uz-UZ';r.interimResults=false;r.maxAlternatives=1;
+    r.onresult=e=>{inp.value=(e.results[0]&&e.results[0][0].transcript)||'';inp.focus()};
+    r.onend=()=>micB.classList.remove('on');
+    micB.classList.add('on');
+    try{r.start()}catch(e){micB.classList.remove('on')}
+  };
+  sendB.onclick=()=>submit();
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+  function submit(){
+    const v=inp.value.trim();if(!v)return;
+    if(lessonOn)return ask&&ask(v);
+    start(v);
+  }
+
+  /* ----- lesson ----- */
+  const goBusy=()=>sendB.classList.contains('busy');
   async function start(topic){
     topic=(topic||'').trim();if(topic.length<2)return note(msg,'Write the topic you want explained.',1);
-    if(goB.classList.contains('busy'))return;goB.classList.add('busy');msg.className='res';msg.textContent='';
-    const wait=h('div',{class:'board loading'},h('h2',{text:topic}),h('p',{class:'tr',text:'The teacher is preparing the board… this takes about 10–15 seconds.'}),...[70,90,55,80].map(w=>h('span',{class:'skel',style:'height:54px;width:'+w+'%;margin:14px 0'})));
-    area.innerHTML='';area.append(wait);
+    if(goBusy())return;sendB.classList.add('busy');msg.className='res lt-msg';msg.textContent='';
+    bub.querySelector('b').textContent='Mavzu: '+topic;
+    area.innerHTML='';area.append(h('div',{class:'board loading'},h('h2',{text:topic}),h('p',{class:'tr',text:'Muallim taxtani tayyorlamoqda… bu 10–15 soniya oladi.'}),...[70,90,55,80].map(w=>h('span',{class:'skel',style:'height:54px;width:'+w+'%;margin:14px 0'}))));
     try{
       const b=await askBoard(topic,ls.value);
       if(!b.steps.length){area.innerHTML='';return note(msg,b.title||'I can only explain topics about learning German.',1)}
       b.topic=topic;store.set('boards',[{id:uid(),t:Date.now(),level:ls.value,topic,board:b}].concat(store.get('boards',[])).slice(0,12));
-      show(b);
+      inp.value='';show(b,topic);
     }catch(e){
       area.innerHTML='';if(e.message==='signin')return vLehrer();
       note(msg,{daily_limit_reached:'You have used all of today’s AI messages. They renew tomorrow.',ai_not_configured:'The AI service is not set up correctly yet. Please try again later.',ai_busy:'The teacher is busy right now. Try again in a moment.'}[e.message]||'The teacher did not answer. Check your connection and try again.',1);
-    }finally{goB.classList.remove('busy')}
+    }finally{sendB.classList.remove('busy')}
   }
-  function show(b){
-    let i=0,playing=false;const N=b.steps.length;
-    const answered={};
+
+  function show(b,topic){
+    lessonOn=true;inp.placeholder='Savolingizni yozing yoki ovoz bilan ayting…';
+    bub.querySelector('b').textContent='Bugungi mavzuyiz — '+(topic||b.title||'');
+    let i=0,playing=false;const N=b.steps.length;const answered={};
     const gated=()=>{const st=b.steps[i];return !!(st&&st.check&&answered[i]===undefined)};
-    const canvas=h('div',{class:'board'}),side=h('div',{class:'bsteps'}),prog=h('div',{class:'bprog','aria-hidden':'true'}),qbox=h('div'),chkBox=h('div',{class:'bcheck'});
-    const playB=h('button',{class:'iconb bplay','aria-label':'Play'}),prevB=h('button',{class:'b alt',text:'← Previous'}),nextB=h('button',{class:'b',text:'Next →'});
-    let seqN=0,speedR=store.get('lspeed',1);
-    const repB=h('button',{class:'b alt',text:'Replay',title:'Replay this step'}),speedB=h('button',{class:'b alt',text:speedR+'×',title:'Speaking speed'});
+    const canvas=h('div',{class:'board'}),prog=h('div',{class:'bprog','aria-hidden':'true'}),chkBox=h('div',{class:'bcheck'}),say=h('p',{class:'lt-say'});
+    const playB=h('button',{class:'lt-play','aria-label':'Tinglash',title:'Tinglash'});
+    const kick=h('span',{class:'lt-kick',text:(b.title||'').slice(0,60)});
+    let seqN=0;const speedR=store.get('lspeed',1);
+    const qbox=h('div');
     const stop=()=>{playing=false;seqN++;clearTimeout(BTIMER);stopSpeech();wbClearMarks(canvas);playB.innerHTML=ico('play');playB.setAttribute('aria-label',T('Play'))};
-    /* Playback reads the current step: the Uzbek summary, then each German line with its words highlighted as the
-       device voice reaches them. Pause stops; play and replay start the step again. */
+    /* Playback reads the current step: the Uzbek explanation, then each German line with its words highlighted. */
     const playStep=()=>{
       const n=++seqN,alive=()=>n===seqN&&playing;
       wbPlayStep(canvas,b,i,speedR,alive,()=>{
@@ -4159,12 +4261,12 @@ function vBoard(){
         i++;draw();BTIMER=setTimeout(()=>{if(alive())playStep()},500);
       });
     };
-    repB.onclick=()=>{stop();playing=true;playB.innerHTML=ico('pause');playB.setAttribute('aria-label',T('Pause'));draw();playStep()};
-    speedB.onclick=()=>{const v=[0.8,1,1.25];speedR=v[(v.indexOf(speedR)+1)%v.length];store.set('lspeed',speedR);speedB.textContent=speedR+'×'};
+    playB.onclick=()=>{if(playing)return stop();if(gated())return;if(i>=N-1)i=0;playing=true;playB.innerHTML=ico('pause');playB.setAttribute('aria-label',T('Pause'));draw();playStep()};
     function draw(){
-      canvas.innerHTML='';side.innerHTML='';prog.innerHTML='';
+      canvas.innerHTML='';prog.innerHTML='';
       wbDraw(canvas,b,i);
-      // Step check: the learner answers before the lesson moves on. Wrong choice is struck through, the right one is shown.
+      say.textContent=b.steps[i].say||'';
+      /* Step check: the learner answers before the lesson moves on. Wrong choice is struck through, the right one is shown. */
       chkBox.innerHTML='';
       const cs=b.steps[i].check;
       if(cs){
@@ -4180,49 +4282,63 @@ function vBoard(){
             :h('small',{class:'tr',text:'Keyingi qadamga o‘tish uchun javob tanlang.'})));
       }
       canvas.append(chkBox);
-      b.steps.forEach((s,k)=>{side.append(h('button',{class:'bs'+(k===i?' on':k<i?' done':''),onclick:()=>{stop();i=k;draw()}},h('span',{class:'n',text:String(k+1)}),h('span',{text:k<=i?s.say:s.heading})));prog.append(h('i',{class:k<=i?'on':''}))});
+      b.steps.forEach((s,k)=>{prog.append(h('i',{class:k<=i?'on':''}))});
       prevB.disabled=i===0;nextB.disabled=i===N-1||gated();
+      kick.textContent=(b.steps[i].heading||b.title||'').slice(0,60);
+      /* Final question: one short German answer that checks the whole lesson. */
       qbox.innerHTML='';
       if(i===N-1&&b.question&&b.question.prompt){
         const [ai,aw]=fld('Your answer in German',''),res=h('div',{class:'res','aria-live':'polite'}),nq=x=>norm(x).replace(/[„“"'‘’]/g,'');
         const chk=()=>{const v=ai.value.trim();if(!v)return;const ok=(b.question.answers||[]).some(a=>nq(a)===nq(v));lpRecord(b.topic||b.title,ok);
           res.className='res '+(ok?'good':'bad');res.textContent=T(ok?'Correct!':'Not quite.')+' '+(ok?'':T('Expected:')+' '+((b.question.answers||[])[0]||'')+'. ')+(b.question.explain||'')};
         ai.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
-        qbox.append(h('div',{class:'card bq'},h('div',{class:'k',text:'Check yourself'}),h('p',{style:'font-weight:600',text:b.question.prompt}),aw,h('div',{class:'row'},h('button',{class:'b',text:'Check',onclick:chk}),h('button',{class:'b alt',text:'Ask in chat',onclick:()=>vLehrer(b.title+': ')})),res));
+        qbox.append(h('div',{class:'card bq'},h('div',{class:'k',text:'Check yourself'}),h('p',{style:'font-weight:600',text:b.question.prompt}),aw,h('div',{class:'row'},h('button',{class:'b',text:'Check',onclick:chk})),res));
       }
-      const cur=canvas.querySelector('.cur');if(cur&&cur.scrollIntoView&&i>0)cur.scrollIntoView({block:'nearest',behavior:'smooth'});
     }
-    playB.onclick=()=>{if(playing)return stop();if(gated())return;if(i>=N-1)i=0;playing=true;playB.innerHTML=ico('pause');playB.setAttribute('aria-label',T('Pause'));draw();playStep()};
-    prevB.onclick=()=>{stop();i=Math.max(0,i-1);draw()};nextB.onclick=()=>{if(gated())return;stop();i=Math.min(N-1,i+1);draw()};
+
+    /* Follow-up questions use the same bottom bar. The last exchange is shown under the board. */
+    const fuLog=h('div',{class:'fulog','aria-live':'polite'}),fuHist=[];
+    async function fuSend(q){
+      q=(q||'').trim();if(q.length<2||goBusy())return;
+      inp.value='';fuHist.push({r:'me',x:q});
+      fuLog.innerHTML='';fuLog.append(h('div',{class:'msg me'},tn(q)));
+      sendB.classList.add('busy');msg.className='res lt-msg';msg.textContent='';
+      try{const a=await askFollow(b,ls.value,q,fuHist.slice(0,-1));fuHist.push({r:'bot',x:a});fuLog.append(h('div',{class:'msg bot'},tn(a)))}
+      catch(e){fuHist.pop();fuLog.innerHTML='';inp.value=q;
+        if(e.message==='signin')return note(msg,'Sign in to ask questions.',1);
+        note(msg,{daily_limit_reached:'You have used all of today’s AI messages. They renew tomorrow.',ai_busy:'The teacher is busy right now. Try again in a moment.'}[e.message]||'The teacher did not answer. Check your connection and try again.',1)}
+      finally{sendB.classList.remove('busy')}
+    }
+    ask=fuSend;
+
+    prevB.onclick=()=>{stop();i=Math.max(0,i-1);draw()};
+    nextB.onclick=()=>{if(gated())return;stop();i=Math.min(N-1,i+1);draw()};
     area.innerHTML='';
-    area.append(h('div',{class:'board-wrap'},h('div',{},canvas,h('div',{class:'bctl'},playB,repB,speedB,prog,prevB,nextB)),h('div',{},h('div',{class:'k',style:'margin:4px 0 8px'},'Explanation',h('button',{class:'linkb',text:'Listen',onclick:()=>{stop();speak(b.steps[i].say,1,'uz',ok=>{if(!ok)toast('The Uzbek voice is not available right now.')})}})),side)),qbox,
-      h('p',{class:'tr',text:'Press play to hear the explanation, or tap a German line to hear it. The lesson is written by AI: if something looks wrong, ask in the chat or check your textbook.'}));
-    const fuHist=[],fuLog=h('div',{class:'fulog','aria-live':'polite'}),fuMsg=h('div',{class:'res','aria-live':'polite'});
-    const fuIn=h('input',{type:'text','aria-label':'Follow-up question',placeholder:'Ask a follow-up question about this lesson…',maxlength:'400',autocomplete:'off'});
-    const fuB=h('button',{class:'b',text:'Ask'});
-    const fuBub=(x,r)=>{fuLog.append(h('div',{class:'msg '+(r==='me'?'me':'bot')},tn(x)));fuLog.scrollTop=1e9};
-    async function fuSend(){
-      const q=fuIn.value.trim();if(q.length<2||fuB.classList.contains('busy'))return;
-      fuIn.value='';fuHist.push({r:'me',x:q});fuBub(q,'me');fuB.classList.add('busy');fuMsg.className='res';fuMsg.textContent='';
-      try{const a=await askFollow(b,ls.value,q,fuHist.slice(0,-1));fuHist.push({r:'bot',x:a});fuBub(a,'bot')}
-      catch(e){fuHist.pop();fuLog.lastChild&&fuLog.lastChild.remove();fuIn.value=q;
-        if(e.message==='signin')return note(fuMsg,'Sign in to ask questions.',1);
-        note(fuMsg,{daily_limit_reached:'You have used all of today’s AI messages. They renew tomorrow.',ai_busy:'The teacher is busy right now. Try again in a moment.'}[e.message]||'The teacher did not answer. Check your connection and try again.',1)}
-      finally{fuB.classList.remove('busy')}
-    }
-    fuB.onclick=fuSend;fuIn.addEventListener('keydown',e=>{if(e.key==='Enter')fuSend()});
-    area.append(h('div',{class:'card fu'},h('div',{class:'k',text:'Ask about this lesson'}),fuLog,h('div',{class:'row lin'},fuIn,fuB),fuMsg));
+    area.append(h('div',{class:'board-frame'},
+      h('div',{class:'lt-bh'},kick,prog,playB),
+      h('div',{class:'lt-say-wrap'},say),
+      canvas),
+      qbox,fuLog);
     stop();draw();
     if(area.scrollIntoView)area.scrollIntoView({behavior:'smooth',block:'start'});
   }
-  const area=h('div',{class:'barea',style:'scroll-margin-top:80px'});
+
+  /* ----- empty board: quick topics, nothing else ----- */
+  function empty(){
+    area.innerHTML='';
+    area.append(h('div',{class:'board-frame lt-empty'},
+      h('div',{class:'lt-bh'},h('span',{class:'lt-kick',text:'Taxta'})),
+      h('h2',{text:'Qaysi mavzuni o‘rganamiz?'}),
+      h('p',{class:'tr',text:'Mavzuni pastdagi maydonga yozing yoki quyidagilardan birini tanlang.'}),
+      h('div',{class:'chips'},...topicsFor(ls.value).map(t=>h('button',{class:'chip2',text:(lpAll().topics[t]?'✓ ':'')+t,onclick:()=>{inp.value=t;start(t)}})))));
+  }
+  empty();
+
+  const last=saved.length?h('div',{class:'lt-last'},h('button',{class:'linkb',text:'Oxirgi darsni ochish: '+(saved[0].board.title||saved[0].topic||''),onclick:()=>{show(saved[0].board,saved[0].topic);scrollTo(0,0)}})):null;
+
   put(root,lTabs('board'),head,
-    h('div',{class:'card'},h('div',{class:'row bask',style:'margin:0;align-items:flex-end'},h('div',{class:'fld',style:'flex:1;margin:0;min-width:200px'},h('label',{text:'Which topic shall I explain?'}),inp),lw,goB),
-      h('div',{class:'chips',style:'margin-top:12px'},...topicsFor(ls.value).map(t=>h('button',{class:'chip2',text:(lpAll().topics[t]?'✓ ':'')+t,onclick:()=>{inp.value=t;start(t)}}))),msg),
-    area,
-    saved.length?h('details',{class:'lhist'},h('summary',{text:'Saved lessons ('+saved.length+')'}),...saved.map(s=>h('div',{class:'urow'},h('button',{class:'linkb',style:'flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap',text:s.board.title,onclick:()=>{show(s.board);scrollTo(0,0)}}),h('small',{text:s.level}),
-      h('button',{class:'iconb','aria-label':'Delete',onclick:()=>{store.set('boards',store.get('boards',[]).filter(x=>x.id!==s.id));vBoard()}},ic('x'))))):null,
-    lpLine(),h('p',{class:'tr',text:'Signed in as '+cloud.get().email}));
+    h('div',{class:'lt-stage'},teacher,area),
+    bar,msg,last);
 }
 
 /* ---------- AI Sprecher ----------
@@ -10087,6 +10203,24 @@ window.nav=function(key,arg){
   else{openPage('p-profil');renderProfile(key)}
   shellSync();
 };
+
+/* Mobile bottom bar: follow the visible bottom edge while Safari's toolbar animates.
+   visualViewport shrinks/shifts when the toolbar shows or hides; we lift the bar by the gap. */
+(function(){
+  var bar=document.getElementById('bar');
+  if(!bar)return;
+  var vv=window.visualViewport,raf=0;
+  function sync(){
+    raf=0;
+    var off=vv?Math.max(0,window.innerHeight-(vv.height+vv.offsetTop)):0;
+    bar.style.setProperty('--bar-lift',Math.round(off)+'px');
+  }
+  function req(){if(!raf)raf=requestAnimationFrame(sync)}
+  if(vv){vv.addEventListener('resize',req);vv.addEventListener('scroll',req)}
+  window.addEventListener('resize',req,{passive:true});
+  window.addEventListener('orientationchange',req,{passive:true});
+  sync();
+})();
 
 function moveInd(){
   const sn=$('sb-nav'),si=q('.sb-ind',sn),so=q('.sb-i.on',sn);
