@@ -1914,6 +1914,53 @@ html.winter .b.busy::after{border-color:rgba(200,230,255,.9);border-right-color:
   #wx-veil{display:none}
   html.winter .card{transition:none}
 }
+/* =====================================================================
+   DEUTSCH KOMPASS — opening compass + scroll compass (seasonal-neutral brand layer)
+   Intro: 3 seconds, first visit per browser session, skippable.
+   Scroll compass: landing page only, rotates with scroll, decorative.
+   ===================================================================== */
+
+/* ---------- 1. Opening intro (3 s) ---------- */
+#dk-intro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;align-content:center;gap:22px;
+  background:var(--bg);color:var(--ink);font-family:var(--f-ui);
+  animation:dkIntroOut .5s ease 2.5s forwards;pointer-events:auto}
+#dk-intro svg{width:min(240px,62vw);height:auto;overflow:visible}
+#dk-intro .dk-ring{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;opacity:.9;
+  stroke-dasharray:578;stroke-dashoffset:578;animation:dkRing 1.05s .12s cubic-bezier(.2,.7,.2,1) forwards}
+#dk-intro .dk-tick{stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;opacity:0;animation:dkFade .35s ease forwards}
+#dk-intro .dk-needle{transform-origin:100px 100px;transform:rotate(-210deg);animation:dkSwing 1.3s .45s cubic-bezier(.2,.8,.2,1) forwards}
+#dk-intro .dk-hub{fill:var(--gold);opacity:0;animation:dkFade .3s 1.5s ease forwards}
+#dk-intro .dk-word{margin:0;font-weight:700;font-size:clamp(1.05rem,3.2vw,1.35rem);letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transform:translateY(8px);animation:dkUp .6s 1.45s var(--ease) forwards}
+#dk-intro .dk-word i{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--gold-ink)}
+#dk-intro .dk-line{display:block;width:120px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);animation:dkGrow .6s 1.7s var(--ease) forwards}
+#dk-intro .dk-skip{position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top));min-height:40px;padding:8px 14px;
+  border:1px solid var(--line-2);border-radius:var(--r-pill);background:transparent;color:var(--muted);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+#dk-intro .dk-skip:hover{color:var(--ink);border-color:var(--ink)}
+#dk-intro.dk-done{animation:none;opacity:0;pointer-events:none}
+
+@keyframes dkRing{to{stroke-dashoffset:0}}
+@keyframes dkFade{to{opacity:1}}
+@keyframes dkSwing{to{transform:rotate(0deg)}}
+@keyframes dkUp{to{opacity:1;transform:none}}
+@keyframes dkGrow{to{transform:scaleX(1)}}
+@keyframes dkIntroOut{to{opacity:0;visibility:hidden}}
+
+/* ---------- 2. Scroll compass (landing page) ---------- */
+#dk-cmp{position:fixed;right:-150px;top:18vh;z-index:-1;width:520px;height:520px;pointer-events:none;display:none;
+  opacity:.12;will-change:transform;transform:rotate(0deg);transform-origin:50% 50%}
+body.landing #dk-cmp{display:block}
+#dk-cmp svg{width:100%;height:100%;display:block;overflow:visible}
+#dk-cmp .dk-c-ring{fill:none;stroke:var(--gold);stroke-width:1}
+#dk-cmp .dk-c-tick{stroke:var(--gold);stroke-width:1}
+#dk-cmp .dk-c-n{fill:var(--gold);font-family:var(--f-serif);font-size:15px;font-style:italic}
+:root[data-theme="light"] #dk-cmp{opacity:.16}
+@media (max-width:700px){#dk-cmp{width:320px;height:320px;right:-120px;top:auto;bottom:22vh;opacity:.09}}
+@media (prefers-reduced-motion:reduce){
+  #dk-intro{display:none}
+  #dk-cmp{transform:none!important}
+}
 
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
@@ -10320,6 +10367,125 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
 shellRender();
 if(location.hash==='#admin')chkAdmin();
 else if(curUser())nav('home');
+})();
+</script>
+<script>
+/* =====================================================================
+   DEUTSCH KOMPASS — opening compass (3 s, once per session) and scroll compass.
+   Self-contained, no dependencies. Off switch: KOMPASS.intro / KOMPASS.scroll below.
+   Nothing here touches auth, data or routes. The intro never blocks the page after it ends.
+   ===================================================================== */
+(function(){
+  'use strict';
+  var KOMPASS={intro:true,scroll:true};
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  var SVG_NS='http://www.w3.org/2000/svg';
+
+  function el(tag,attrs,parent){
+    var e=document.createElementNS(SVG_NS,tag);
+    for(var k in attrs){
+      var v=attrs[k];
+      /* CSS variables do not work in SVG presentation attributes: set them as styles */
+      if(typeof v==='string'&&v.indexOf('var(')===0&&(k==='fill'||k==='stroke'))e.style.setProperty(k,v);
+      else e.setAttribute(k,v);
+    }
+    if(parent)parent.appendChild(e);
+    return e;
+  }
+
+  /* ---------- 1. Opening intro ---------- */
+  function playIntro(){
+    var seen=false;
+    try{seen=!!sessionStorage.getItem('dk_intro')}catch(e){}
+    if(seen||(reduce&&reduce.matches))return;
+    try{sessionStorage.setItem('dk_intro','1');sessionStorage.setItem('dk_wx_in','1')}catch(e){}
+
+    var wrap=document.createElement('div');
+    wrap.id='dk-intro';
+    wrap.setAttribute('role','dialog');
+    wrap.setAttribute('aria-label','DEUTSCH KOMPASS');
+
+    var svg=el('svg',{viewBox:'0 0 200 200','aria-hidden':'true',focusable:'false'});
+    el('circle',{cx:100,cy:100,r:92,class:'dk-ring',pathLength:578},svg);
+    /* 12 ticks, drawn in turn */
+    for(var i=0;i<12;i++){
+      var a=i*30*Math.PI/180,r1=i%3===0?78:84,r2=92;
+      var t=el('line',{x1:100+Math.sin(a)*r1,y1:100-Math.cos(a)*r1,x2:100+Math.sin(a)*r2,y2:100-Math.cos(a)*r2,class:'dk-tick'},svg);
+      t.style.animation='dkFade .3s '+(0.3+i*0.04).toFixed(2)+'s ease forwards';
+    }
+    var nl=el('text',{x:100,y:44,'text-anchor':'middle',fill:'currentColor','font-family':'Fira Sans, system-ui, sans-serif','font-size':14,'font-weight':700,class:'dk-n'},svg);
+    nl.textContent='N';nl.style.fill='var(--gold)';nl.style.opacity='0';nl.style.animation='dkFade .3s .9s ease forwards';
+    /* needle: north half gold, south half muted */
+    var needle=el('g',{class:'dk-needle'},svg);
+    el('path',{d:'M100 22 L108 100 L92 100 Z',fill:'var(--gold)'},needle);
+    el('path',{d:'M100 178 L108 100 L92 100 Z',fill:'var(--muted)',opacity:.55},needle);
+    el('circle',{cx:100,cy:100,r:4.5,class:'dk-hub'},svg);
+    wrap.appendChild(svg);
+
+    var word=document.createElement('p');word.className='dk-word';
+    word.innerHTML='DEUTSCH <i>KOMPASS</i>';
+    wrap.appendChild(word);
+    var line=document.createElement('span');line.className='dk-line';wrap.appendChild(line);
+
+    var skip=document.createElement('button');
+    skip.type='button';skip.className='dk-skip';skip.textContent='O‘tkazib yuborish';
+    wrap.appendChild(skip);
+
+    function finish(){
+      if(!wrap.parentNode)return;
+      wrap.classList.add('dk-done');
+      setTimeout(function(){if(wrap.parentNode)wrap.parentNode.removeChild(wrap)},60);
+      document.removeEventListener('keydown',onKey);
+    }
+    function onKey(e){if(e.key==='Escape')finish()}
+    skip.addEventListener('click',finish);
+    document.addEventListener('keydown',onKey);
+
+    document.body.appendChild(wrap);
+    /* hard stop at 3 s, whatever the animation state */
+    setTimeout(finish,3000);
+  }
+
+  /* ---------- 2. Scroll compass (landing page only) ---------- */
+  function buildCompass(){
+    var c=document.createElement('div');c.id='dk-cmp';c.setAttribute('aria-hidden','true');
+    var svg=el('svg',{viewBox:'0 0 520 520'},c);
+    el('circle',{cx:260,cy:260,r:250,class:'dk-c-ring'},svg);
+    el('circle',{cx:260,cy:260,r:206,class:'dk-c-ring'},svg);
+    for(var i=0;i<72;i++){
+      var a=i*5*Math.PI/180,long=i%6===0,r1=long?226:236,r2=250;
+      el('line',{x1:260+Math.sin(a)*r1,y1:260-Math.cos(a)*r1,x2:260+Math.sin(a)*r2,y2:260-Math.cos(a)*r2,class:'dk-c-tick',opacity:long?.9:.45},svg);
+    }
+    var n=el('text',{x:260,y:198,'text-anchor':'middle',class:'dk-c-n'},svg);n.textContent='N';
+    el('path',{d:'M260 60 L276 260 L244 260 Z',fill:'var(--gold)',opacity:.9},svg);
+    el('path',{d:'M260 460 L276 260 L244 260 Z',fill:'var(--gold)',opacity:.35},svg);
+    document.body.appendChild(c);
+    return c;
+  }
+  function scrollCompass(){
+    var c=buildCompass();
+    var ticking=false,last=-1;
+    function update(){
+      ticking=false;
+      var y=window.pageYOffset||document.documentElement.scrollTop||0;
+      var deg=(y*0.09)%360;
+      if(Math.abs(deg-last)<0.05)return;
+      last=deg;
+      c.style.transform='rotate('+deg.toFixed(2)+'deg)';
+    }
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+    update();
+  }
+
+  function mount(){
+    if(KOMPASS.intro)playIntro();
+    if(KOMPASS.scroll&&!(reduce&&reduce.matches))scrollCompass();
+    else if(KOMPASS.scroll)buildCompass();
+  }
+  window.DKKompass={config:KOMPASS};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
+  else mount();
 })();
 </script>
 <script>
