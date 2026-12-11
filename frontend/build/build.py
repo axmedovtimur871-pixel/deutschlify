@@ -94,7 +94,7 @@ head='''<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 '''
-out=head+rd('a.css')+rd('talk.css')+rd('wb.css')+rd('home.css')+rd('motion.css')+rd('exam.css')+rd('course.css')+rd('adb.css')+rd('live.css')+rd('assess.css')+rd('wheel.css')+rd('lessons.css')+rd('placement.css')+rd('payments.css')+rd('kit.css')+rd('winter.css')+rd('kompass.css')+'\n/* Brand mark (embedded so it never causes a layout shift) */\n'+logo+'\n</style>\n</head>\n'+landing_body(rd('b.html')).replace('</main>',rd('privacy.html')+'\n</main>',1)+'<script>\n'+rd('i18n.js')+main+'\n</script>\n<script id="shell">\n'+rd('shell.js')+'</script>\n</body>\n</html>\n'
+out=head+rd('a.css')+rd('talk.css')+rd('wb.css')+rd('home.css')+rd('motion.css')+rd('exam.css')+rd('course.css')+rd('adb.css')+rd('live.css')+rd('assess.css')+rd('wheel.css')+rd('lessons.css')+rd('placement.css')+rd('payments.css')+rd('kit.css')+rd('winter.css')+rd('kompass.css')+rd('desktop.css')+'\n/* Brand mark (embedded so it never causes a layout shift) */\n'+logo+'\n</style>\n</head>\n'+landing_body(rd('b.html')).replace('</main>',rd('privacy.html')+'\n</main>',1)+'<script>\n'+rd('i18n.js')+main+'\n</script>\n<script id="shell">\n'+rd('shell.js')+'</script>\n</body>\n</html>\n'
 out=out.replace('<body class="app">','<body class="app">\n<div id="wx" aria-hidden="true"><div class="wx-light"></div><canvas></canvas></div>',1)
 out=out.replace('</body>','<script>\n'+rd('kompass.js')+'</script>\n<script>\n'+rd('winter.js')+'</script>\n</body>',1)
 open(sys.argv[1],'w',encoding='utf8').write(out)
