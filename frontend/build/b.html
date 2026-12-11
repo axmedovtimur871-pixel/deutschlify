@@ -1,0 +1,188 @@
+<body class="app">
+<a class="skip" href="#view">Skip to content</a>
+
+<aside id="side" aria-label="Navigation">
+  <div class="sb-head">
+    <button class="brand" data-go="home" aria-label="DEUTSCH KOMPASS home"><span class="logo logo-img"></span><b>DEUTSCH <i>KOMPASS</i></b></button>
+    <button class="iconb" id="sb-close" aria-label="Close menu"></button>
+    <button class="iconb" id="sb-min" aria-label="Collapse sidebar"></button>
+  </div>
+  <div class="sb-scroll"><nav class="sb-nav" id="sb-nav"></nav></div>
+  <div class="sb-foot" id="sb-foot"></div>
+</aside>
+<div id="scrim"></div>
+
+<header id="appbar">
+  <button class="iconb" id="ab-menu" aria-label="Open menu"></button>
+  <button class="brand ab-brand" data-go="home" aria-label="DEUTSCH KOMPASS home"><span class="logo logo-img"></span></button>
+  <h2 id="ab-title">Home</h2>
+  <span class="sp"></span>
+  <div id="ab-right" style="display:flex;align-items:center;gap:6px"></div>
+</header>
+
+<main id="view" tabindex="-1">
+
+<!-- ===================== HOME (guests; signed-in users get the dashboard overview) ===================== -->
+<div id="home" class="page on"><div class="wrap">
+  <section class="hero2">
+    <span class="eyebrow rv"><span class="flag"><i></i><i></i><i></i></span>Lerne Deutsch. Erreiche mehr.</span>
+    <h1 class="rv" style="--d:.05s">Learning German is now easier.</h1>
+    <p class="lead rv" style="--d:.1s">Learn with AI, speak, and reach your goal.</p>
+  </section>
+
+  <div class="pcs two rv" style="--d:.15s">
+    <article class="pc big gold">
+      <span class="chip soon" data-ai-chip hidden>AI connection pending</span>
+      <h2>AI Lehrer</h2>
+      <p>Learn German with your personal AI teacher.</p>
+      <ul><li>German conversation</li><li>Grammar explanations</li><li>Vocabulary explanations</li><li>Sentence correction</li><li>Personalised learning, A1–C1</li></ul>
+      <button class="b" data-go="teacher">Start with the teacher<span class="ic go" data-ic="arrow"></span></button>
+    </article>
+    <article class="pc big green">
+      <h2>AI Sprecher</h2>
+      <p>Develop your German speaking and pronunciation.</p>
+      <ul><li>Speaking practice</li><li>Repeat-after-me exercises</li><li>Voice interaction</li><li>Recognised-text feedback</li><li>Exercises by level</li></ul>
+      <button class="b" data-go="speak">Start speaking<span class="ic go" data-ic="arrow"></span></button>
+    </article>
+  </div>
+  <article class="pc wide blue rv">
+    <div><h2>Mein Wortschatz</h2><p>Save words, learn them and remember them.</p></div>
+    <button class="b alt" data-go="vocab">Go to my vocabulary<span class="ic go" data-ic="arrow"></span></button>
+  </article>
+
+  <div id="home-continue" hidden></div>
+
+  <h3 class="sect sm">Shortcuts</h3>
+  <div class="hub">
+    <button class="hubc" data-go="lessons"><em>Darslar</em><b>Lessons</b><small>From A1 to C1.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" data-go="learn"><em>Mashqlar</em><b>Exercises</b><small>Reading, listening, tests.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" data-go="flash"><em>Karten</em><b>Flashcards</b><small>Review your saved words.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" data-go="translate"><em>Übersetzer</em><b>Translator</b><small>Machine translation for quick lookups.</small><span class="ic" data-ic="arrow"></span></button>
+  </div>
+
+  <h3 class="sect sm">Your progress on this device</h3>
+  <div class="live rv" id="lp-live">
+    <div><b data-live="words">0</b><small>Words saved</small></div>
+    <div><b data-live="tests">0</b><small>Tests completed</small></div>
+    <div><b data-live="streak">0</b><small>Day streak</small></div>
+    <div><b data-live="acc">—</b><small>Answer accuracy</small></div>
+  </div>
+  <p class="live-note" id="lp-live-note"></p>
+
+  <footer class="ft3">
+    <div class="ft3-brand">
+      <div class="ft3-logo"><span class="logo logo-img"></span><b>DEUTSCH <i>KOMPASS</i></b></div>
+      <p>Lerne Deutsch. Erreiche mehr.</p>
+      <div class="stks"><span class="stk s1">🇩🇪 Deutsch</span><span class="stk s2">🇺🇿 O‘zbekcha</span><span class="stk s3">A1 → C2</span></div>
+    </div>
+    <nav class="ft3-col" aria-label="Platforma"><h4>Platforma</h4>
+      <button data-go="teacher">AI Lehrer</button><button data-go="speak">AI Sprecher</button>
+      <button data-go="translate">Tarjimon</button><button data-go="lessons">Darslar</button></nav>
+    <nav class="ft3-col" aria-label="Hujjatlar va aloqa"><h4>Hujjatlar</h4>
+      <button data-go="privacy">Maxfiylik siyosati</button>
+      <a href="mailto:axmedovtimur871@gmail.com">Bog‘lanish</a></nav>
+    <div class="ft3-bottom"><span>© 2026 DEUTSCH KOMPASS. Barcha huquqlar himoyalangan.</span>
+      <button class="ft3-link" data-go="privacy">Maxfiylik siyosati</button></div>
+  </footer>
+</div></div>
+
+<!-- ===================== AI LEHRER / AI SPRECHER ===================== -->
+<div class="page" id="p-teacher"><div class="wrap mid"><div id="lehrer"></div></div></div>
+<div class="page" id="p-sprechen"><div class="wrap mid"><div id="sprecher"></div></div></div>
+
+<!-- ===================== LESSONS ===================== -->
+<div class="page" id="p-lessons"><div class="wrap">
+  <div class="ptitle"><h1>My lessons</h1><p>Which level do you want to study?</p></div>
+  <div id="lessons-continue" hidden></div>
+  <div class="levels" id="levels"></div>
+</div></div>
+
+<!-- ===================== EXERCISES HUB ===================== -->
+<div class="page" id="p-learn"><div class="wrap">
+  <div class="ptitle"><h1>Exercise centre</h1><p>Choose the skill you need.</p></div>
+  <div class="hub">
+    <button class="hubc" data-go="read"><em>Lesen</em><b>Reading</b><small>Short texts with audio and translation.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" data-go="listen"><em>Hören</em><b>Listening</b><small>Listen and write what you hear.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" data-go="speak"><em>Sprechen</em><b>Speaking</b><small>Say a phrase and see what was recognised.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" data-go="mock"><em>Prüfung</em><b>Prüfungsvorbereitung</b><small>Offizielle Übungstests und Simulation.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" disabled><em>Grammatik</em><b>Grammar</b><small>A separate grammar course is not ready yet. Grammar topics are inside the lessons.</small><span class="chip soon">Coming soon</span></button>
+  </div>
+  <h3 class="sect sm">With your vocabulary</h3>
+  <div class="hub">
+    <button class="hubc" data-go="practice"><em>Üben</em><b>Smart practice</b><small>Spaced review, writing, articles, listening.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" data-go="smart"><em>Testen</em><b>Tests, tutor and plan</b><small>Build tests, sentence builder, daily plan.</small><span class="ic" data-ic="arrow"></span></button>
+    <button class="hubc" data-go="import"><em>Import</em><b>Photo, PDF or text</b><small>Extract words from any German text.</small><span class="ic" data-ic="arrow"></span></button>
+  </div>
+</div></div>
+
+<!-- LESEN -->
+<div class="page" id="p-read"><div class="wrap narrow">
+  <div class="ptitle"><h1><span class="serif">Lesen</span> · Reading</h1><p>Read, listen, then reveal the translation.</p></div>
+  <div id="lesen"></div>
+</div></div>
+
+<!-- HÖREN -->
+<div class="page" id="p-listen"><div class="wrap narrow">
+  <div class="ptitle"><h1><span class="serif">Hören</span> · Listening</h1><p>Listen and write what you hear.</p></div>
+  <div id="horen"><div class="card">
+    <div class="row" style="margin-top:0">
+      <button class="b" id="play">Listen</button>
+      <button class="b alt" id="slow">Slow</button>
+      <button class="b alt" id="next">Next sentence</button>
+    </div>
+    <p class="tr" id="hcount"></p>
+    <div class="fld"><label for="dict">Your answer</label><input type="text" id="dict" placeholder="Write in German…" autocomplete="off" autocapitalize="off"></div>
+    <div class="row"><button class="b" id="check">Check</button><button class="b alt" id="hint">Translation</button></div>
+    <div class="res" id="hres" aria-live="polite"></div>
+    <small id="novoice"></small>
+  </div></div>
+</div></div>
+
+<!-- TRANSLATOR -->
+<div class="page" id="p-translate"><div class="wrap">
+  <div class="ptitle"><h1>Translator</h1><p>One word gets a definition, an example, synonyms and antonyms. Longer texts are machine translated.</p></div>
+  <div id="ai" class="tx">
+    <div class="card">
+      <label class="lab" for="src">Text</label>
+      <textarea id="src" placeholder="Type or paste text…"></textarea>
+      <div class="row">
+        <select id="pair" aria-label="Language pair">
+          <option value="de|uz">German → Uzbek</option>
+          <option value="uz|de">Uzbek → German</option>
+          <option value="de|en">German → English</option>
+          <option value="en|de">English → German</option>
+          <option value="de|ru">German → Russian</option>
+          <option value="ru|de">Russian → German</option>
+        </select>
+        <button class="b" id="go">Translate</button>
+      </div>
+    </div>
+    <div class="card">
+      <span class="lab">Translation</span>
+      <div id="out" class="de" aria-live="polite" style="color:var(--muted)">The translation appears here.</div>
+      <div class="row"><button class="b alt" id="spk">Read German aloud</button><button class="b alt" id="cp">Copy</button></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="page" id="p-mock"><div class="wrap">
+  <div class="ptitle"><h1>Mock Test</h1><p>Full Mock oder Einzeltraining: Lesen, Hören, Schreiben, Sprechen.</p></div>
+  <div id="ex-hub"></div>
+</div></div>
+<div class="page" id="p-exam"><div class="wrap narrow"><div id="exam"></div></div></div>
+
+<div class="page" id="p-profil"><div class="wrap"><div id="dash"></div></div></div>
+<div class="page" id="p-level"><div class="wrap narrow"><div id="lv"></div></div></div>
+<div class="page" id="p-auth"><div id="au"></div></div>
+<div class="page" id="p-admin"><div class="wrap narrow"><div id="adm"></div></div></div>
+<div class="page" id="p-ladmin"><div class="wrap"><div id="lm"></div></div></div>
+<div class="page" id="p-pladmin"><div class="wrap"><div id="pladm"></div></div></div>
+<div class="page" id="p-mockadm"><div class="wrap"><div id="mockadm"></div></div></div>
+<div class="page" id="p-payadmin"><div class="wrap"><div id="payadm"></div></div></div>
+<div class="page" id="p-cards"><div class="wrap narrow"><div id="fc"></div></div></div>
+
+</main>
+
+<nav id="bar" aria-label="Quick navigation"></nav>
+<dialog class="modal" id="dlg" aria-labelledby="dlg-t"></dialog>
+<div id="toasts" aria-live="polite"></div>

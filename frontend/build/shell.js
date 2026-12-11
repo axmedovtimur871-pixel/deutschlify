@@ -1,0 +1,165 @@
+/* ---------- App shell: navigation, layout state and motion ----------
+   One menu for every page and every visitor: a sidebar on desktop, a drawer plus bottom bar on phones.
+   All learning logic lives in the main script above; this file only decides where the user is. */
+(()=>{
+const MAIN=[['home','Home'],['teacher','AI Lehrer'],['speak','AI Sprecher'],['lessons','Lessons'],['vocab','My Vocabulary'],['learn','Exercises'],['stats','My results'],['profile','Profile']];
+const MORE=[['assess','Shaxsiy xarita'],['flash','Flashcards'],['translate','Translator'],['settings','Settings']];
+const BAR=[['home','Home'],['teacher','Lehrer'],['speak','Sprecher'],['mock','Mock Test'],['profile','Profile']];
+const TITLE={mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
+const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
+const PK={'p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
+const TAB={overview:'home',tests:'stats',goals:'stats',ach:'stats'};
+const KEEP=new Set(['vocab','learn','stats','flash','home','profile','lessons']);
+const body=document.body,q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
+let K='home',cur='home';
+
+window.nav=function(key,arg){
+  const u=curUser();
+  if(key==='start')key=u?'home':'register';
+  if(key==='overview')key='home';
+  K=GROUP[key]||key;
+  if(key==='home'){if(u){openPage('p-profil');renderProfile('overview')}else openPage('home')}
+  else if(key==='mock'){openPage('p-mock');vMockHub()}
+  else if(plNav(key,arg)){}
+  else if(pmNav(key)){}
+  else if(key==='payadmin'){openPage('p-payadmin');payMain()}
+  else if(key==='pladmin'){openPage('p-pladmin');plaMain()}
+  else if(key==='mockadm'){openPage('p-mockadm');maMain()}
+  else if(key==='lessons'){stuLevels()}
+  else if(key==='stulesson'){stuLesson(arg)}
+  else if(key==='ladmin'){openPage('p-ladmin');lmMain()}
+  else if(PAGE[key])openPage(PAGE[key]);
+  else if(key==='teacher'){openPage('p-teacher');vLehrer(arg)}
+  else if(key==='speak'){openPage('p-sprechen');vSpeak()}
+  else if(key==='collections')vList();
+  else if(key==='practice')vLearn(null);
+  else if(key==='smart')vSmart();
+  else if(key==='import')vImport();
+  else if(key==='mock'){openPage('p-mock');vMockHub()}
+  else if(key==='exam'){openPage('p-exam');vExam(arg)}
+  else if(key==='assess')assessOpen();
+  else if(key==='login'||key==='register')vAuth(key,arg);
+  else if(key==='admin'){location.hash='#admin';chkAdmin()}
+  else if(key==='logout'){store.set('session',null);cloud.signOut();if(location.hash==='#admin')location.hash='';renderAuth();openPage('home');toast('Signed out')}
+  else{openPage('p-profil');renderProfile(key)}
+  shellSync();
+};
+
+/* Mobile bottom bar: follow the visible bottom edge while Safari's toolbar animates.
+   visualViewport shrinks/shifts when the toolbar shows or hides; we lift the bar by the gap. */
+(function(){
+  var bar=document.getElementById('bar');
+  if(!bar)return;
+  var vv=window.visualViewport,raf=0;
+  function sync(){
+    raf=0;
+    var off=vv?Math.max(0,window.innerHeight-(vv.height+vv.offsetTop)):0;
+    bar.style.setProperty('--bar-lift',Math.round(off)+'px');
+  }
+  function req(){if(!raf)raf=requestAnimationFrame(sync)}
+  if(vv){vv.addEventListener('resize',req);vv.addEventListener('scroll',req)}
+  window.addEventListener('resize',req,{passive:true});
+  window.addEventListener('orientationchange',req,{passive:true});
+  sync();
+})();
+
+function moveInd(){
+  const sn=$('sb-nav'),si=q('.sb-ind',sn),so=q('.sb-i.on',sn);
+  if(si){si.style.opacity=so?1:0;if(so)si.style.transform='translateY('+so.offsetTop+'px)'}
+}
+window.shellSync=function(id){
+  if(id)cur=id;
+  body.classList.toggle('landing',cur==='home'&&!curUser());
+  if(cur==='p-profil')K=TAB[dtab]||dtab;else if(PK[cur])K=PK[cur];else if(cur==='p-cards'&&!KEEP.has(K))K='vocab';
+  body.classList.remove('sb-open');body.dataset.page=cur;
+  qa('[data-k]').forEach(b=>{const on=b.dataset.k===K;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('ab-title').textContent=T(TITLE[K]||'DEUTSCH KOMPASS');
+  document.title=(K==='home'?'':T(TITLE[K]||'')+' · ')+'DEUTSCH KOMPASS'+(K==='home'?' – '+T('Learning German is now easier.'):'');
+  if(cur==='home')live();
+  if(cur==='p-lessons')cont($('lessons-continue'));
+  moveInd();
+};
+
+const isDark=()=>prefs().theme!=='light';
+const themeBtn=()=>{const b=h('button',{class:'iconb','aria-label':isDark()?'Switch to light theme':'Switch to dark theme',onclick:()=>{store.set('prefs',{...prefs(),theme:isDark()?'light':'dark'});applyPrefs();shellRender()}});b.innerHTML=ico(isDark()?'sun':'moon');return b};
+const langBtn=()=>h('button',{class:'iconb lng','aria-label':'Switch language',onclick:()=>setLang(lang()==='uz'?'en':'uz')},lang()==='uz'?'EN':'UZ');
+const item=(key,label,icon)=>h('button',{class:'sb-i','data-go':key,'data-k':key},ic(icon||key),h('span',{text:label}));
+
+window.shellRender=function(){
+  const u=curUser(),p=u?prof(u):null;
+  const sn=$('sb-nav');sn.innerHTML='';
+  sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l)));
+  if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(item('admin','Admin'));sn.append(item('ladmin','Lesson management','admin'));sn.append(item('pladmin','Placement exams','admin'));sn.append(item('mockadm','Mock Test (telc)','admin'));sn.append(item('payadmin','Payments & subscriptions','admin'))}
+  if(u)sn.append(item('premium','Premium','lessons'));
+  const sf=$('sb-foot');sf.innerHTML='';
+  if(u)sf.append(h('button',{class:'sb-user','data-go':'profile','aria-label':'Profile'},avatarEl(p,38),h('div',{},h('b',{text:(p.first+' '+p.last).trim()||u.name}),h('small',{text:u.email}))),h('button',{class:'sb-i','data-go':'logout'},ic('logout'),h('span',{text:'Sign out'})));
+  else sf.append(h('div',{class:'sb-auth'},h('button',{class:'b','data-go':'register',text:'Register'}),h('button',{class:'b alt','data-go':'login',text:'Login'})));
+  const ar=$('ab-right');ar.innerHTML='';ar.append(langBtn(),themeBtn());
+  if(u)ar.append(h('button',{class:'iconb','data-go':'profile','aria-label':'Profile',style:'border-radius:50%'},avatarEl(p,34)));
+  else ar.append(h('button',{class:'b ab-login','data-go':'login',text:'Login'}));
+  const bar=$('bar');bar.innerHTML='';bar.append(...BAR.map(([k,l])=>h('button',{'data-go':k,'data-k':k},ic(k),l)));
+  qa('[data-ai-chip]').forEach(e=>{e.hidden=lehrerOn()});
+  shellSync();
+};
+
+/* "Continue learning": the last lesson the visitor opened, remembered on this device */
+function cont(box){
+  if(!box)return;const l=store.get('last',null);box.innerHTML='';box.hidden=!(l&&LEVELS[l.code]&&LEVELS[l.code].lessons[l.i]);
+  if(box.hidden)return;
+  box.append(h('button',{class:'pc wide gold',onclick:()=>showLesson(l.code,l.i)},h('div',{},h('b',{text:'Continue learning'}),h('span',{text:l.code+' · '+LEVELS[l.code].lessons[l.i].t})),h('span',{class:'b'},'Continue',ic('arrow','go'))));
+}
+/* Device numbers on the guest home page: read from this browser, never invented */
+let liveSeen=false;
+function live(){
+  const box=$('lp-live');if(!box)return;
+  const D0=dstr(),cs=allCards(null).map(x=>x.k),log=getLog(),S=computeStats(cs,log,D0);
+  const v={words:cs.length,tests:getTests().length,streak:streakInfo(log.map(e=>e.d),D0).cur};
+  qa('[data-live]',box).forEach(e=>{const k=e.dataset.live;if(k==='acc'){e.textContent=S.accuracy===null?'—':S.accuracy+'%';return}e.dataset.n=v[k];e.textContent=v[k]});
+  $('lp-live-note').textContent=T(cs.length||log.length?'Live from this device, counted from your own activity.':'These are your numbers on this device. They start at zero and grow from your first word.');
+  cont($('home-continue'));
+}
+
+/* Interface language: remember the English source of every static text node, then swap on demand */
+const I18=[];
+(function walk(n){for(const c of [...n.childNodes]){
+  if(c.nodeType===3){if(c.nodeValue.trim())I18.push([c,c.nodeValue])}
+  else if(c.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(c.tagName)){
+    ['placeholder','aria-label'].forEach(a=>{if(c.hasAttribute(a))I18.push([c,c.getAttribute(a),a])});walk(c)}
+}})(body);
+function applyLang(){
+  document.documentElement.lang=lang()==='uz'?'uz':'en';
+  I18.forEach(([n,en,k])=>{if(k)n.setAttribute(k,T(en));else n.nodeValue=T(en)});
+}
+window.setLang=function(l){
+  LANG=l==='uz'?'uz':'en';store.set('prefs',{...prefs(),ui:LANG});applyLang();shellRender();document.dispatchEvent(new Event('langchange'));
+  if(cur==='p-profil')renderProfile();else if(cur==='p-auth'&&vAuth.last)vAuth(vAuth.last[0],vAuth.last[1]);
+  else if(cur==='p-teacher')vLehrer();else if(cur==='p-sprechen')vSpeak();
+};
+applyLang();
+
+/* Static icon slots, menu buttons */
+qa('[data-ic]').forEach(e=>{e.innerHTML=ico(e.dataset.ic)});
+[['ab-menu','menu'],['sb-close','x'],['sb-min','collapse']].forEach(([id,n])=>{$(id).innerHTML=ico(n)});
+const openSide=()=>body.classList.add('sb-open'),closeSide=()=>body.classList.remove('sb-open');
+$('ab-menu').onclick=openSide;$('sb-close').onclick=closeSide;$('scrim').onclick=closeSide;
+if(store.get('sbmin',false))body.classList.add('sb-min');
+$('sb-min').onclick=()=>{const m=body.classList.toggle('sb-min');store.set('sbmin',m);setTimeout(moveInd,340)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();nav(b.dataset.go)}});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeModal()});
+addEventListener('resize',moveInd);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
+
+/* Scroll-triggered reveals and count-up */
+const rv=qa('.rv');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    if(e.target.id==='lp-live'&&!liveSeen){liveSeen=true;fx(e.target)}}),{threshold:.1,rootMargin:'0px 0px -4% 0px'});
+  rv.forEach(e=>io.observe(e));
+}else rv.forEach(e=>e.classList.add('in'));
+
+shellRender();
+if(location.hash==='#admin')chkAdmin();
+else if(curUser())nav('home');
+})();

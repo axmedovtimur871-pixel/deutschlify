@@ -1,0 +1,37 @@
+/* ---------- Placement exam, onboarding, roadmap, results ---------- */
+.pl-onb{display:grid;gap:12px;margin-bottom:16px;border:1px solid rgba(124,149,255,.45)}
+.pl-onb h3{margin:0}
+.pl-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px}
+.pl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pl-note{color:#f5b942;margin:8px 0}
+.pl-exam{display:grid;gap:8px;margin-bottom:12px}
+.pl-timer{font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:800;padding:6px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line-2)}
+.pl-timer.low{color:#E5534B;border-color:rgba(229,83,75,.5)}
+.pl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.pl-tab{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.pl-tab.on{background:linear-gradient(120deg,#7C95FF,#6A4BD8);color:#fff;border-color:transparent}
+.pl-body{display:grid;gap:12px}
+.pl-item{display:grid;gap:10px}
+.pl-text{white-space:pre-line;line-height:1.6;padding:12px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
+.pl-prompt{font-weight:700}
+.pl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.pl-overall{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.pl-overall>div{flex:1 1 180px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.pl-big{display:block;font-size:2rem;letter-spacing:-.02em}
+.pl-bars{display:grid;gap:12px}
+.pl-bars h4{margin:6px 0 0}
+.pl-row{display:grid;gap:6px}
+.pl-row-top{display:flex;justify-content:space-between;align-items:center}
+.pl-bar{height:10px;border-radius:10px;background:var(--bg-2);overflow:hidden}
+.pl-bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#7C95FF,#6A4BD8);transition:width .6s}
+.pl-bar i.pend{background:repeating-linear-gradient(45deg,var(--line-2) 0 6px,transparent 6px 12px)}
+.pl-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pl-chip{padding:3px 10px;border-radius:99px;font-size:.8rem;background:var(--bg-2);border:1px solid var(--line)}
+.pl-hist{display:grid;gap:4px;text-align:left;width:100%;margin-bottom:10px;cursor:pointer;color:var(--ink);font:inherit}
+.pl-week{display:grid;gap:8px;margin-bottom:12px}
+.pl-week h4{margin:0}
+.pl-task{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);flex-wrap:wrap}
+.pl-task.done{opacity:.6}
+.pl-task span:nth-child(2){flex:1 1 200px}
+.pl-match{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+@media (max-width:640px){.pl-match{grid-template-columns:1fr}.pl-overall>div{flex-basis:100%}}

@@ -1,0 +1,19 @@
+/* ---------- Live voice tutor ---------- */
+.live-card{display:grid;gap:10px;margin-bottom:16px}
+.live-card h3{margin:0}
+.live-status{margin:0}
+.live-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.live-in{min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);font:inherit}
+.live-log{display:grid;gap:6px;max-height:260px;overflow:auto;padding:4px 2px}
+.live-log p{margin:0;line-height:1.5}
+.live-log .live-you b{color:var(--gold-ink)}
+.live-log .live-ai b{color:#a78bfa}
+/* ---------- AI Sprecher entry hero ---------- */
+.talk-hero{max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:8px 0 24px}
+.talk-hero h1{margin:0;font-size:clamp(26px,5vw,34px)}
+.talk-hero-art{display:block;width:100%;max-width:340px;height:200px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.talk-hero-lead{margin:0;max-width:44ch;line-height:1.55}
+.talk-hero-cta{min-height:54px;padding:0 28px;font-size:17px;border-radius:16px}
+.talk-hero-alt{background:none;border:none;color:var(--gold-ink);font:inherit;text-decoration:underline;cursor:pointer;padding:6px}
+.talk-hero-live{width:100%;margin-top:12px;text-align:left}
+.talk-hero-live .live-card{margin-bottom:0}

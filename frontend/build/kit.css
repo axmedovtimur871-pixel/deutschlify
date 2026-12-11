@@ -1,0 +1,58 @@
+/* ---------- Visual system illustrations (Lapis & Brass kit). Dark is the default, light follows data-theme. ---------- */
+.fart{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;background:center/cover no-repeat;margin:0 0 6px}
+.fart-lehrer{background-image:url(assets/features/dk-feature-ai-lehrer-dark.svg)}
+.fart-sprecher{background-image:url(assets/features/dk-feature-ai-sprecher-dark.svg)}
+.fart-flash{background-image:url(assets/features/dk-feature-smart-flashcards-dark.svg)}
+.fart-vocab{background-image:url(assets/features/dk-feature-ai-vocabulary-dark.svg)}
+.fart-tests{background-image:url(assets/features/dk-feature-interactive-tests-dark.svg)}
+.fart-progress{background-image:url(assets/features/dk-feature-learning-progress-dark.svg)}
+:root[data-theme="light"] .fart-lehrer{background-image:url(assets/features/dk-feature-ai-lehrer-light.svg)}
+:root[data-theme="light"] .fart-sprecher{background-image:url(assets/features/dk-feature-ai-sprecher-light.svg)}
+:root[data-theme="light"] .fart-flash{background-image:url(assets/features/dk-feature-smart-flashcards-light.svg)}
+:root[data-theme="light"] .fart-vocab{background-image:url(assets/features/dk-feature-ai-vocabulary-light.svg)}
+:root[data-theme="light"] .fart-tests{background-image:url(assets/features/dk-feature-interactive-tests-light.svg)}
+:root[data-theme="light"] .fart-progress{background-image:url(assets/features/dk-feature-learning-progress-light.svg)}
+
+/* Exam banners: one per skill (Prüfung page) */
+.exb-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:8px 0 18px}
+.exb{position:relative;display:block;aspect-ratio:10/3;border-radius:16px;background:var(--card) center/contain no-repeat;border:1px solid var(--line);overflow:hidden}
+.exb-t{position:absolute;left:14px;bottom:10px;font-size:1rem;font-weight:800;color:var(--ink);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.exb-lesen{background-image:url(assets/exam/dk-exam-banner-lesen-dark.svg)}
+.exb-hoeren{background-image:url(assets/exam/dk-exam-banner-hoeren-dark.svg)}
+.exb-schreiben{background-image:url(assets/exam/dk-exam-banner-schreiben-dark.svg)}
+.exb-sprechen{background-image:url(assets/exam/dk-exam-banner-sprechen-dark.svg)}
+:root[data-theme="light"] .exb-lesen{background-image:url(assets/exam/dk-exam-banner-lesen-light.svg)}
+:root[data-theme="light"] .exb-hoeren{background-image:url(assets/exam/dk-exam-banner-hoeren-light.svg)}
+:root[data-theme="light"] .exb-schreiben{background-image:url(assets/exam/dk-exam-banner-schreiben-light.svg)}
+:root[data-theme="light"] .exb-sprechen{background-image:url(assets/exam/dk-exam-banner-sprechen-light.svg)}
+
+/* Premium plan headers */
+.pm-hdr{display:block;width:calc(100% + 40px);margin:-20px -20px 4px;aspect-ratio:16/6;border-radius:20px 20px 0 0;background:center/cover no-repeat}
+.pm-hdr.prem{background-image:url(assets/premium/dk-plan-header-premium-dark.svg)}
+.pm-hdr.free{background-image:url(assets/premium/dk-plan-header-free-dark.svg)}
+:root[data-theme="light"] .pm-hdr.prem{background-image:url(assets/premium/dk-plan-header-premium-light.svg)}
+:root[data-theme="light"] .pm-hdr.free{background-image:url(assets/premium/dk-plan-header-free-light.svg)}
+
+/* Course thumbnails on level cards */
+.stu-thumb{display:block;width:100%;aspect-ratio:16/10;border-radius:12px;background:center/cover no-repeat;margin-bottom:6px}
+.stu-thumb-A1{background-image:url(assets/courses/dk-course-a1.webp)}
+.stu-thumb-A2{background-image:url(assets/courses/dk-course-a2.webp)}
+.stu-thumb-B1{background-image:url(assets/courses/dk-course-b1.webp)}
+.stu-thumb-B2{background-image:url(assets/courses/dk-course-b2.webp)}
+.stu-thumb-C1{background-image:url(assets/courses/dk-course-c1.webp)}
+
+/* Dashboard welcome */
+.pl-onb.kit-welcome{background-image:url(assets/dashboard/dk-dashboard-welcome-dark.svg);background-repeat:no-repeat;background-position:right center;background-size:auto 100%}
+:root[data-theme="light"] .pl-onb.kit-welcome{background-image:url(assets/dashboard/dk-dashboard-welcome-light.svg)}
+
+/* Empty states */
+.emp{display:grid;justify-items:center;gap:8px;text-align:center;padding:12px 0}
+.emp-img{display:block;width:min(260px,70%);aspect-ratio:4/3;background:center/contain no-repeat}
+.emp-no-results{background-image:url(assets/empty-states/dk-empty-no-results-dark.svg)}
+.emp-no-lessons{background-image:url(assets/empty-states/dk-empty-no-lessons-dark.svg)}
+:root[data-theme="light"] .emp-no-results{background-image:url(assets/empty-states/dk-empty-no-results-light.svg)}
+:root[data-theme="light"] .emp-no-lessons{background-image:url(assets/empty-states/dk-empty-no-lessons-light.svg)}
+
+/* Google sign-in and account deletion */
+.gslot{display:grid;gap:10px;margin-top:10px}
+.gdiv{text-align:center;color:var(--muted);font-size:13px}
