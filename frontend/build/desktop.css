@@ -51,4 +51,17 @@
 
   /* Signed-out forms: a readable, centred card rather than a thin strip */
   body.app .auth-card,body.app #p-auth .card{max-width:520px}
+
+  /* ---------- Signed-out gates and auth (desktop) ---------- */
+  body.app .page .card.empty[style]{max-width:760px!important;width:100%;padding:72px 56px}
+  body.app .page .card.empty .glyph{font-size:4rem}
+  body.app .page .card.empty h3{font-size:1.6rem}
+  body.app #p-teacher .card,body.app #p-speak .card,body.app #p-profil .card{max-width:760px}
+  body.app .auth-side{background:linear-gradient(160deg,#1d2a66 0%,#0E1630 100%)!important;color:var(--ink)}
+  body.app .auth-side cite{color:var(--muted)}
+  body.app .auth-box{max-width:460px}
+
+  /* Sidebar: uniform item rhythm */
+  body.app .sb-i{padding:11px 14px}
+  body.app .sb-label{padding-top:22px}
 }

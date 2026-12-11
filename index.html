@@ -2014,6 +2014,19 @@ body.landing #dk-cmp{display:block}
 
   /* Signed-out forms: a readable, centred card rather than a thin strip */
   body.app .auth-card,body.app #p-auth .card{max-width:520px}
+
+  /* ---------- Signed-out gates and auth (desktop) ---------- */
+  body.app .page .card.empty[style]{max-width:760px!important;width:100%;padding:72px 56px}
+  body.app .page .card.empty .glyph{font-size:4rem}
+  body.app .page .card.empty h3{font-size:1.6rem}
+  body.app #p-teacher .card,body.app #p-speak .card,body.app #p-profil .card{max-width:760px}
+  body.app .auth-side{background:linear-gradient(160deg,#1d2a66 0%,#0E1630 100%)!important;color:var(--ink)}
+  body.app .auth-side cite{color:var(--muted)}
+  body.app .auth-box{max-width:460px}
+
+  /* Sidebar: uniform item rhythm */
+  body.app .sb-i{padding:11px 14px}
+  body.app .sb-label{padding-top:22px}
 }
 
 /* Brand mark (embedded so it never causes a layout shift) */
@@ -10348,7 +10361,7 @@ const item=(key,label,icon)=>h('button',{class:'sb-i','data-go':key,'data-k':key
 window.shellRender=function(){
   const u=curUser(),p=u?prof(u):null;
   const sn=$('sb-nav');sn.innerHTML='';
-  sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l)));
+  sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l,k==='assess'?'goals':null)));
   if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(item('admin','Admin'));sn.append(item('ladmin','Lesson management','admin'));sn.append(item('pladmin','Placement exams','admin'));sn.append(item('mockadm','Mock Test (telc)','admin'));sn.append(item('payadmin','Payments & subscriptions','admin'))}
   if(u)sn.append(item('premium','Premium','lessons'));
   const sf=$('sb-foot');sf.innerHTML='';

@@ -89,7 +89,7 @@ const item=(key,label,icon)=>h('button',{class:'sb-i','data-go':key,'data-k':key
 window.shellRender=function(){
   const u=curUser(),p=u?prof(u):null;
   const sn=$('sb-nav');sn.innerHTML='';
-  sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l)));
+  sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l,k==='assess'?'goals':null)));
   if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(item('admin','Admin'));sn.append(item('ladmin','Lesson management','admin'));sn.append(item('pladmin','Placement exams','admin'));sn.append(item('mockadm','Mock Test (telc)','admin'));sn.append(item('payadmin','Payments & subscriptions','admin'))}
   if(u)sn.append(item('premium','Premium','lessons'));
   const sf=$('sb-foot');sf.innerHTML='';
