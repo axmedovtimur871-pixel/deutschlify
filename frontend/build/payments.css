@@ -1,0 +1,55 @@
+/* ---------- Premium pricing, payment, status; admin payments ---------- */
+.pm-hero{display:grid;gap:10px;padding:22px 4px 8px}
+.pm-hero h2{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.02em;line-height:1.15;margin:0}
+.pm-sub{color:var(--ink-2);margin:0;max-width:640px}
+.pm-note{color:#34d399;margin:0}
+.pm-feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:16px 0}
+.pm-feat{display:grid;gap:6px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.pm-ico{font-size:1.5rem}
+.pm-plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:10px 0 22px}
+.pm-plan{position:relative;display:grid;gap:8px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.pm-plan:hover{transform:translateY(-3px);border-color:rgba(124,149,255,.45)}
+.pm-plan.rec{border-color:#6A4BD8;box-shadow:0 20px 50px -30px rgba(139,92,246,.7)}
+.pm-badge{display:inline-block;width:max-content;padding:3px 10px;border-radius:99px;font-size:.76rem;font-weight:800;background:rgba(139,92,246,.18);color:#a78bfa}
+.pm-plan .pm-badge{position:absolute;top:-10px;right:14px}
+.pm-badge.ok{background:rgba(52,211,153,.16);color:#34d399}
+.pm-badge.off{background:rgba(229,83,75,.14);color:#E5534B}
+.pm-badge.s-pending{background:rgba(245,185,66,.16);color:#f5b942}
+.pm-badge.s-approved{background:rgba(52,211,153,.16);color:#34d399}
+.pm-badge.s-rejected{background:rgba(229,83,75,.14);color:#E5534B}
+.pm-badge.s-refunded{background:var(--bg-2);color:var(--muted)}
+.pm-pname{font-size:1.1rem}
+.pm-price{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pm-was{text-decoration:line-through;color:var(--muted)}
+.pm-promo{color:#34d399;font-weight:700}
+.pm-save{color:#34d399;font-weight:700}
+.pm-list{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.92rem;color:var(--ink-2)}
+.pm-faq{display:grid;gap:10px;margin-bottom:24px}
+.pm-faq summary{cursor:pointer;font-weight:700}
+.pm-methods{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pm-method{min-height:42px;padding:0 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.pm-method.on{border-color:#7C95FF;box-shadow:0 0 0 2px rgba(124,149,255,.25)}
+.pm-sum{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0}
+.pm-info,.pm-form,.pm-state{display:grid;gap:10px;margin:10px 0}
+.pm-acc{font-family:ui-monospace,monospace;font-size:1.05rem;letter-spacing:.03em}
+.pm-instr{white-space:pre-line}
+.pm-qr{width:200px;max-width:100%;border-radius:12px;background:#fff;padding:8px}
+.pm-reason{color:#E5534B;font-weight:700}
+.pm-row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.pm-note-row{display:grid;gap:4px;padding:10px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;cursor:pointer}
+.pm-note-row.new{border-color:rgba(124,149,255,.5)}
+.pa-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pa-body{display:grid;gap:12px}
+.pa-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) auto auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pa-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pa-ov{position:fixed;inset:0;z-index:300;background:rgba(3,6,20,.72);display:grid;place-items:center;padding:12px;overflow:auto}
+.pa-modal{width:min(1100px,100%);max-height:92vh;overflow:auto;display:grid;gap:12px}
+.pa-split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.pa-shot{min-height:300px;display:grid;place-items:center;border-radius:14px;background:var(--bg-2);overflow:hidden}
+.pa-img{max-width:100%;max-height:70vh;object-fit:contain;display:block}
+.pa-data{display:grid;gap:10px;align-content:start}
+@media (max-width:760px){
+  .pa-row{grid-template-columns:1fr}
+  .pa-split{grid-template-columns:1fr}
+  .pa-act{justify-content:flex-start}
+}

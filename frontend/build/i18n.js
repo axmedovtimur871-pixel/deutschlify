@@ -1,0 +1,238 @@
+/* ---------- Interface language (English / O‘zbekcha) ----------
+   English is the source text. UZ maps each English string to Uzbek; UZP handles strings with numbers or names.
+   T() is applied by h(), note() and the static-page walker in the shell, so new UI text only needs an entry here. */
+let LANG=null;
+function lang(){
+  if(LANG)return LANG;
+  let p;try{p=JSON.parse(localStorage.getItem('dl_prefs')||'{}').ui}catch(e){}
+  return LANG=p==='uz'||p==='en'?p:'uz';
+}
+const UZ={
+/* Privacy */
+'Privacy policy':'Maxfiylik siyosati','Privacy':'Maxfiylik',
+/* AI Lehrer whiteboard */
+'Regel':'Qoida',
+/* AI Sprecher */
+'Talk':'Suhbat',
+'Exercises':'Mashqlar',
+'Send':'Yuborish',
+'Stop':'To‘xtatish',
+'Message':'Xabar',
+'Start talking':'Gapirishni boshlash',
+'Write in German…':'Nemischa yozing…',
+'Explain in Uzbek':'O‘zbekchada tushuntirish',
+'Type instead':'Yozib yuborish',
+'Speak instead':'Ovozli rejim',
+'Speak replies':'Javobni ovozda eshitish',
+'Listen after reply':'Javobdan keyin tinglash',
+'Clear chat':'Suhbatni tozalash',
+'Voice':'Ovoz',
+'Text':'Matn',
+'← Partners':'← Hamkorlar',
+'Thinking…':'O‘ylanmoqda…',
+'Speaking…':'Gapirmoqda…',
+'Ready':'Tayyor',
+'Listening… speak German':'Tinglanmoqda… nemischa gapiring',
+'Nothing was heard. Try again.':'Hech narsa eshitilmadi. Qayta urining.',
+'Messages left today: ':'Bugun qolgan xabarlar: ',
+'In Uzbek':'O‘zbekcha',
+'Choose a partner, then talk German out loud. Each partner speaks and corrects in a different way.':'Hamkorni tanlang va nemischa ovoz chiqarib gapiring. Har bir hamkor o‘zicha tuzatadi.',
+'Start conversation':'Suhbatni boshlash',
+'Log in':'Kirish',
+'Voice needs Chrome, Edge or Safari.':'Ovoz uchun Chrome, Edge yoki Safari kerak.',
+'You can still type with every partner.':'Hamma hamkor bilan yozib ham gaplashish mumkin.',
+'Sign in to talk with your partner.':'Hamkor bilan gaplashish uchun hisobga kiring.',
+'Today’s message limit is used up. It resets tomorrow.':'Bugungi xabar limiti tugadi. Ertaga yangilanadi.',
+'The AI is busy right now. Try again in a moment.':'AI hozir band. Biroz kutib qayta urining.',
+'The AI teacher is not available right now.':'AI o‘qituvchi hozir mavjud emas.',
+'Something went wrong. Please try again.':'Xatolik yuz berdi. Qayta urining.',
+'Microphone access is blocked. Allow it in your browser’s site settings.':'Mikrofonga ruxsat berilmagan. Brauzer sozlamalarida ruxsat bering.',
+'Recording failed. Please try again.':'Yozib olish amalga oshmadi. Qayta urining.',
+'Voice needs Chrome, Edge or Safari. Type your message instead.':'Ovoz uchun Chrome, Edge yoki Safari kerak. Xabarni yozing.',
+'Say “Hallo!” and tell me one thing about your day.':'“Hallo!” deb ayting va kuningiz haqida bitta gap ayting.',
+'Say “Hallo!” and tell me how your day is going.':'“Hallo!” deb ayting va kuningiz qanday o‘tayotganini ayting.',
+'Start with a full German sentence, for example “Ich heiße …”.':'To‘liq nemischa gap bilan boshlang, masalan: “Ich heiße …”.',
+'Tell me something that moved you recently, in German.':'Yaqinda sizni ta’sirlantirgan narsa haqida nemischa gapiring.',
+/* navigation */
+'Home':'Bosh sahifa','Translator':'Tarjimon','Vocabulary':'Lug‘at','Flashcards':'Kartochkalar','Practice':'Mashqlar','Features':'Imkoniyatlar','Login':'Kirish','Register':'Ro‘yxatdan o‘tish','Dashboard':'Kabinet',
+'Overview':'Umumiy','My Vocabulary':'Mening lug‘atim','My Tests':'Testlarim','Statistics':'Statistika','Learning Goals':'Maqsadlar','Achievements':'Yutuqlar','My Profile':'Profilim','Settings':'Sozlamalar',
+'Learn':'O‘rganish','Home page':'Bosh sahifa','Admin':'Admin','Menu':'Menyu','Sign out':'Chiqish','Words':'So‘zlar','Cards':'Kartalar','Profile':'Profil','Account':'Akkaunt',
+'Open menu':'Menyuni ochish','Close menu':'Menyuni yopish','Collapse sidebar':'Yon panelni yig‘ish','Switch to light theme':'Yorug‘ rejimga o‘tish','Switch to dark theme':'Qorong‘i rejimga o‘tish','Switch language':'Tilni almashtirish',
+'Skip to content':'Asosiy qismga o‘tish','Signed out':'Hisobdan chiqdingiz','Close':'Yopish','Copied':'Nusxa olindi','Could not copy':'Nusxa olib bo‘lmadi','Saved':'Saqlandi',
+/* landing */
+'Learn German.':'Nemis tilini o‘rganing.','Your Way.':'O‘zingizcha.','Learn German. Your Way.':'Nemis tilini o‘zingizcha o‘rganing',
+'An intelligent learning experience designed around your goals, your vocabulary, and your progress.':'Maqsadlaringiz, lug‘atingiz va natijalaringiz asosida qurilgan aqlli o‘rganish tajribasi.',
+'Start Learning':'O‘rganishni boshlash','Explore Features':'Imkoniyatlarni ko‘rish','Runs in your browser':'Brauzerda ishlaydi','Levels A1 to C1':'A1 dan C1 gacha','Your words stay on your device':'So‘zlaringiz qurilmangizda qoladi',
+'Interface preview':'Interfeys namunasi','This week':'Shu hafta','lesson paths':'darajali darslar','question types':'savol turi','ways to practise':'mashq usuli','import from photo or PDF':'rasm yoki PDF’dan import',
+'Why DEUTSCH KOMPASS?':'Nega DEUTSCH KOMPASS?','Most apps hand you a fixed list. DEUTSCH KOMPASS is built around the German you actually meet, and it tells you the truth about how well you know it.':'Ko‘p ilovalar tayyor ro‘yxat beradi. DEUTSCH KOMPASS esa siz haqiqatan duch keladigan nemis tili asosida quriladi va uni qanchalik bilishingizni rostini aytadi.',
+'Your vocabulary':'O‘z lug‘atingiz','Build collections from a textbook page, a photo, a PDF or a conversation. You decide what is worth learning.':'Darslik sahifasi, rasm, PDF yoki suhbatdan to‘plam tuzing. Nimani o‘rganishni o‘zingiz hal qilasiz.',
+'Memory-aware review':'Xotiraga mos takrorlash','A spaced-repetition schedule brings each word back shortly before you would forget it.':'Oraliqli takrorlash jadvali har bir so‘zni unutishingizdan sal oldin qaytaradi.',
+'Honest numbers':'Halol raqamlar','Every chart is drawn from your own answers. No inflated streaks and no invented scores.':'Har bir grafik o‘z javoblaringizdan chiziladi. Sun’iy seriyalar ham, o‘ylab topilgan ballar ham yo‘q.',
+'Private by default':'Maxfiylik birinchi o‘rinda','Your vocabulary and progress are stored in your browser, on your own device.':'Lug‘atingiz va natijalaringiz brauzeringizda, o‘z qurilmangizda saqlanadi.',
+'Smart Vocabulary':'Aqlli lug‘at','German words carry an article, a plural and a set of forms. Each entry keeps them together, so you learn the whole word.':'Nemis so‘zlarida artikl, ko‘plik va bir qancha shakllar bor. Har bir yozuv ularni birga saqlaydi, shunda so‘zni to‘liq o‘rganasiz.',
+'Complete entries':'To‘liq yozuvlar','Article, plural, verb forms, example sentences, synonyms and your own notes.':'Artikl, ko‘plik, fe’l shakllari, misol gaplar, sinonimlar va o‘z izohlaringiz.',
+'Add many at once':'Birdaniga ko‘p so‘z','Paste a list such as “gehen - to go” and review every line before saving.':'“gehen - bormoq” kabi ro‘yxatni joylang va saqlashdan oldin har bir qatorni tekshiring.',
+'Import from a photo or PDF':'Rasm yoki PDF’dan import','Text is recognised on your device. Nothing is saved until you confirm it.':'Matn qurilmangizning o‘zida aniqlanadi. Siz tasdiqlamaguningizcha hech narsa saqlanmaydi.',
+'Statuses that mean something':'Ma’noli holatlar','New, Learning, Learned and Difficult are calculated from your answers.':'Yangi, O‘rganilmoqda, O‘rganilgan va Qiyin holatlari javoblaringizdan hisoblanadi.',
+'Open vocabulary':'Lug‘atni ochish','Meaning':'Ma’nosi','Example':'Misol','to understand':'tushunmoq','Example entry · next review in 4 days':'Namuna yozuv · keyingi takrorlash 4 kundan keyin',
+'Personalized Learning':'Shaxsiy o‘rganish','DEUTSCH KOMPASS looks at what is due, what you keep getting wrong and what you have not practised, then suggests the next sensible step.':'DEUTSCH KOMPASS nimaning muddati kelganini, nimada ko‘p xato qilayotganingizni va nimani mashq qilmaganingizni ko‘rib, keyingi to‘g‘ri qadamni taklif qiladi.',
+'A daily plan from your weak spots':'Zaif joylaringizdan tuzilgan kunlik reja','Built from due reviews, difficult words, and your article and writing accuracy.':'Muddati kelgan takrorlashlar, qiyin so‘zlar hamda artikl va yozish aniqligingiz asosida tuziladi.',
+'Review due words':'Muddati kelgan so‘zlarni takrorlash','done':'bajarildi','Article drill':'Artikl mashqi','accuracy under 80%':'aniqlik 80% dan past','Short test':'Qisqa test','none this week':'bu hafta yo‘q','Example plan':'Namuna reja',
+'Goals you set yourself':'O‘zingiz qo‘ygan maqsadlar','A daily word goal, a weekly test goal and the level you are working towards.':'Kunlik so‘z maqsadi, haftalik test maqsadi va siz intilayotgan daraja.',
+'Six ways to practise':'Olti xil mashq','Switch the exercise, keep the same words.':'Mashq turi o‘zgaradi, so‘zlar o‘sha-o‘sha qoladi.','Spaced review':'Oraliqli takrorlash','Writing':'Yozish','Listening':'Tinglash','Sentence builder':'Gap tuzish','Tests':'Testlar',
+'AI Translation':'AI tarjima','In development':'Ishlab chiqilmoqda','We are building an AI translator that understands context and teaches while it translates. It is not available yet, and we will not pretend it is.':'Biz kontekstni tushunadigan va tarjima qilish bilan birga o‘rgatadigan AI tarjimon yaratyapmiz. U hali tayyor emas va biz tayyor deb ko‘rsatmaymiz.',
+'Available today: machine translator':'Hozir mavjud: mashina tarjimoni','German to and from Uzbek, English and Russian, with German read aloud.':'Nemis tili bilan o‘zbek, ingliz va rus tillari o‘rtasida tarjima, nemischa matnni ovozli o‘qish bilan.',
+'Open translator':'Tarjimonni ochish','Planned':'Rejada','Context-aware translation':'Kontekstga mos tarjima','Whole sentences, not word-by-word guesses.':'So‘zma-so‘z emas, butun gap tarjimasi.',
+'The grammar behind the answer':'Javob ortidagi grammatika','Why it is “dem” and not “den”, in plain language.':'Nega “den” emas, “dem” ekanini sodda tilda tushuntiradi.','Formal or informal':'Rasmiy yoki norasmiy','Choose between Sie and du.':'Sie yoki du shaklini tanlang.',
+'Save to vocabulary':'Lug‘atga saqlash','Turn any new word into a flashcard in one step.':'Har qanday yangi so‘zni bir qadamda kartochkaga aylantiring.',
+'Learning Statistics':'O‘rganish statistikasi','Weekly activity, vocabulary growth, test results, article and writing accuracy. All of it measured, none of it estimated.':'Haftalik faollik, lug‘at o‘sishi, test natijalari, artikl va yozish aniqligi. Hammasi o‘lchangan, hech biri taxminiy emas.',
+'Words saved':'Saqlangan so‘zlar','Tests completed':'Topshirilgan testlar','Day streak':'Ketma-ket kunlar','Answer accuracy':'Javoblar aniqligi',
+'Live from this device, counted from your own activity.':'Shu qurilmadan, o‘z faoliyatingizdan hisoblangan.','These are your numbers on this device. They start at zero and grow from your first word.':'Bu sizning shu qurilmadagi raqamlaringiz. Ular noldan boshlanadi va birinchi so‘zingizdan o‘sa boradi.',
+'How It Works':'Qanday ishlaydi','Create your account':'Akkaunt yarating','Set your current level and the goal you are working towards.':'Hozirgi darajangiz va intilayotgan maqsadingizni belgilang.',
+'Add your words':'So‘zlaringizni qo‘shing','Type them, paste a list, or import them from a photo or PDF.':'Yozing, ro‘yxat joylang yoki rasm va PDF’dan import qiling.',
+'Practise a little every day':'Har kuni ozgina mashq qiling','Follow the daily plan, keep your streak and watch real progress build.':'Kunlik rejaga amal qiling, seriyani saqlang va haqiqiy o‘sishni kuzating.',
+'I already have an account':'Menda akkaunt bor','A personal German learning space built around your own vocabulary.':'O‘z lug‘atingiz asosida qurilgan shaxsiy nemis tili maydoni.',
+'Product':'Mahsulot','Lessons A1–C1':'A1–C1 darslari','Reading':'O‘qish','Speaking':'Gapirish','Log in':'Kirish','Made for learners of German.':'Nemis tilini o‘rganuvchilar uchun.',
+/* practice hub and tools */
+'Lessons, skills and exercises in one place.':'Darslar, ko‘nikmalar va mashqlar bir joyda.','Lessons by level':'Darajalar bo‘yicha darslar','Skills':'Ko‘nikmalar','With your vocabulary':'O‘z lug‘atingiz bilan',
+'Short texts with audio and translation.':'Ovoz va tarjimali qisqa matnlar.','Listen and write what you hear.':'Tinglang va eshitganingizni yozing.','Say a phrase and check your pronunciation.':'Iborani ayting va talaffuzingizni tekshiring.',
+'Mock test':'Sinov testi','A quick grammar check.':'Tezkor grammatika tekshiruvi.','Teacher chat':'O‘qituvchi bilan suhbat','Write in Uzbek, get the German.':'O‘zbekcha yozing, nemischasini oling.',
+'Smart practice':'Aqlli mashq','Spaced review, writing, articles, listening.':'Takrorlash, yozish, artikl, tinglash.','Tests, tutor and plan':'Testlar, tutor va reja','Build tests, sentence builder, daily plan.':'Test tuzish, gap tuzish, kunlik reja.',
+'Collections':'To‘plamlar','Create and edit your word lists.':'So‘z ro‘yxatlarini yarating va tahrirlang.','Photo, PDF or text':'Rasm, PDF yoki matn','Extract words from any German text.':'Istalgan nemischa matndan so‘z ajrating.',
+'· Reading':'· O‘qish','· Listening':'· Tinglash','· Speaking':'· Gapirish','· Mock test':'· Sinov testi','· Teacher chat':'· O‘qituvchi bilan suhbat',
+'Read, listen, then reveal the translation.':'O‘qing, tinglang, so‘ng tarjimasini oching.','Listen':'Tinglash','Slow':'Sekin','Next sentence':'Keyingi gap','Your answer':'Javobingiz','Write in German…':'Nemischa yozing…','Check':'Tekshirish','Translation':'Tarjimasi',
+'Correct.':'To‘g‘ri.','Not quite.':'Noto‘g‘ri.','Correct answer:':'To‘g‘ri javob:','Your browser does not support speech output.':'Brauzeringiz ovozni qo‘llamaydi.',
+'Machine translation for quick lookups.':'Tezkor qidiruv uchun mashina tarjimasi.','AI translation in development':'AI tarjima ishlab chiqilmoqda','Text':'Matn','Type or paste text…':'Matnni yozing yoki joylang…','Language pair':'Til juftligi',
+'German → Uzbek':'Nemischa → O‘zbekcha','Uzbek → German':'O‘zbekcha → Nemischa','German → English':'Nemischa → Inglizcha','English → German':'Inglizcha → Nemischa','German → Russian':'Nemischa → Ruscha','Russian → German':'Ruscha → Nemischa',
+'Translate':'Tarjima qilish','The translation appears here.':'Tarjima shu yerda chiqadi.','Read German aloud':'Nemischa o‘qib berish','Copy':'Nusxa olish','No translation found.':'Tarjima topilmadi.','Could not translate. Check your connection and try again.':'Tarjima qilib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.',
+'Write a sentence in Uzbek and get it in German.':'O‘zbekcha gap yozing va nemischasini oling.','Hallo! Write a sentence in Uzbek and I will give you the German.':'Hallo! O‘zbekcha gap yozing, men nemischasini aytaman.','Write a message…':'Xabar yozing…','Message':'Xabar','Send':'Yuborish','Something went wrong. Please try again.':'Xatolik yuz berdi. Qayta urinib ko‘ring.',
+'Listen, repeat, and see how much was understood.':'Tinglang, takrorlang va qanchasi tushunilganini ko‘ring.','Speak':'Gapirish','Next':'Keyingi','Speech recognition is not available in this browser. Try Chrome or Edge.':'Bu brauzerda nutqni tanish ishlamaydi. Chrome yoki Edge’dan foydalaning.','Allow microphone access and try again.':'Mikrofonga ruxsat bering va qayta urining.','Listening…':'Tinglayapman…',
+'Six quick grammar questions.':'Oltita tezkor grammatika savoli.','Result':'Natija','Start again':'Qayta boshlash',
+/* dashboard */
+'Your session has expired':'Sessiya tugagan','Your dashboard is waiting':'Kabinetingiz sizni kutmoqda','Log in again to continue where you left off.':'Davom etish uchun qayta kiring.','Log in or create an account to see your overview, statistics, goals and achievements.':'Umumiy ko‘rinish, statistika, maqsad va yutuqlarni ko‘rish uchun kiring yoki akkaunt yarating.','Create account':'Akkaunt yaratish',
+'Add your first words and this page will start to fill in.':'Birinchi so‘zlaringizni qo‘shing, shunda bu sahifa to‘la boshlaydi.','Today’s goal is done. Schön gemacht.':'Bugungi maqsad bajarildi. Schön gemacht.','Nothing is overdue. A good day to learn something new.':'Kechikkan narsa yo‘q. Yangi narsa o‘rganish uchun yaxshi kun.',
+'Add words':'So‘z qo‘shish','Daily reminder':'Kunlik eslatma','Today’s learning goal':'Bugungi maqsad','Goal reached':'Maqsad bajarildi','Vocabulary progress':'Lug‘at progressi','Open':'Ochish','word':'ta so‘z','words':'ta so‘z',
+'New':'Yangi','Learning':'O‘rganilmoqda','Learned':'O‘rganilgan','Difficult':'Qiyin','No words yet. Your progress bar appears with the first one.':'Hali so‘z yo‘q. Progress chizig‘i birinchi so‘z bilan paydo bo‘ladi.','Add your first word':'Birinchi so‘zni qo‘shing',
+'Recommended next':'Keyingi tavsiya','Start':'Boshlash','You are all caught up':'Hammasi bajarilgan','Nothing needs attention right now. Free practice keeps things fresh.':'Hozircha shoshilinch narsa yo‘q. Erkin mashq bilimni yangilab turadi.','Free practice':'Erkin mashq',
+'Start with a few words':'Bir nechta so‘zdan boshlang','Recommendations are built from your own results, so they begin once you have words to practise.':'Tavsiyalar o‘z natijalaringizdan tuziladi, shuning uchun ular mashq qiladigan so‘zlar paydo bo‘lgach boshlanadi.','Create a collection':'To‘plam yaratish',
+'Review your due words':'Muddati kelgan so‘zlarni takrorlang','Work on difficult words':'Qiyin so‘zlar ustida ishlang','Practise der, die, das':'der, die, das mashqi','Practise writing':'Yozish mashqi','Learn new words':'Yangi so‘zlarni o‘rganing',
+'Try the sentence builder':'Gap tuzishni sinab ko‘ring','You have not built a sentence yet.':'Siz hali gap tuzmagansiz.','Take a short test':'Qisqa test topshiring','No test in the last 7 days.':'So‘nggi 7 kunda test topshirilmagan.',
+'Weekly learning':'Haftalik o‘rganish','No practice recorded in the last two weeks.':'So‘nggi ikki haftada mashq qayd etilmagan.','Sun':'Ya','Mon':'Du','Tue':'Se','Wed':'Ch','Thu':'Pa','Fri':'Ju','Sat':'Sh',
+'Continue learning':'Davom ettirish','Continue':'Davom etish','Practise':'Mashq','Nothing in progress. Everything is up to date.':'Tugallanmagan ish yo‘q. Hammasi joyida.','Unfinished tests and due reviews will appear here.':'Tugallanmagan testlar va muddati kelgan takrorlashlar shu yerda ko‘rinadi.','All practice options':'Barcha mashq turlari',
+'Recent activity':'So‘nggi faollik','Deleted word':'O‘chirilgan so‘z','Your latest answers will be listed here once you start practising.':'Mashq qilishni boshlaganingizda so‘nggi javoblaringiz shu yerda ko‘rinadi.','View all':'Hammasi','Unlocked':'Ochilgan',
+'Not enough word data for a test yet.':'Test uchun so‘z ma’lumoti hali yetarli emas.','No matching words for this exercise yet.':'Bu mashq uchun mos so‘z hali yo‘q.','Not enough data yet.':'Ma’lumot hali yetarli emas.',
+'First 100 words':'Birinchi 100 ta so‘z','Save 100 words':'100 ta so‘z saqlang','500-word mark':'500 ta so‘z','Save 500 words':'500 ta so‘z saqlang','1,000-word mark':'1000 ta so‘z','Save 1,000 words':'1000 ta so‘z saqlang',
+'7-day streak':'7 kunlik seriya','Practise 7 days in a row':'7 kun ketma-ket mashq qiling','30-day streak':'30 kunlik seriya','Practise 30 days in a row':'30 kun ketma-ket mashq qiling','Vocabulary expert':'Lug‘at eksperti','Master 50 words':'50 ta so‘zni o‘zlashtiring',
+'Test master':'Test ustasi','Complete 10 tests with an average above 80%':'10 ta test topshiring, o‘rtacha ball 80% dan yuqori bo‘lsin','First test':'Birinchi test','Finish one vocabulary test':'Bitta lug‘at testini yakunlang','Five tests':'5 ta test','Finish 5 tests':'5 ta testni yakunlang',
+'20 words practised':'20 ta so‘z mashq qilindi','Practise 20 words at least once':'20 ta so‘zni kamida bir marta mashq qiling','10 solid words':'10 ta mustahkam so‘z','Get 10 words to a 21-day review interval':'10 ta so‘z 21 kunlik takrorlash oralig‘iga yetsin',
+'Article accuracy':'Artikl aniqligi','80% accuracy over at least 20 answers':'Kamida 20 ta javobda 80% aniqlik','3 days in a row':'3 kun ketma-ket','Practise 3 days in a row':'Ketma-ket 3 kun mashq qiling','A full week':'To‘liq hafta',
+'Collection mastered':'To‘plam o‘zlashtirildi','Master every word in a collection of 10 or more':'Kamida 10 so‘zli to‘plamning barcha so‘zlarini o‘zlashtiring','Weekly challenge':'Haftalik challenge','Practise on 5 of the last 7 days':'Oxirgi 7 kunning 5 tasida mashq qiling',
+/* vocabulary, flashcards, tests */
+'Search':'Qidirish','Search by word or translation…':'So‘z yoki tarjima bo‘yicha qidirish…','Status':'Holat','All statuses':'Barcha holatlar','Favourites':'Sevimlilar','Collection':'To‘plam','All collections':'Barcha to‘plamlar',
+'No words yet':'Hali so‘z yo‘q','Create a collection and add your first German word. Flashcards, practice and statistics all start here.':'To‘plam yarating va birinchi nemischa so‘zingizni qo‘shing. Kartochkalar, mashqlar va statistika shundan boshlanadi.',
+'Nothing matches these filters.':'Bu filtrlarga mos narsa topilmadi.','Remove from favourites':'Sevimlilardan olib tashlash','Add to favourites':'Sevimlilarga qo‘shish','Edit':'Tahrirlash','Mark as not learned':'O‘rganilmagan deb belgilash','Mark as learned':'O‘rganilgan deb belgilash','Delete':'O‘chirish',
+'Showing the first 100. Use search or filters to narrow the list.':'Dastlabki 100 tasi ko‘rsatildi. Qidiruv yoki filtrdan foydalaning.','Source':'Manba','All words':'Barcha so‘zlar','Difficult words':'Qiyin so‘zlar',
+'No words in this source':'Bu manbada so‘z yo‘q','No flashcards yet':'Hali kartochka yo‘q','Choose a different source above.':'Yuqoridan boshqa manbani tanlang.','Flashcards are made from the words you save. Add a few and they appear here.':'Kartochkalar siz saqlagan so‘zlardan yaratiladi. Bir nechta so‘z qo‘shing, ular shu yerda paydo bo‘ladi.',
+'Tap the card to see the answer':'Javobni ko‘rish uchun kartani bosing','No translation yet':'Tarjima kiritilmagan','Synonyms':'Sinonimlar','Antonyms':'Antonimlar','Flashcard, press to flip':'Kartochka, aylantirish uchun bosing',
+'I know this':'Bilaman','Needs practice':'Mashq kerak','← Previous':'← Oldingi','Next →':'Keyingi →','Shuffle':'Aralashtirish',
+'New test':'Yangi test','No tests yet':'Hali test yo‘q','Build a test from your own vocabulary. Every result is saved here with the questions you missed.':'O‘z lug‘atingizdan test tuzing. Har bir natija xato qilingan savollar bilan birga shu yerda saqlanadi.','Create a test':'Test yaratish',
+'Excellent':'A’lo','Good':'Yaxshi','Needs review':'Takrorlash kerak','Review mistakes':'Xatolarni ko‘rish','← My Tests':'← Testlarim','Mistakes':'Xatolar',
+/* statistics, goals */
+'No data yet':'Hali ma’lumot yo‘q','Add words and practise. Every chart on this page is drawn from your own activity.':'So‘z qo‘shing va mashq qiling. Bu sahifadagi har bir grafik o‘z faoliyatingizdan chiziladi.',
+'Mastered':'O‘zlashtirilgan','Due for review':'Takrorlash kerak','Writing accuracy':'Yozish aniqligi','Weekly activity':'Haftalik faollik','Vocabulary growth, last 30 days':'Lug‘at o‘sishi, so‘nggi 30 kun','Test results':'Test natijalari','No tests yet.':'Hali test yo‘q.','Today':'Bugun','Other':'Boshqa',
+'Time spent practising is not measured yet.':'Mashq vaqti hozircha o‘lchanmaydi.','Save':'Saqlash','Choose a goal between 1 and 500.':'Maqsad 1 dan 500 gacha bo‘lsin.','Goal saved':'Maqsad saqlandi','Goal type':'Maqsad turi','Reach a level':'Darajaga yetish','My own goal':'O‘z maqsadim',
+'Name (for example: read 15 minutes a day)':'Nomi (masalan: kuniga 15 daqiqa o‘qish)','Target level':'Maqsad daraja','Edit goal':'Maqsadni tahrirlash','New goal':'Yangi maqsad','A name is required (up to 80 characters).':'Nom majburiy (80 belgigacha).','Cancel':'Bekor qilish',
+'Daily word goal':'Kunlik so‘z maqsadi','Weekly test goal':'Haftalik test maqsadi','Done today':'Bugun bajarildi','Not done today':'Bugun bajarilmagan','Earned only from real activity':'Faqat haqiqiy faoliyat uchun beriladi',
+/* profile, settings */
+'Please choose an image file.':'Rasm faylini tanlang.','The image must be smaller than 8 MB.':'Rasm 8 MB dan kichik bo‘lsin.','Profile picture':'Profil rasmi','Photo selected. Save to keep it.':'Rasm tanlandi. Saqlashni unutmang.','The image could not be read.':'Rasmni o‘qib bo‘lmadi.',
+'First name':'Ism','Last name':'Familiya','Username':'Username','Email':'Email','German level':'Nemis tili darajasi','Learning goal':'O‘rganish maqsadi','For example: pass the B1 exam by June':'Masalan: iyungacha B1 imtihonini topshirish',
+'Save changes':'O‘zgarishlarni saqlash','Enter a valid email address.':'To‘g‘ri email manzil kiriting.','Another account already uses this email.':'Bu email boshqa akkauntda ishlatilgan.','Profile saved':'Profil saqlandi','Edit profile':'Profilni tahrirlash','Edit Profile':'Profilni tahrirlash',
+'Choose photo':'Rasm tanlash','Remove':'Olib tashlash','Square images work best. Stored on this device.':'Kvadrat rasm eng yaxshi ko‘rinadi. Shu qurilmada saqlanadi.','Not set':'Kiritilmagan','Member since':'A’zo bo‘lgan sana',
+'Total vocabulary':'Jami so‘zlar','Completed tests':'Topshirilgan testlar','Learning streak, days':'Ketma-ket kunlar','Answers this week':'Shu haftadagi javoblar','Current level':'Hozirgi daraja','Change it in Edit Profile':'Profilni tahrirlashda o‘zgartiring',
+'Learning goals':'O‘rganish maqsadlari','Manage':'Boshqarish','Theme':'Rejim','Match my device':'Qurilma sozlamasi','Light':'Yorug‘','Dark':'Qorong‘i','Default translation language':'Asosiy tarjima tili','Uzbek':'O‘zbekcha','English':'Inglizcha','Russian':'Ruscha','Interface language':'Interfeys tili',
+'Current password':'Joriy parol','New password':'Yangi parol','Repeat new password':'Yangi parolni takrorlang','Update password':'Parolni yangilash','Your browser does not support secure sign-in here (HTTPS is required).':'Brauzeringiz xavfsiz kirishni qo‘llamaydi (HTTPS kerak).',
+'The new password needs at least 6 characters.':'Yangi parol kamida 6 belgi bo‘lsin.','The new passwords do not match.':'Yangi parollar mos kelmadi.','The current password is not correct.':'Joriy parol noto‘g‘ri.','Password updated.':'Parol yangilandi.',
+'Appearance and language':'Ko‘rinish va til','Reminders':'Eslatmalar','Show a daily reminder on my overview':'Umumiy sahifada kunlik eslatmani ko‘rsatish','The reminder appears inside DEUTSCH KOMPASS. No push notifications are sent.':'Eslatma DEUTSCH KOMPASS ichida ko‘rinadi. Push xabar yuborilmaydi.',
+'Password':'Parol','Your account and learning data are stored in this browser only. They do not sync to other devices yet.':'Akkauntingiz va o‘quv ma’lumotlaringiz faqat shu brauzerda saqlanadi. Ular boshqa qurilmalar bilan hozircha sinxronlanmaydi.','Admin panel':'Admin panel',
+/* auth */
+'Show password':'Parolni ko‘rsatish','Hide password':'Parolni yashirish','Name':'Ism','Your name':'Ismingiz','At least 6 characters':'Kamida 6 belgi','Repeat password':'Parolni takrorlang',
+'Please enter at least 2 characters.':'Kamida 2 ta belgi kiriting.','That does not look like an email address.':'Bu email manzilga o‘xshamaydi.','Use at least 6 characters.':'Kamida 6 ta belgi ishlating.','The passwords do not match.':'Parollar mos kelmadi.',
+'Please fill in your name, email and password.':'Ism, email va parolni kiriting.','Please enter your email and password.':'Email va parolni kiriting.','Please check the highlighted fields.':'Belgilangan maydonlarni tekshiring.','The email or password is not correct.':'Email yoki parol noto‘g‘ri.',
+'Account created. Willkommen!':'Akkaunt yaratildi. Willkommen!','Welcome back.':'Xush kelibsiz.','Create your':'Akkaunt','account.':'yarating.','Welcome':'Xush','back.':'kelibsiz.',
+'Set up your personal space for learning German.':'Nemis tilini o‘rganish uchun shaxsiy maydoningizni sozlang.','Log in to continue with your vocabulary.':'Lug‘atingiz bilan davom etish uchun kiring.',
+'Accounts are currently stored in this browser only and do not sync between devices. The first account created on a device becomes its admin.':'Akkauntlar hozircha faqat shu brauzerda saqlanadi va qurilmalar o‘rtasida sinxronlanmaydi. Qurilmadagi birinchi akkaunt admin bo‘ladi.',
+'← Back to home':'← Bosh sahifaga','Practice makes the master. A German proverb, and the whole idea behind this app.':'Mashq ustani yaratadi. Nemis maqoli va shu ilovaning asosiy g‘oyasi.',
+'Please enter your name (2 to 60 characters).':'Ismni kiriting (2–60 belgi).','That email address is not valid.':'Email noto‘g‘ri.','The password needs at least 6 characters.':'Parol kamida 6 belgi bo‘lsin.','An account with this email already exists.':'Bu email bilan akkaunt allaqachon bor.',
+'First name is required (up to 40 characters).':'Ism 1–40 belgi bo‘lsin.','Last name can be up to 40 characters.':'Familiya 40 belgidan oshmasin.','Username: 3 to 20 lowercase letters, digits, underscores or dots.':'Username: 3–20 ta kichik lotin harf, raqam, _ yoki nuqta.',
+'That username is already taken.':'Bu username band.','Please choose a level.':'Darajani tanlang.','The learning goal can be up to 120 characters.':'Maqsad 120 belgidan oshmasin.'
+};
+Object.assign(UZ,{
+'Learning German is now easier.':'Nemis tilini o‘rganish endi osonroq.','Learn with AI, speak, and reach your goal.':'AI yordamida o‘rganing, gapiring va o‘z maqsadingizga erishing.',
+'Learn German with your personal AI teacher.':'Shaxsiy AI o‘qituvchingiz bilan nemis tilini o‘rganing.','German conversation':'Nemis tilida suhbat','Grammar explanations':'Grammatika tushuntirishlari','Vocabulary explanations':'So‘zlarni tushuntirish','Sentence correction':'Gaplarni tuzatish','Personalised learning, A1–C1':'Shaxsiy o‘rganish, A1–C1',
+'Start with the teacher':'Lehrer bilan boshlash','AI connection pending':'AI ulanishi kutilmoqda','Develop your German speaking and pronunciation.':'Nemis tilida gapirish va talaffuzingizni rivojlantiring.',
+'Speaking practice':'Gapirish mashqi','Repeat-after-me exercises':'Takrorlash mashqlari','Voice interaction':'Ovoz bilan ishlash','Recognised-text feedback':'Aniqlangan matn bo‘yicha natija','Exercises by level':'Daraja bo‘yicha mashqlar','Start speaking':'Gapirishni boshlash',
+'Save words, learn them and remember them.':'So‘zlarni saqlang, o‘rganing va eslab qoling.','Go to my vocabulary':'Lug‘atimga o‘tish','Shortcuts':'Tezkor havolalar','Lessons':'Darslar','From A1 to C1.':'A1 dan C1 gacha.','Exercises':'Mashqlar','Reading, listening, tests.':'O‘qish, tinglash, testlar.',
+'Review your saved words.':'Saqlangan so‘zlarni takrorlang.','Machine translation for quick lookups.':'Tezkor qidiruv uchun mashina tarjimasi.','Your progress on this device':'Shu qurilmadagi natijalaringiz','Your progress':'Natijalaringiz',
+'My results':'Natijalarim','More':'Yana','Home':'Bosh sahifa','My lessons':'Darslarim','Which level do you want to study?':'Qaysi darajada o‘rganmoqchisiz?','Exercise centre':'Mashqlar markazi','Choose the skill you need.':'O‘zingizga kerakli ko‘nikmani tanlang.',
+'Say a phrase and see what was recognised.':'Iborani ayting va nima aniqlanganini ko‘ring.','Grammar':'Grammatika','A separate grammar course is not ready yet. Grammar topics are inside the lessons.':'Alohida grammatika kursi hali tayyor emas. Grammatika mavzulari darslar ichida.','Coming soon':'Tez orada',
+'What shall we learn today?':'Bugun nimani o‘rganamiz?','Change':'O‘zgartirish','Goal reached. Well done!':'Maqsad bajarildi. Barakalla!','A good start. Keep going.':'Yaxshi boshladingiz. Davom eting.','A few minutes are enough to begin.':'Boshlash uchun bir necha daqiqa yetadi.',
+'Your last lesson and unfinished exercises will appear here.':'Oxirgi darsingiz va tugallanmagan mashqlar shu yerda ko‘rinadi.','Open lessons':'Darslarni ochish','Saved words':'Saqlangan so‘zlar','Completed lessons':'Tugatilgan darslar','Exercises today':'Bugungi mashqlar',
+'What shall we practise in German today?':'Bugun nemis tilida nimani mashq qilamiz?','Level':'Daraja','New conversation':'Yangi suhbat','Write in Uzbek or German…':'O‘zbekcha yoki nemischa yozing…','Write a sentence in Uzbek…':'O‘zbekcha gap yozing…',
+'AI Lehrer is not connected yet.':'AI Lehrer hali ulanmagan.','Conversation, grammar help and corrections need the AI service. For now this page translates Uzbek sentences into German (machine translation).':'Suhbat, grammatika yordami va xatolarni tuzatish uchun AI xizmati kerak. Hozircha bu sahifa o‘zbekcha gaplarni nemischaga tarjima qiladi (mashina tarjimasi).',
+'Free conversation':'Erkin suhbat','Talk in German about everyday topics.':'Nemis tilida kundalik mavzularda gaplashing.','Rules explained simply, with examples.':'Qoidalar sodda misollar bilan tushuntiriladi.','Check my text':'Matnni tekshirish','See the mistakes in sentences you wrote.':'Yozgan gaplaringizdagi xatolarni ko‘ring.','Needs AI':'AI kerak',
+'Let’s talk in German.':'Men bilan nemischa suhbatlash.','Explain a grammar topic to me:':'Menga grammatika mavzusini tushuntir:','Check this text and explain my mistakes:':'Bu matnni tekshir va xatolarimni tushuntir:',
+'Explain my mistakes.':'Xatolarimni tushuntir.','Explain it more simply.':'Soddaroq tushuntir.','Give me another example.':'Yana misol ber.','Talk with me in German.':'Men bilan nemischa suhbatlash.',
+'Your conversations will be saved here, in this browser.':'Suhbatlaringiz shu yerda, shu brauzerda saqlanadi.','The teacher did not answer. Check your connection and try again.':'O‘qituvchi javob bermadi. Internetni tekshirib, qayta urinib ko‘ring.','Try again':'Qayta urinish',
+'Hallo! Ask me anything about German, or choose how you want to practise.':'Hallo! Nemis tili haqida istalgan savolni bering yoki mashq turini tanlang.',
+'Practise speaking German aloud.':'Nemis tilida ovoz chiqarib gapirishni mashq qiling.','This browser cannot recognise speech.':'Bu brauzer nutqni aniqlay olmaydi.','Open DEUTSCH KOMPASS in Chrome, Edge or Safari to use the microphone exercises. Listening to the phrases still works here.':'Mikrofon mashqlari uchun DEUTSCH KOMPASS’ni Chrome, Edge yoki Safari’da oching. Iboralarni tinglash bu yerda ham ishlaydi.',
+'Everyday phrases':'Kundalik iboralar','Listen, then repeat the phrase aloud.':'Tinglang, so‘ng iborani ovoz chiqarib takrorlang.','Question and answer':'Savol-javob','Answer simple questions in German.':'Oddiy savollarga nemis tilida javob bering.','Picture description':'Rasmni tasvirlash','Describe what you see in German.':'Ko‘rganingizni nemischa ifodalang.',
+'Topic-based speaking':'Mavzu bo‘yicha gapirish','Speak for a minute about one topic.':'Bitta mavzu haqida bir daqiqa gapiring.','Free speaking':'Erkin gapirish','Say anything in German and read it back.':'Nemischa istalgan narsani ayting va matnini ko‘ring.','No exercises for this level yet':'Bu daraja uchun hali mashq yo‘q',
+'Recent attempts':'Oxirgi urinishlar','Your spoken attempts will be listed here.':'Gapirib ko‘rgan urinishlaringiz shu yerda ko‘rinadi.','Results show the words your browser recognised. Pronunciation is not scored.':'Natijada brauzeringiz aniqlagan so‘zlar ko‘rsatiladi. Talaffuz ball bilan baholanmaydi.',
+'Listen to the phrase, press the microphone and repeat it. You will see which words were recognised.':'Iborani tinglang, mikrofonni bosing va takrorlang. Qaysi so‘zlar aniqlanganini ko‘rasiz.','Listen to the question, press the microphone and answer in German with a full sentence.':'Savolni tinglang, mikrofonni bosing va nemischa to‘liq gap bilan javob bering.',
+'Read the topic, press the microphone and say three or four sentences about it.':'Mavzuni o‘qing, mikrofonni bosing va u haqida uch-to‘rt gap ayting.','Press the microphone and speak freely in German. The recognised text appears below.':'Mikrofonni bosing va nemis tilida erkin gapiring. Aniqlangan matn pastda chiqadi.',
+'Start recording':'Yozishni boshlash','Stop recording':'Yozishni to‘xtatish','Listening… speak now':'Tinglayapman… gapiring','Processing…':'Qayta ishlanmoqda…','Ready — press the microphone':'Tayyor — mikrofonni bosing','Review with AI Lehrer':'AI Lehrer bilan ko‘rish','← All exercises':'← Barcha mashqlar',
+'Microphone access is blocked. Allow it in your browser’s site settings and try again.':'Mikrofonga ruxsat berilmagan. Brauzer sozlamalarida ruxsat bering va qayta urining.','Nothing was heard. Move closer to the microphone and try again.':'Hech narsa eshitilmadi. Mikrofonga yaqinroq gapirib, qayta urining.','Recording failed. Please try again.':'Yozib bo‘lmadi. Qayta urinib ko‘ring.',
+'Continue learning':'Davom ettirish','Profile':'Profil','Vocabulary':'Lug‘at'
+});
+const MODE_UZ={review:'takrorlash',writing:'yozish',article:'artikl',listening:'tinglash',test:'test'};
+const UZP=[
+[/^(\d+) words? due for review today\.$/,'$1 ta so‘z bugun takrorlashga tayyor.'],[/^(\d+) words? left to reach today’s goal\.$/,'Bugungi maqsadga yana $1 ta so‘z qoldi.'],[/^(\d+) of (\d+) words practised$/,'$2 tadan $1 ta so‘z mashq qilindi'],
+[/^\/ (\d+) words$/,'/ $1 ta so‘z'],[/^of (\d+) words$/,'/ $1 ta so‘z'],[/^(\d+) words? to go$/,'yana $1 ta so‘z'],[/^(\d+) words?$/,'$1 ta so‘z'],
+[/^(\d+) days? in a row · best (\d+) days?$/,'$1 kun ketma-ket · eng uzun $2 kun'],[/^No active streak · best (\d+) days?$/,'Faol seriya yo‘q · eng uzun $1 kun'],
+[/^(\d+) words? keep slipping\. A short, focused round helps\.$/,'$1 ta so‘z qayta-qayta unutilmoqda. Qisqa, jamlangan mashq yordam beradi.'],
+[/^Your article accuracy is (\d+)% over (\d+) answers?\.$/,'Artikl aniqligingiz $1% ($2 ta javob).'],[/^Your writing accuracy is (\d+)% over (\d+) answers?\.$/,'Yozish aniqligingiz $1% ($2 ta javob).'],[/^(\d+) saved words? not studied yet\.$/,'$1 ta saqlangan so‘z hali o‘rganilmagan.'],
+[/^(\d+) answers? this week · (\d+) the week before$/,'Shu hafta $1 ta javob · oldingi hafta $2'],[/^Resume test · (\d+) of (\d+) answered$/,'Testni davom ettirish · $2 tadan $1 tasiga javob berilgan'],
+[/^Review (\d+) due words?$/,'$1 ta so‘zni takrorlash'],[/^(\d+) difficult words?$/,'$1 ta qiyin so‘z'],[/^(\d+) new words? to learn$/,'$1 ta yangi so‘z'],
+[/^(review|writing|article|listening|test) · (.+)$/,(m,a,b)=>MODE_UZ[a]+' · '+b],[/^Achievements · (\d+) of (\d+)$/,'Yutuqlar · $2 tadan $1'],
+[/^Review difficult words \((\d+)\)$/,'Qiyin so‘zlarni takrorlash ($1)'],[/^Practise difficult words \((\d+)\)$/,'Qiyin so‘zlarni mashq qilish ($1)'],[/^Known: (\d+) · Needs practice: (\d+)$/,'Bilaman: $1 · Mashq kerak: $2'],
+[/^(\S+) · (\d+) questions? · (\d+) correct · (\d+) wrong$/,'$1 · $2 ta savol · $3 to‘g‘ri · $4 noto‘g‘ri'],[/^Score of your last (\d+) tests?$/,'So‘nggi $1 ta test natijasi'],
+[/^Mock test: best score (.+)$/,'Sinov testi: eng yaxshi natija $1'],[/^Speaking: (.+) understood$/,'Gapirish: $1 tushunildi'],[/^(\d+) of (\d+) words today$/,'Bugun $2 tadan $1 ta so‘z'],[/^(\d+) of (\d+) tests this week$/,'Shu hafta $2 tadan $1 ta test'],
+[/^Reach level (\w+)$/,'$1 darajasiga yetish'],[/^Current level: (\w+)$/,'Hozirgi daraja: $1'],[/^of (\d+) unlocked$/,'/ $1 ochilgan'],[/^Unlocked · (.+)$/,'Ochilgan · $1'],[/^Level (\w+)$/,'Daraja $1'],[/^Best: (\d+) days?$/,'Eng uzun: $1 kun'],
+[/^Daily: (\d+) words$/,'Kunlik: $1 ta so‘z'],[/^Weekly: (\d+) tests?$/,'Haftalik: $1 ta test'],[/^Welcome back, (.+)$/,'Xush kelibsiz, $1'],[/^Sentence (\d+) of (\d+)$/,'Gap $1 / $2'],[/^Heard: (.+) · (\d+)% match$/,'Eshitildi: $1 · $2% mos'],[/^Result: (.+)$/,'Natija: $1'],
+[/^Delete “(.+)”\? This cannot be undone\.$/,'“$1” o‘chirilsinmi? Buni qaytarib bo‘lmaydi.'],[/^Delete the goal “(.+)”\?$/,'“$1” maqsadi o‘chirilsinmi?']
+];
+function T(s){
+  if(typeof s!=='string'||lang()!=='uz')return s;
+  const c=s.replace(/\s+/g,' ').trim();if(!c)return s;
+  let r=UZ[c];
+  if(r===undefined){for(const p of UZP){if(p[0].test(c)){r=c.replace(p[0],p[1]);break}}}
+  return r===undefined?s:s.replace(/^(\s*)[\s\S]*?(\s*)$/,(m,a,b)=>a+r+b);
+}
+const tr1=s=>T(s);
+Object.assign(UZ,{'Sign in to use AI Lehrer':'AI Lehrer uchun hisobga kiring','The AI teacher needs an online account so that your daily messages are protected. Your vocabulary and progress stay in this browser.':'AI o‘qituvchi uchun onlayn hisob kerak: shunda kunlik xabarlaringiz himoyalanadi. Lug‘atingiz va natijalaringiz shu brauzerda qoladi.',
+'An account with this email already exists. Log in instead.':'Bu email bilan hisob allaqachon bor. Kirish tugmasini bosing.','Please confirm your email first: open the link we sent you.':'Avval emailingizni tasdiqlang: yuborilgan havolani oching.','Too many attempts. Please wait a few minutes.':'Urinishlar juda ko‘p. Bir necha daqiqa kuting.',
+'We sent a confirmation link to your email. Open it, then log in here.':'Emailingizga tasdiqlash havolasi yuborildi. Uni oching, so‘ng shu yerda kiring.','Could not sign in. Check your connection and try again.':'Kirib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.',
+'You have used all of today’s AI messages. They renew tomorrow.':'Bugungi AI xabarlaringiz tugadi. Ertaga yangilanadi.','The AI service is not set up correctly yet. Please try again later.':'AI xizmati hali to‘g‘ri sozlanmagan. Keyinroq urinib ko‘ring.','The teacher is busy right now. Try again in a moment.':'O‘qituvchi hozir band. Birozdan keyin urinib ko‘ring.'});
+Object.assign(UZ,{'Board':'Doska','Chat':'Suhbat','Name a topic and the teacher explains it on the board, step by step.':'Mavzuni ayting — o‘qituvchi uni doskada qadam-baqadam tushuntiradi.','Topic':'Mavzu','For example: Perfekt, Dativ, modal verbs…':'Masalan: Perfekt, Dativ, modal fe’llar…',
+'Explain':'Tushuntir','Write the topic you want explained.':'Tushuntirilishi kerak bo‘lgan mavzuni yozing.','The teacher is preparing the board… this takes about 10–15 seconds.':'O‘qituvchi doskani tayyorlayapti… bu 10–15 soniya oladi.','I can only explain topics about learning German.':'Men faqat nemis tili mavzularini tushuntira olaman.',
+'Which topic shall I explain?':'Qaysi mavzuni tushuntiray?','Play':'Ijro etish','Pause':'To‘xtatish','Explanation':'Tushuntirish','Your answer in German':'Nemischa javobingiz','Correct!':'To‘g‘ri!','Expected:':'To‘g‘ri javob:','Check yourself':'O‘zingizni tekshiring','Ask in chat':'Suhbatda so‘rash',
+'Tap a German line to hear it. The lesson is written by AI: if something looks wrong, ask in the chat or check your textbook.':'Nemischa qatorni bossangiz, o‘qib beriladi. Darsni AI yozadi: biror narsa noto‘g‘ri ko‘rinsa, suhbatda so‘rang yoki darsligingizdan tekshiring.'});
+UZP.push([/^Saved lessons \((\d+)\)$/,'Saqlangan darslar ($1)']);
+Object.assign(UZ,{'This device has no German voice. Add German in your text-to-speech settings, or open the site in Chrome.':'Bu qurilmada nemischa ovoz yo‘q. Telefon sozlamalaridagi «Matnni nutqqa aylantirish» bo‘limida nemis tilini qo‘shing yoki saytni Chrome’da oching.'});
+Object.assign(UZ,{'The Uzbek voice is not available right now.':'O‘zbekcha ovoz hozircha mavjud emas.','Press play to hear the explanation, or tap a German line to hear it. The lesson is written by AI: if something looks wrong, ask in the chat or check your textbook.':'Tushuntirishni eshitish uchun ijro tugmasini bosing, nemischa qatorni bossangiz u o‘qib beriladi. Darsni AI yozadi: biror narsa noto‘g‘ri ko‘rinsa, suhbatda so‘rang yoki darsligingizdan tekshiring.'});
+Object.assign(UZ,{'One word gets a definition, an example, synonyms and antonyms. Longer texts are machine translated.':'Bitta so‘z uchun ta’rif, misol, sinonim va antonimlar chiqadi. Uzunroq matnlar mashina tarjimasi bilan tarjima qilinadi.',
+'Log in to AI Lehrer to see definitions, examples and synonyms.':'Ta’rif, misol va sinonimlarni ko‘rish uchun AI Lehrer’ga kiring.','This does not look like a dictionary word, so here is the machine translation.':'Bu lug‘at so‘ziga o‘xshamaydi, shuning uchun mashina tarjimasi ko‘rsatildi.','The dictionary is unavailable right now, so here is the machine translation.':'Lug‘at hozir ishlamayapti, shuning uchun mashina tarjimasi ko‘rsatildi.',
+'Definition':'Ta’rif','Example':'Misol','Synonyms':'Sinonimlar','Antonyms':'Antonimlar','No synonym in this dictionary.':'Bu lug‘atda sinonim yo‘q.','No real opposite for this word.':'Bu so‘zning aniq antonimi yo‘q.','Look up this word':'Bu so‘zni qidirish'});
+UZP.push([/^Signed in as (.+)$/,'Hisob: $1']);
+UZP.push([/^Hello, (.+)!$/,'Salom, $1!'],[/^Conversation history \((\d+)\)$/,'Suhbatlar tarixi ($1)'],[/^(\d+) exercises · (\w+)$/,'$1 ta mashq · $2'],[/^Heard: “(.*)”$/,'Eshitildi: “$1”'],[/^(\d+)% of the words matched$/,'so‘zlarning $1% mos keldi'],
+  [/^(Everyday phrases|Question and answer|Topic-based speaking|Free speaking) · (\w+)$/,(m,a,b)=>UZ[a]+' · '+b]);

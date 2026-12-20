@@ -1,0 +1,71 @@
+/* =====================================================================
+   WINTER EDITION — seasonal visual layer (reusable, no layout changes)
+   Everything is scoped to html.winter, so removing the class (or the
+   winter.js script) restores the original design exactly.
+   ===================================================================== */
+
+/* Snow + ambient light sit BEHIND all content (z-index:-1), never over text,
+   and never receive pointer events. */
+#wx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
+html.winter #wx{display:block}
+#wx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wx .wx-light{position:absolute;inset:0;
+  background:
+    radial-gradient(1100px 620px at 8% -8%,rgba(120,160,255,.24),transparent 60%),
+    radial-gradient(900px 560px at 100% 0%,rgba(190,225,255,.14),transparent 62%),
+    radial-gradient(1000px 700px at 50% 115%,rgba(90,120,220,.14),transparent 65%)}
+html.winter:root[data-theme="light"] #wx .wx-light,
+html.winter[data-theme="light"] #wx .wx-light{
+  background:
+    radial-gradient(1100px 620px at 8% -8%,rgba(150,190,255,.26),transparent 60%),
+    radial-gradient(900px 560px at 100% 0%,rgba(205,232,255,.34),transparent 62%),
+    radial-gradient(1000px 700px at 50% 115%,rgba(120,150,230,.14),transparent 65%)}
+
+/* Frosted glass cards — translucent so the snow shows through softly. */
+html.winter .card{
+  background:color-mix(in srgb,var(--card) 80%,transparent);
+  -webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);
+  box-shadow:var(--sh-1),inset 0 1px 0 rgba(200,225,255,.07)}
+html.winter[data-theme="light"] .card{box-shadow:var(--sh-1),inset 0 1px 0 rgba(255,255,255,.9)}
+@media (hover:hover){
+  html.winter .card{transition:border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+  html.winter .card:hover{border-color:color-mix(in srgb,var(--gold) 40%,var(--line));
+    box-shadow:var(--sh-2),0 0 0 1px rgba(150,200,255,.08),0 14px 34px -18px rgba(140,190,255,.42)}
+}
+/* Phones: no backdrop blur (battery/GPU); solid-enough card instead. */
+@media (max-width:700px),(pointer:coarse){
+  html.winter .card{background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* Section transitions: a faint icy hairline between landing sections. */
+html.winter .lp section+section::before{content:"";position:absolute;left:50%;top:0;width:min(640px,80%);height:1px;
+  transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(170,205,255,.32),transparent)}
+html.winter[data-theme="light"] .lp section+section::before{background:linear-gradient(90deg,transparent,rgba(46,79,209,.22),transparent)}
+
+/* Icy accent on the logo area: a few tiny sparkles that twinkle softly. */
+html.winter .brand .logo,html.winter .ab-brand .logo{position:relative}
+html.winter .brand .logo::after,html.winter .ab-brand .logo::after{content:"";position:absolute;inset:-8px;pointer-events:none;
+  background:
+    radial-gradient(circle at 18% 28%,rgba(235,245,255,.95) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 80% 20%,rgba(235,245,255,.8) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 66% 84%,rgba(235,245,255,.85) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 30% 90%,rgba(235,245,255,.6) 0 .8px,transparent 1.4px);
+  animation:wxTwinkle 5.2s ease-in-out infinite}
+@keyframes wxTwinkle{0%,100%{opacity:.35}50%{opacity:.95}}
+
+/* Winter loading indicator: the existing busy spinner takes an icy tint. */
+html.winter .b.busy::after{border-color:rgba(200,230,255,.9);border-right-color:transparent}
+
+/* One-time winter entrance: a soft frost veil that fades away. */
+#wx-veil{position:fixed;inset:0;z-index:998;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(200,228,255,.22),rgba(200,228,255,0) 58%);
+  animation:wxVeil 2.2s var(--ease) forwards}
+@keyframes wxVeil{0%{opacity:1}100%{opacity:0;visibility:hidden}}
+
+/* Reduced motion: keep the static winter look, drop every animation. */
+@media (prefers-reduced-motion:reduce){
+  html.winter .brand .logo::after,html.winter .ab-brand .logo::after{animation:none;opacity:.6}
+  #wx-veil{display:none}
+  html.winter .card{transition:none}
+}

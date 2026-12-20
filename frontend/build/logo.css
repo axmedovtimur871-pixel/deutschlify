@@ -1,0 +1,4 @@
+/* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
+.logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
+:root[data-theme="light"] .logo-img{background-image:url(assets/brand/dk-logo-mark-light.svg)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .logo-img{background-image:url(assets/brand/dk-logo-mark-light.svg)}}
