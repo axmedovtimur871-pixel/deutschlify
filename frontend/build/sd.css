@@ -109,3 +109,16 @@ body.app .page>.wrap>h1,body.app .page .top h1{font-weight:700}
 body.app .btn.pri,body.app button.pri{background:var(--gold);color:#fff;border-color:var(--gold)}
 body.app .btn.pri:hover,body.app button.pri:hover{background:var(--gold-ink)}
 body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
+
+/* Admin tables: normal table on desktop, stacked cards on phones */
+.adm-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.adm-tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.adm-tbl td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm-tbl tr:last-child td{border-bottom:0}
+@media (max-width:640px){
+  .adm-tbl thead{display:none}
+  .adm-tbl,.adm-tbl tbody,.adm-tbl tr,.adm-tbl td{display:block;width:100%}
+  .adm-tbl tr{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;background:var(--card)}
+  .adm-tbl td{border:0;padding:6px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:right}
+  .adm-tbl td::before{content:attr(data-l);color:var(--muted);font-size:12.5px;font-weight:600;text-align:left}
+}
