@@ -101,3 +101,11 @@ body.app #side .brand b{line-height:1.05;white-space:normal!important;font-size:
 body.app #side .brand b i{display:block}
 /* Labels inside LMS and notification pages use the emerald accent */
 .lms .tag{background:var(--gold-soft);color:var(--gold-ink)}
+
+/* Signed-in pages: shared card, heading and button look from the approved design */
+body.app .card{border-radius:20px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,42,68,.04),0 14px 30px -24px rgba(15,42,68,.3)}
+body.app h1,body.app h2,body.app h3{font-family:var(--f-head);letter-spacing:-.02em}
+body.app .page>.wrap>h1,body.app .page .top h1{font-weight:700}
+body.app .btn.pri,body.app button.pri{background:var(--gold);color:#fff;border-color:var(--gold)}
+body.app .btn.pri:hover,body.app button.pri:hover{background:var(--gold-ink)}
+body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
