@@ -5,10 +5,10 @@
 const MAIN=[['home','Home'],['teacher','AI Lehrer'],['speak','AI Sprecher'],['lessons','Lessons'],['vocab','My Vocabulary'],['learn','Exercises'],['stats','My results'],['profile','Profile']];
 const MORE=[['assess','Shaxsiy xarita'],['flash','Flashcards'],['translate','Translator'],['settings','Settings']];
 const BAR=[['home','Home'],['teacher','Lehrer'],['speak','Sprecher'],['mock','Mock Test'],['profile','Profile']];
-const TITLE={home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+const TITLE={mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
 const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
 const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
-const PK={'p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
+const PK={'p-notif':'mitteilungen','p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
 const TAB={overview:'home',tests:'stats',goals:'stats',ach:'stats'};
 const KEEP=new Set(['vocab','learn','stats','flash','home','profile','lessons']);
 const body=document.body,q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -34,6 +34,7 @@ window.nav=function(key,arg){
   else if(key==='teach'){openPage('p-teach');ltMain()}
   else if(key==='mygroup'){openPage('p-mygroup');lsMain()}
   else if(key==='live'){openPage('p-live');llMain(arg)}
+  else if(key==='mitteilungen'){openPage('p-notif');notifMain()}
   else if(PAGE[key])openPage(PAGE[key]);
   else if(key==='teacher'){openPage('p-teacher');vLehrer(arg)}
   else if(key==='speak'){openPage('p-sprechen');vSpeak()}
@@ -95,7 +96,7 @@ window.shellRender=function(){
   const u=curUser(),p=u?prof(u):null;
   const sn=$('sb-nav');sn.innerHTML='';
   if(u){
-    const NAV=[['home','Übersicht','home'],['lessons','Mein Kurs','lessons'],['mygroup','Meine Gruppe','teacher'],['mygroup','Live-Unterricht','mic'],['mygroup','Hausaufgaben','tests'],['lessons','Kursbuch','lessons'],['vocab','Wortschatz','vocab'],['learn','Grammatik','learn'],['stats','Ergebnisse','stats'],['mygroup','Mitteilungen','ach'],['profile','Profil','profile']];
+    const NAV=[['home','Übersicht','home'],['lessons','Mein Kurs','lessons'],['mygroup','Meine Gruppe','teacher'],['mygroup','Live-Unterricht','mic'],['mygroup','Hausaufgaben','tests'],['lessons','Kursbuch','lessons'],['vocab','Wortschatz','vocab'],['learn','Grammatik','learn'],['stats','Ergebnisse','stats'],['mitteilungen','Mitteilungen','ach'],['profile','Profil','profile']];
     const seenK=new Set();
     sn.append(h('span',{class:'sb-ind'}),...NAV.map(([k,l,ic],i)=>{const el=item(k,l,ic);if(seenK.has(k))el.dataset.k=k+'-'+i;seenK.add(k);return el}));
   } else {

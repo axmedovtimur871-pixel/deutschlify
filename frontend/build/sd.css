@@ -99,3 +99,5 @@ body.app #side .sb-i span{color:inherit}
 body.app #side .brand{align-items:center}
 body.app #side .brand b{line-height:1.05;white-space:normal!important;font-size:.98rem;max-width:150px}
 body.app #side .brand b i{display:block}
+/* Labels inside LMS and notification pages use the emerald accent */
+.lms .tag{background:var(--gold-soft);color:var(--gold-ink)}
