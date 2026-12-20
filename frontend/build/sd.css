@@ -83,3 +83,42 @@ body.app #side .sb-user b{color:#0F2A44}body.app #side .sb-user small{color:#647
 /* Sidebar wordmark, visible on signed-in pages as in the reference */
 body.app #side .brand b{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:nowrap!important;font-size:.98rem;letter-spacing:.02em;color:#0F2A44}
 body.app #side .brand i{font-style:normal;color:#16A05F}
+
+/* Approved design tokens for the light theme (default): warm paper, navy ink, emerald accent */
+:root[data-theme="light"]{
+  --bg:#F6F5F1; --bg-2:#EEEBE3; --card:#FFFFFF; --ink:#0F2A44; --ink-2:#1E3A55; --muted:#5F6E80;
+  --line:#E7E4DC; --line-2:#D5D0C4; --gold:#16A05F; --gold-ink:#0E7D48; --gold-soft:#E5F5EC;
+  --red:#C2362B; --red-soft:#FDE9E7;
+}
+
+/* Sidebar: active item in navy pill with white text; both labels and icons follow it */
+body.app #side .sb-i.on,body.app #side .sb-i[aria-current="page"]{background:#0F2A44;color:#fff;box-shadow:0 10px 20px -14px rgba(15,42,68,.8)}
+body.app #side .sb-i.on span,body.app #side .sb-i.on svg{color:#fff}
+body.app #side .sb-i span{color:inherit}
+/* Two-line wordmark that stays inside the sidebar, as in the reference */
+body.app #side .brand{align-items:center}
+body.app #side .brand b{line-height:1.05;white-space:normal!important;font-size:.98rem;max-width:150px}
+body.app #side .brand b i{display:block}
+/* Labels inside LMS and notification pages use the emerald accent */
+.lms .tag{background:var(--gold-soft);color:var(--gold-ink)}
+
+/* Signed-in pages: shared card, heading and button look from the approved design */
+body.app .card{border-radius:20px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,42,68,.04),0 14px 30px -24px rgba(15,42,68,.3)}
+body.app h1,body.app h2,body.app h3{font-family:var(--f-head);letter-spacing:-.02em}
+body.app .page>.wrap>h1,body.app .page .top h1{font-weight:700}
+body.app .btn.pri,body.app button.pri{background:var(--gold);color:#fff;border-color:var(--gold)}
+body.app .btn.pri:hover,body.app button.pri:hover{background:var(--gold-ink)}
+body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
+
+/* Admin tables: normal table on desktop, stacked cards on phones */
+.adm-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.adm-tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.adm-tbl td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm-tbl tr:last-child td{border-bottom:0}
+@media (max-width:640px){
+  .adm-tbl thead{display:none}
+  .adm-tbl,.adm-tbl tbody,.adm-tbl tr,.adm-tbl td{display:block;width:100%}
+  .adm-tbl tr{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;background:var(--card)}
+  .adm-tbl td{border:0;padding:6px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:right}
+  .adm-tbl td::before{content:attr(data-l);color:var(--muted);font-size:12.5px;font-weight:600;text-align:left}
+}

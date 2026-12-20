@@ -2172,6 +2172,45 @@ body.app #side .sb-user b{color:#0F2A44}body.app #side .sb-user small{color:#647
 body.app #side .brand b{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:nowrap!important;font-size:.98rem;letter-spacing:.02em;color:#0F2A44}
 body.app #side .brand i{font-style:normal;color:#16A05F}
 
+/* Approved design tokens for the light theme (default): warm paper, navy ink, emerald accent */
+:root[data-theme="light"]{
+  --bg:#F6F5F1; --bg-2:#EEEBE3; --card:#FFFFFF; --ink:#0F2A44; --ink-2:#1E3A55; --muted:#5F6E80;
+  --line:#E7E4DC; --line-2:#D5D0C4; --gold:#16A05F; --gold-ink:#0E7D48; --gold-soft:#E5F5EC;
+  --red:#C2362B; --red-soft:#FDE9E7;
+}
+
+/* Sidebar: active item in navy pill with white text; both labels and icons follow it */
+body.app #side .sb-i.on,body.app #side .sb-i[aria-current="page"]{background:#0F2A44;color:#fff;box-shadow:0 10px 20px -14px rgba(15,42,68,.8)}
+body.app #side .sb-i.on span,body.app #side .sb-i.on svg{color:#fff}
+body.app #side .sb-i span{color:inherit}
+/* Two-line wordmark that stays inside the sidebar, as in the reference */
+body.app #side .brand{align-items:center}
+body.app #side .brand b{line-height:1.05;white-space:normal!important;font-size:.98rem;max-width:150px}
+body.app #side .brand b i{display:block}
+/* Labels inside LMS and notification pages use the emerald accent */
+.lms .tag{background:var(--gold-soft);color:var(--gold-ink)}
+
+/* Signed-in pages: shared card, heading and button look from the approved design */
+body.app .card{border-radius:20px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,42,68,.04),0 14px 30px -24px rgba(15,42,68,.3)}
+body.app h1,body.app h2,body.app h3{font-family:var(--f-head);letter-spacing:-.02em}
+body.app .page>.wrap>h1,body.app .page .top h1{font-weight:700}
+body.app .btn.pri,body.app button.pri{background:var(--gold);color:#fff;border-color:var(--gold)}
+body.app .btn.pri:hover,body.app button.pri:hover{background:var(--gold-ink)}
+body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
+
+/* Admin tables: normal table on desktop, stacked cards on phones */
+.adm-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.adm-tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.adm-tbl td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm-tbl tr:last-child td{border-bottom:0}
+@media (max-width:640px){
+  .adm-tbl thead{display:none}
+  .adm-tbl,.adm-tbl tbody,.adm-tbl tr,.adm-tbl td{display:block;width:100%}
+  .adm-tbl tr{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;background:var(--card)}
+  .adm-tbl td{border:0;padding:6px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:right}
+  .adm-tbl td::before{content:attr(data-l);color:var(--muted);font-size:12.5px;font-weight:600;text-align:left}
+}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -2628,6 +2667,8 @@ body.app #side .brand i{font-style:normal;color:#16A05F}
 <div class="page" id="p-admin"><div class="wrap narrow"><div id="adm"></div></div></div>
 <div class="page" id="p-ladmin"><div class="wrap"><div id="lm"></div></div></div>
 <div class="page" id="p-dash"><div class="wrap sd"><div id="sd-root"></div></div></div>
+<div class="page" id="p-notif"><div class="wrap lms"><div id="nt-root"></div></div></div>
+<div class="page" id="p-admlive"><div class="wrap lms"><div id="al-root"></div></div></div>
 <div class="page" id="p-groups"><div class="wrap lms"><div id="lg-root"></div></div></div>
 <div class="page" id="p-teach"><div class="wrap lms"><div id="lt-root"></div></div></div>
 <div class="page" id="p-mygroup"><div class="wrap lms"><div id="ls-root"></div></div></div>
@@ -8321,6 +8362,50 @@ async function dashMain(){
   }catch(e){root.append(h('p',{class:'lms-err',text:lmsErr(e)}))}
 }
 
+/* ---------- Mitteilungen: the signed-in user's own notifications (RLS: own rows only) ---------- */
+async function notifMain(){
+  const root=$('nt-root');root.innerHTML='';
+  try{
+    const uid=lmsUid();
+    const rows=await sbRest('GET','notifications?user_id=eq.'+uid+'&select=id,kind,title,body,read_at,created_at&order=created_at.desc&limit=100');
+    const unread=rows.filter(r=>!r.read_at).length;
+    root.append(h('div',{class:'lms-head'},h('div',{},h('h2',{text:'Mitteilungen'}),h('p',{class:'lms-sub',text:unread?unread+' ta o‘qilmagan':'Hammasi o‘qilgan'})),
+      unread?lmsBtn('Hammasini o‘qildi deb belgilash',async()=>{
+        try{await sbRest('PATCH','notifications?user_id=eq.'+uid+'&read_at=is.null',{read_at:new Date().toISOString()});notifMain()}catch(e){}
+      },'ghost'):''));
+    if(!rows.length){root.append(lmsEmpty('Hozircha xabar yo‘q.'));return}
+    const box=h('div',{class:'lms-panel'});
+    rows.forEach(r=>{
+      const item=h('div',{class:'lms-line'},
+        h('div',{class:'grow',style:'min-width:0'},h('b',{text:r.title||'Xabar'}),h('p',{class:'lms-meta',text:r.body||''}),h('small',{class:'lms-meta',text:lmsFmt(r.created_at)})),
+        r.read_at?h('span',{class:'lms-st',text:'O‘qilgan'}):h('span',{class:'tag',text:'Yangi'}));
+      if(!r.read_at)item.addEventListener('click',async()=>{try{await sbRest('PATCH','notifications?id=eq.'+r.id,{read_at:new Date().toISOString()});}catch(e){}});
+      box.append(item);
+    });
+    root.append(box);
+  }catch(e){root.append(h('p',{class:'lms-err',text:lmsErr(e)}))}
+}
+
+/* ---------- Admin: Live-Planung, all groups' lessons (admin sees every group through RLS) ---------- */
+async function alMain(){
+  const root=$('al-root');root.innerHTML='';
+  try{
+    const rows=await sbRest('GET','live_sessions?select=id,title,scheduled_at,status,started_at,ended_at,groups(name,cefr_level)&order=scheduled_at.desc&limit=200');
+    const upcoming=rows.filter(r=>r.status==='scheduled'||r.status==='live').length;
+    root.append(h('div',{class:'lms-head'},h('div',{},h('h2',{text:'Live-Planung'}),h('p',{class:'lms-sub',text:upcoming+' ta yaqin dars · jami '+rows.length+' ta'})) ));
+    if(!rows.length){root.append(lmsEmpty('Hali jonli dars rejalashtirilmagan. Darslar guruh sahifasida o‘qituvchi tomonidan qo‘shiladi.'));return}
+    const st={scheduled:'Rejalashtirilgan',live:'Jonli',ended:'Tugagan',cancelled:'Bekor qilingan'};
+    const tbl=h('table',{class:'adm-tbl'},
+      h('thead',{},h('tr',{},h('th',{text:'Vaqt'}),h('th',{text:'Guruh'}),h('th',{text:'Mavzu'}),h('th',{text:'Holat'}))),
+      h('tbody',{},...rows.map(r=>h('tr',{},
+        h('td',{'data-l':'Vaqt',text:lmsFmt(r.scheduled_at)}),
+        h('td',{'data-l':'Guruh',text:r.groups?(r.groups.cefr_level+' – '+r.groups.name):'—'}),
+        h('td',{'data-l':'Mavzu',text:r.title}),
+        h('td',{'data-l':'Holat'},h('span',{class:'tag'+(r.status==='live'?' warn':''),text:st[r.status]||r.status}))))));
+    root.append(h('section',{class:'card'},h('div',{class:'tbl-wrap'},tbl)));
+  }catch(e){root.append(h('p',{class:'lms-err',text:lmsErr(e)}))}
+}
+
 /* ---------- Mock Test management (admin): telc first ----------
    Admin creates tests, sets module time limits, adds items by hand or asks the AI for DRAFT items.
    Nothing generated is saved until the admin presses Save for an item. Publish makes a test visible to learners.
@@ -10491,7 +10576,7 @@ const PLAN_EN={
   new:s=>['Learn new words',plural(s.fresh,'saved word')+' not studied yet.'],
   builder:()=>['Try the sentence builder','You have not built a sentence yet.'],
   test:()=>['Take a short test','No test in the last 7 days.']};
-const prefs=()=>Object.assign({remind:false,lang:'uz',theme:'system'},store.get('prefs',{}));
+const prefs=()=>Object.assign({remind:false,lang:'uz',theme:'light'},store.get('prefs',{}));
 function applyPrefs(force){
   const p=prefs(),r=document.documentElement;
   if(r){if(p.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',p.theme)}
@@ -10952,10 +11037,10 @@ addEventListener('hashchange',chkAdmin);chkAdmin();
 const MAIN=[['home','Home'],['teacher','AI Lehrer'],['speak','AI Sprecher'],['lessons','Lessons'],['vocab','My Vocabulary'],['learn','Exercises'],['stats','My results'],['profile','Profile']];
 const MORE=[['assess','Shaxsiy xarita'],['flash','Flashcards'],['translate','Translator'],['settings','Settings']];
 const BAR=[['home','Home'],['teacher','Lehrer'],['speak','Sprecher'],['mock','Mock Test'],['profile','Profile']];
-const TITLE={home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+const TITLE={admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
 const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
 const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
-const PK={'p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
+const PK={'p-admlive':'admlive','p-notif':'mitteilungen','p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
 const TAB={overview:'home',tests:'stats',goals:'stats',ach:'stats'};
 const KEEP=new Set(['vocab','learn','stats','flash','home','profile','lessons']);
 const body=document.body,q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -10981,6 +11066,8 @@ window.nav=function(key,arg){
   else if(key==='teach'){openPage('p-teach');ltMain()}
   else if(key==='mygroup'){openPage('p-mygroup');lsMain()}
   else if(key==='live'){openPage('p-live');llMain(arg)}
+  else if(key==='mitteilungen'){openPage('p-notif');notifMain()}
+  else if(key==='admlive'){openPage('p-admlive');alMain()}
   else if(PAGE[key])openPage(PAGE[key]);
   else if(key==='teacher'){openPage('p-teacher');vLehrer(arg)}
   else if(key==='speak'){openPage('p-sprechen');vSpeak()}
@@ -11042,13 +11129,14 @@ window.shellRender=function(){
   const u=curUser(),p=u?prof(u):null;
   const sn=$('sb-nav');sn.innerHTML='';
   if(u){
-    const NAV=[['home','Übersicht','home'],['lessons','Mein Kurs','lessons'],['mygroup','Meine Gruppe','teacher'],['mygroup','Live-Unterricht','mic'],['mygroup','Hausaufgaben','tests'],['lessons','Kursbuch','lessons'],['vocab','Wortschatz','vocab'],['learn','Grammatik','learn'],['stats','Ergebnisse','stats'],['mygroup','Mitteilungen','ach'],['profile','Profil','profile']];
-    sn.append(h('span',{class:'sb-ind'}),...NAV.map(([k,l,ic])=>item(k,l,ic)));
+    const NAV=[['home','Übersicht','home'],['lessons','Mein Kurs','lessons'],['mygroup','Meine Gruppe','teacher'],['mygroup','Live-Unterricht','mic'],['mygroup','Hausaufgaben','tests'],['lessons','Kursbuch','lessons'],['vocab','Wortschatz','vocab'],['learn','Grammatik','learn'],['stats','Ergebnisse','stats'],['mitteilungen','Mitteilungen','ach'],['profile','Profil','profile']];
+    const seenK=new Set();
+    sn.append(h('span',{class:'sb-ind'}),...NAV.map(([k,l,ic],i)=>{const el=item(k,l,ic);if(seenK.has(k))el.dataset.k=k+'-'+i;seenK.add(k);return el}));
   } else {
     sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l,k==='assess'?'goals':null)));
   }
   if(u&&(u.role==='teacher'||u.role==='admin'||u.role==='super_admin')){sn.append(item('teach','Dars paneli','teacher'))}
-  if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(item('admin','Admin'));sn.append(item('ladmin','Lesson management','admin'));sn.append(item('groups','Guruhlar','teacher'));sn.append(item('pladmin','Placement exams','admin'));sn.append(item('mockadm','Mock Test (telc)','admin'));sn.append(item('payadmin','Payments & subscriptions','admin'))}
+  if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(h('div',{class:'sb-label',text:'Verwaltung'}),item('admin','Dashboard','home'),item('groups','Gruppen','teacher'),item('admin','Benutzer','profile'),item('admlive','Live-Planung','mic'),h('div',{class:'sb-label',text:'Weitere'}),item('ladmin','Lesson management','admin'),item('pladmin','Placement exams','admin'),item('mockadm','Mock Test (telc)','admin'),item('payadmin','Payments & subscriptions','admin'))}
   const sf=$('sb-foot');sf.innerHTML='';
   if(u)sf.append(h('button',{class:'sb-user','data-go':'profile','aria-label':'Profile'},avatarEl(p,38),h('div',{},h('b',{text:(p.first+' '+p.last).trim()||u.name}),h('small',{text:u.email}))),h('button',{class:'sb-i','data-go':'logout'},ic('logout'),h('span',{text:'Sign out'})));
   else sf.append(h('div',{class:'sb-auth'},h('button',{class:'b','data-go':'register',text:'Register'}),h('button',{class:'b alt','data-go':'login',text:'Login'})));
@@ -11256,7 +11344,7 @@ else if(curUser())nav('home');
   var WX={enabled:true};
 
   var root=document.documentElement;
-  var on=WX.enabled;
+  var on=false; /* off by default: the approved design has no decorative effects */
   try{var saved=localStorage.getItem('dk_winter');if(saved==='on')on=true;if(saved==='off')on=false}catch(e){}
 
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
