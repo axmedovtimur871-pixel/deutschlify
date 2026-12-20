@@ -16,6 +16,7 @@ async function dashMain(){
     const rows=await sbRest('GET','group_members?select=group_id,groups(id,name,cefr_level,status,schedule)&user_id=eq.'+uid+'&status=eq.active');
     const groups=rows.map(r=>r.groups).filter(g=>g&&g.status==='active');
     const g=groups[0]||null;
+    const sub=document.getElementById('ab-sub');if(sub)sub.textContent=g?g.cefr_level+' – '+g.name:'';
     let next=null,plans=[],assignments=[],mine=[],done=[],lessons=[],ov=null,nextTeacher='';
     if(g){
       [next,plans,assignments,mine,done,lessons,ov]=await Promise.all([
@@ -34,67 +35,61 @@ async function dashMain(){
     const total=lessons.length,doneN=done.length;
     const pct=total?Math.round(doneN/total*100):0;
 
+    const bigTitle=g?'Deutsch '+g.cefr_level:'Deutsch';
     root.append(h('div',{class:'sd-hero'},
       h('div',{class:'sd-hero-t'},
-        h('p',{class:'sd-kicker',text:g?'Deutsch Kompass · '+g.cefr_level+' – '+g.name:'Deutsch Kompass'}),
         h('h1',{},'Willkommen zurück',first?', '+first+'!':'!'),
-        h('p',{class:'sd-lead',text:g?'Gehen Sie heute einen weiteren Schritt auf Ihrem Deutsch-Weg.':'Sie sind noch keiner Gruppe zugeordnet. Der Administrator ordnet Sie einer Gruppe zu.'})),
-      g?h('div',{class:'sd-hero-g'},
-        h('span',{class:'sd-lvl',text:g.cefr_level+' · '+(DASH_LVL_NOTE[g.cefr_level]||'')}),
-        h('b',{text:g.name}),
-        h('p',{class:'sd-meta',text:'Lehrer: '+(nextTeacher||'noch nicht zugewiesen')+' · '+(ov?ov.member_count:0)+' Lernende'}),
-        h('button',{class:'sd-cta',onclick:()=>nav('lessons')},'Zum Kurs →')):''));
+        h('p',{class:'sd-lead',text:g?'Machen Sie heute einen weiteren Schritt auf Ihrem Deutsch-Weg.':'Sie sind noch keiner Gruppe zugeordnet. Der Administrator ordnet Sie einer Gruppe zu.'})),
+      g?h('button',{class:'sd-hero-g',onclick:()=>nav('mygroup')},
+        h('span',{class:'sd-hero-ic','aria-hidden':'true',text:'◎'}),
+        h('div',{class:'sd-hero-gt'},h('b',{text:g.cefr_level+' – '+g.name}),h('small',{text:'Lehrer: '+(nextTeacher||'noch nicht zugewiesen')})),
+        h('span',{class:'sd-hero-n',text:(ov?ov.member_count:0)+' Lernende'}),
+        h('span',{class:'sd-chev','aria-hidden':'true',text:'›'})):''));
 
     const main=h('div',{class:'sd-main'});
     const side=h('div',{class:'sd-side'});
+    const bottom=h('div',{class:'sd-bottom'});
     root.append(h('div',{class:'sd-grid'},main,side));
+    root.append(bottom);
 
-    // Course progress
-    const chapters=h('div',{class:'sd-chapters'},
-      total?'':dashEmpty('Die Kapitel werden bald veröffentlicht.'));
-    main.append(dashCard('Mein Kurs: '+(g?'Deutsch '+g.cefr_level:'Deutsch'),'◧',
+    // Mein Kurs with progress and chapter strip (chapters appear once lessons are published)
+    main.append(dashCard('Mein Kurs: '+bigTitle,'◧',
       h('div',{},
         h('div',{class:'sd-prog'},h('span',{text:'Fortschritt: '+doneN+' von '+total+' Lektionen'}),h('b',{text:pct+' %'})),
         h('div',{class:'sd-bar'},h('i',{style:'width:'+pct+'%'})),
-        chapters)));
+        total?'':h('p',{class:'sd-empty',text:'Die Kapitel werden bald veröffentlicht.'}))));
 
-    // Today's plan (lesson plans of the group)
+    // Bottom row: today's plan and recordings
     const planBox=h('div',{class:'sd-list'});
     if(!g)planBox.append(dashEmpty('Keine Gruppe – kein Lernplan.'));
     else if(!plans.length)planBox.append(dashEmpty('Heute ist noch kein Lernplan eingetragen.'));
     plans.slice(0,5).forEach(p=>planBox.append(h('div',{class:'sd-li'},h('span',{class:'sd-dot'}),h('div',{},h('b',{text:p.title}),h('small',{text:(p.objectives||[]).slice(0,2).join(' · ')})))));
-    main.append(dashCard('Heutiger Lernplan','▤',planBox));
+    bottom.append(dashCard('Heutiger Lernplan','▤',planBox));
+    bottom.append(dashCard('Letzte Aufzeichnungen','▶',dashEmpty('Noch keine Aufzeichnungen verfügbar. Aufzeichnungen erscheinen hier nach dem Live-Unterricht.')));
 
-    // Recordings: none exist yet
-    main.append(dashCard('Letzte Aufzeichnungen','▶',dashEmpty('Noch keine Aufzeichnungen verfügbar. Aufzeichnungen erscheinen hier nach dem Live-Unterricht.')));
-
-    // Next live lesson
+    // Right column: next live lesson, homework, my group, coursebook
     if(g){
       const live=s&&s.status==='live';
       const joinBtn=h('button',{class:'sd-join'+(live?'':' off'),onclick:()=>{if(live)nav('live',s.id)}},live?'▶ Am Unterricht teilnehmen':'Noch nicht gestartet');
       joinBtn.disabled=!live;
-      side.append(dashCard('Nächster Live-Unterricht','◉',
+      side.append(dashCard('Nächster Live-Unterricht','▣',
         s?h('div',{},
           h('p',{class:'sd-meta',text:dashDay(s.scheduled_at)+' · '+dashTime(s.scheduled_at)}),
           h('b',{class:'sd-big',text:s.title}),
-          joinBtn):dashEmpty('Kein Unterricht geplant.')));
+          joinBtn):dashEmpty('Kein Unterricht geplant.'),
+        live?h('span',{class:'sd-live',text:'● Live'}):''));
     }
-
-    // Homework
     const hw=h('div',{class:'sd-list'});
     if(!g)hw.append(dashEmpty('Keine Gruppe – keine Hausaufgaben.'));
     else if(!openHw.length)hw.append(dashEmpty(assignments.length?'Alle Hausaufgaben sind erledigt.':'Keine Hausaufgaben.'));
     openHw.slice(0,4).forEach(a=>hw.append(h('div',{class:'sd-li hw'},h('span',{class:'sd-box'}),h('div',{},h('b',{text:a.title}),h('small',{text:a.due_at?'bis '+dashDay(a.due_at)+' '+dashTime(a.due_at):'ohne Frist'})))));
     side.append(dashCard('Hausaufgaben','✓',hw,openHw.length?h('span',{class:'sd-badge',text:openHw.length+' offen'}):''));
-
-    // My group
     side.append(dashCard('Meine Gruppe','◎',
-      g?h('div',{},h('b',{text:g.name}),h('p',{class:'sd-meta',text:(ov?ov.member_count:0)+' Lernende · Lehrer: '+(nextTeacher||'–')}),
-        h('button',{class:'sd-link',onclick:()=>nav('mygroup')},'Gruppe öffnen →')):dashEmpty('Noch keiner Gruppe zugeordnet.')));
-
-    // Coursebook
+      g?h('button',{class:'sd-group',onclick:()=>nav('mygroup')},
+        h('div',{},h('b',{text:g.cefr_level+' – '+g.name}),h('small',{text:(ov?ov.member_count:0)+' Lernende'})),
+        h('span',{class:'sd-chev','aria-hidden':'true',text:'›'})):dashEmpty('Noch keiner Gruppe zugeordnet.')));
     side.append(dashCard('Kursbuch','▯',h('div',{},
-      h('p',{class:'sd-meta',text:g?'Kursbuch '+g.cefr_level:'Kursbuch'}),
+      h('p',{class:'sd-meta',text:g?g.cefr_level+' – Kursbuch':'Kursbuch'}),
       h('button',{class:'sd-link',onclick:()=>nav('lessons')},'Kursbuch öffnen →'))));
   }catch(e){root.append(h('p',{class:'lms-err',text:lmsErr(e)}))}
 }
