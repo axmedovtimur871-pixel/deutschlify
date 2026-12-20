@@ -96,7 +96,8 @@ window.shellRender=function(){
   const sn=$('sb-nav');sn.innerHTML='';
   if(u){
     const NAV=[['home','Übersicht','home'],['lessons','Mein Kurs','lessons'],['mygroup','Meine Gruppe','teacher'],['mygroup','Live-Unterricht','mic'],['mygroup','Hausaufgaben','tests'],['lessons','Kursbuch','lessons'],['vocab','Wortschatz','vocab'],['learn','Grammatik','learn'],['stats','Ergebnisse','stats'],['mygroup','Mitteilungen','ach'],['profile','Profil','profile']];
-    sn.append(h('span',{class:'sb-ind'}),...NAV.map(([k,l,ic])=>item(k,l,ic)));
+    const seenK=new Set();
+    sn.append(h('span',{class:'sb-ind'}),...NAV.map(([k,l,ic],i)=>{const el=item(k,l,ic);if(seenK.has(k))el.dataset.k=k+'-'+i;seenK.add(k);return el}));
   } else {
     sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l,k==='assess'?'goals':null)));
   }

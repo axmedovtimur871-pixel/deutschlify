@@ -83,3 +83,19 @@ body.app #side .sb-user b{color:#0F2A44}body.app #side .sb-user small{color:#647
 /* Sidebar wordmark, visible on signed-in pages as in the reference */
 body.app #side .brand b{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:nowrap!important;font-size:.98rem;letter-spacing:.02em;color:#0F2A44}
 body.app #side .brand i{font-style:normal;color:#16A05F}
+
+/* Approved design tokens for the light theme (default): warm paper, navy ink, emerald accent */
+:root[data-theme="light"]{
+  --bg:#F6F5F1; --bg-2:#EEEBE3; --card:#FFFFFF; --ink:#0F2A44; --ink-2:#1E3A55; --muted:#5F6E80;
+  --line:#E7E4DC; --line-2:#D5D0C4; --gold:#16A05F; --gold-ink:#0E7D48; --gold-soft:#E5F5EC;
+  --red:#C2362B; --red-soft:#FDE9E7;
+}
+
+/* Sidebar: active item in navy pill with white text; both labels and icons follow it */
+body.app #side .sb-i.on,body.app #side .sb-i[aria-current="page"]{background:#0F2A44;color:#fff;box-shadow:0 10px 20px -14px rgba(15,42,68,.8)}
+body.app #side .sb-i.on span,body.app #side .sb-i.on svg{color:#fff}
+body.app #side .sb-i span{color:inherit}
+/* Two-line wordmark that stays inside the sidebar, as in the reference */
+body.app #side .brand{align-items:center}
+body.app #side .brand b{line-height:1.05;white-space:normal!important;font-size:.98rem;max-width:150px}
+body.app #side .brand b i{display:block}

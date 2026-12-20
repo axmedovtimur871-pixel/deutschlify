@@ -13,7 +13,7 @@
   var WX={enabled:true};
 
   var root=document.documentElement;
-  var on=WX.enabled;
+  var on=false; /* off by default: the approved design has no decorative effects */
   try{var saved=localStorage.getItem('dk_winter');if(saved==='on')on=true;if(saved==='off')on=false}catch(e){}
 
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');

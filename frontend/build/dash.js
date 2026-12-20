@@ -79,7 +79,7 @@ const PLAN_EN={
   new:s=>['Learn new words',plural(s.fresh,'saved word')+' not studied yet.'],
   builder:()=>['Try the sentence builder','You have not built a sentence yet.'],
   test:()=>['Take a short test','No test in the last 7 days.']};
-const prefs=()=>Object.assign({remind:false,lang:'uz',theme:'system'},store.get('prefs',{}));
+const prefs=()=>Object.assign({remind:false,lang:'uz',theme:'light'},store.get('prefs',{}));
 function applyPrefs(force){
   const p=prefs(),r=document.documentElement;
   if(r){if(p.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',p.theme)}
