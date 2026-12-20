@@ -2086,6 +2086,56 @@ body.landing #dk-cmp{display:block}
 .lms .lms-msg span{overflow-wrap:anywhere}
 @media (max-width:900px){.lms .lms-two,.lms .lms-live{grid-template-columns:1fr}}
 @media (max-width:560px){.lms .lms-add{flex-direction:column}}
+/* Student dashboard (Übersicht). Light, warm surface with navy and emerald accents. Scoped to #p-dash. */
+#p-dash{--sd-bg:#F7F4EE;--sd-card:#FFFFFF;--sd-ink:#0F2A44;--sd-muted:#5D6B7A;--sd-line:#E6E1D6;--sd-green:#1F8A5B;--sd-green-2:#E7F4EC;--sd-navy:#0F2A44}
+#p-dash{background:var(--sd-bg);min-height:100%}
+#p-dash .wrap.sd{max-width:1240px;padding-top:28px;padding-bottom:48px}
+#p-dash .sd-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:24px;align-items:stretch;background:linear-gradient(120deg,#0F2A44 0%,#1B4268 100%);color:#fff;border-radius:22px;padding:34px 36px;box-shadow:0 18px 40px -22px rgba(15,42,68,.55);margin-bottom:22px}
+#p-dash .sd-kicker{margin:0 0 10px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#9ED8BA;font-weight:700}
+#p-dash .sd-hero h1{margin:0 0 10px;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.1;letter-spacing:-.02em;color:#fff}
+#p-dash .sd-lead{margin:0;color:#D6E2EE;font-size:1.02rem;max-width:44ch}
+#p-dash .sd-hero-g{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:center}
+#p-dash .sd-hero-g b{font-size:1.15rem;color:#fff}
+#p-dash .sd-lvl{justify-self:start;background:#9ED8BA;color:#0F2A44;font-weight:800;font-size:.78rem;padding:4px 10px;border-radius:999px}
+#p-dash .sd-hero-g .sd-meta{color:#D6E2EE;margin:0}
+#p-dash .sd-cta{justify-self:start;margin-top:6px;background:var(--sd-green);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}
+#p-dash .sd-cta:hover{filter:brightness(1.08)}
+#p-dash .sd-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:20px;align-items:start}
+#p-dash .sd-main,#p-dash .sd-side{display:grid;gap:20px;align-content:start;min-width:0}
+#p-dash .sd-card{background:var(--sd-card);border:1px solid var(--sd-line);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(15,42,68,.04),0 10px 24px -20px rgba(15,42,68,.25);min-width:0}
+#p-dash .sd-ch{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#p-dash .sd-ch h3{margin:0;font-size:1.06rem;color:var(--sd-ink);flex:1;letter-spacing:-.01em}
+#p-dash .sd-ci{width:34px;height:34px;border-radius:10px;background:var(--sd-green-2);color:var(--sd-green);display:grid;place-items:center;font-weight:800}
+#p-dash .sd-badge{background:var(--sd-green-2);color:var(--sd-green);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px}
+#p-dash .sd-prog{display:flex;justify-content:space-between;color:var(--sd-muted);font-size:.92rem;margin-bottom:10px}
+#p-dash .sd-prog b{color:var(--sd-ink)}
+#p-dash .sd-bar{height:9px;border-radius:99px;background:#EEE9DE;overflow:hidden}
+#p-dash .sd-bar i{display:block;height:100%;background:linear-gradient(90deg,#2BB673,#1F8A5B);border-radius:99px}
+#p-dash .sd-chapters{margin-top:16px}
+#p-dash .sd-empty{color:var(--sd-muted);margin:6px 0;font-size:.95rem;line-height:1.5}
+#p-dash .sd-list{display:grid;gap:4px}
+#p-dash .sd-li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--sd-line)}
+#p-dash .sd-li:last-child{border-bottom:0}
+#p-dash .sd-li b,#p-dash .sd-card b{color:var(--sd-ink)}
+#p-dash .sd-li b{display:block}
+#p-dash .sd-li small{color:var(--sd-muted)}
+#p-dash .sd-dot{width:10px;height:10px;border-radius:50%;background:var(--sd-green);margin-top:7px;flex:none}
+#p-dash .sd-box{width:18px;height:18px;border-radius:5px;border:2px solid #C9D1DA;flex:none;margin-top:3px}
+#p-dash .sd-meta{color:var(--sd-muted);font-size:.92rem;margin:4px 0}
+#p-dash .sd-big{display:block;font-size:1.15rem;color:var(--sd-ink);margin:4px 0 14px}
+#p-dash .sd-join{width:100%;background:var(--sd-green);color:#fff;border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 22px -14px rgba(31,138,91,.8)}
+#p-dash .sd-join.off{background:#E5E9EE;color:#7B8794;box-shadow:none;cursor:not-allowed}
+#p-dash .sd-link{background:none;border:0;padding:0;color:var(--sd-green);font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+#p-dash .sd-link:hover{text-decoration:underline}
+@media (max-width:1024px){
+  #p-dash .sd-hero{grid-template-columns:1fr;padding:26px}
+  #p-dash .sd-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #p-dash .wrap.sd{padding-left:16px;padding-right:16px;padding-top:16px}
+  #p-dash .sd-hero{padding:22px;border-radius:18px}
+  #p-dash .sd-card{padding:18px;border-radius:16px}
+}
 
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
@@ -2542,6 +2592,7 @@ body.landing #dk-cmp{display:block}
 <div class="page" id="p-auth"><div id="au"></div></div>
 <div class="page" id="p-admin"><div class="wrap narrow"><div id="adm"></div></div></div>
 <div class="page" id="p-ladmin"><div class="wrap"><div id="lm"></div></div></div>
+<div class="page" id="p-dash"><div class="wrap sd"><div id="sd-root"></div></div></div>
 <div class="page" id="p-groups"><div class="wrap lms"><div id="lg-root"></div></div></div>
 <div class="page" id="p-teach"><div class="wrap lms"><div id="lt-root"></div></div></div>
 <div class="page" id="p-mygroup"><div class="wrap lms"><div id="ls-root"></div></div></div>
@@ -7752,7 +7803,8 @@ function lgEdit(root,g){
   const isNew=!g;g=g||{name:'',description:'',cefr_level:'A1',status:'active',schedule:[]};
   const name=h('input',{class:'inp',value:g.name,maxlength:'120',placeholder:'Masalan: A1 kechki guruh'});
   const desc=h('textarea',{class:'inp',rows:'3',placeholder:'Guruh haqida qisqa izoh'});desc.value=g.description||'';
-  const lvl=h('select',{class:'inp'},...lmsLevels.map(l=>h('option',{value:l,text:l,selected:l===g.cefr_level})));
+  const lvl=h('select',{class:'inp'},...lmsLevels.map(l=>h('option',{value:l,text:l})));
+  lvl.value=g.cefr_level;
   const sch=h('textarea',{class:'inp',rows:'3',placeholder:'Har bir qatorga bitta dars vaqti. Masalan: Dushanba 18:00–19:30'});sch.value=(g.schedule||[]).join('\n');
   const msg=h('div',{});
   const save=async()=>{
@@ -8136,6 +8188,107 @@ async function llConnect(LK,data,root,status,sid){
 function llLeave(){
   if(LMS.room){try{LMS.room.disconnect()}catch(e){}LMS.room=null}
   LMS.sessionId=null;LMS.isHost=false;
+}
+
+/* ---------- Student dashboard (Übersicht): real data only, empty states where nothing exists yet ---------- */
+const DASH_LVL_NOTE={A1:'Anfänger',A2:'Grundlagen',B1:'Mittelstufe',B2:'Gute Mittelstufe',C1:'Fortgeschritten'};
+const dashIni=n=>{const s=String(n||'?').trim().split(/\s+/);return ((s[0]||'?')[0]+(s[1]?s[1][0]:'')).toUpperCase()};
+const dashDay=d=>d?new Date(d).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'}):'';
+const dashTime=d=>d?new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'';
+const dashCard=(title,icon,body,extra)=>h('section',{class:'sd-card'},
+  h('header',{class:'sd-ch'},h('span',{class:'sd-ci','aria-hidden':'true',text:icon||''}),h('h3',{text:title}),extra||''),body);
+const dashEmpty=t=>h('p',{class:'sd-empty',text:t});
+
+async function dashMain(){
+  const root=$('sd-root');root.innerHTML='';
+  const bar=document.querySelector('#appbar h2');if(bar)bar.textContent='Übersicht';
+  try{
+    const user=curUser();const uid=lmsUid();
+    const first=(user&&user.name?String(user.name).split(' ')[0]:'');
+    const rows=await sbRest('GET','group_members?select=group_id,groups(id,name,cefr_level,status,schedule)&user_id=eq.'+uid+'&status=eq.active');
+    const groups=rows.map(r=>r.groups).filter(g=>g&&g.status==='active');
+    const g=groups[0]||null;
+    let next=null,plans=[],assignments=[],mine=[],done=[],lessons=[],ov=null,nextTeacher='';
+    if(g){
+      [next,plans,assignments,mine,done,lessons,ov]=await Promise.all([
+        sbRest('GET','live_sessions?group_id=eq.'+g.id+'&status=in.(scheduled,live)&order=scheduled_at.asc&limit=1'),
+        sbRest('GET','lesson_plans?group_id=eq.'+g.id+'&order=position.asc'),
+        sbRest('GET','assignments?group_id=eq.'+g.id+'&order=due_at.asc.nullslast'),
+        sbRest('GET','submissions?user_id=eq.'+uid+'&select=*'),
+        sbRest('GET','lesson_progress?user_id=eq.'+uid+'&status=eq.completed&select=lesson_id'),
+        sbRest('GET','lessons?status=eq.published&select=id'),
+        sbRest('POST','rpc/group_overview',{gid:g.id})]);
+      nextTeacher=(ov&&ov.teachers&&ov.teachers[0]&&ov.teachers[0].full_name)||'';
+    }
+    const s=next&&next[0];
+    const subBy=new Map(mine.map(x=>[x.assignment_id,x]));
+    const openHw=assignments.filter(a=>!subBy.has(a.id)||subBy.get(a.id).grade==null);
+    const total=lessons.length,doneN=done.length;
+    const pct=total?Math.round(doneN/total*100):0;
+
+    root.append(h('div',{class:'sd-hero'},
+      h('div',{class:'sd-hero-t'},
+        h('p',{class:'sd-kicker',text:g?'Deutsch Kompass · '+g.cefr_level+' – '+g.name:'Deutsch Kompass'}),
+        h('h1',{},'Willkommen zurück',first?', '+first+'!':'!'),
+        h('p',{class:'sd-lead',text:g?'Gehen Sie heute einen weiteren Schritt auf Ihrem Deutsch-Weg.':'Sie sind noch keiner Gruppe zugeordnet. Der Administrator ordnet Sie einer Gruppe zu.'})),
+      g?h('div',{class:'sd-hero-g'},
+        h('span',{class:'sd-lvl',text:g.cefr_level+' · '+(DASH_LVL_NOTE[g.cefr_level]||'')}),
+        h('b',{text:g.name}),
+        h('p',{class:'sd-meta',text:'Lehrer: '+(nextTeacher||'noch nicht zugewiesen')+' · '+(ov?ov.member_count:0)+' Lernende'}),
+        h('button',{class:'sd-cta',onclick:()=>nav('lessons')},'Zum Kurs →')):''));
+
+    const main=h('div',{class:'sd-main'});
+    const side=h('div',{class:'sd-side'});
+    root.append(h('div',{class:'sd-grid'},main,side));
+
+    // Course progress
+    const chapters=h('div',{class:'sd-chapters'},
+      total?'':dashEmpty('Die Kapitel werden bald veröffentlicht.'));
+    main.append(dashCard('Mein Kurs: '+(g?'Deutsch '+g.cefr_level:'Deutsch'),'◧',
+      h('div',{},
+        h('div',{class:'sd-prog'},h('span',{text:'Fortschritt: '+doneN+' von '+total+' Lektionen'}),h('b',{text:pct+' %'})),
+        h('div',{class:'sd-bar'},h('i',{style:'width:'+pct+'%'})),
+        chapters)));
+
+    // Today's plan (lesson plans of the group)
+    const planBox=h('div',{class:'sd-list'});
+    if(!g)planBox.append(dashEmpty('Keine Gruppe – kein Lernplan.'));
+    else if(!plans.length)planBox.append(dashEmpty('Heute ist noch kein Lernplan eingetragen.'));
+    plans.slice(0,5).forEach(p=>planBox.append(h('div',{class:'sd-li'},h('span',{class:'sd-dot'}),h('div',{},h('b',{text:p.title}),h('small',{text:(p.objectives||[]).slice(0,2).join(' · ')})))));
+    main.append(dashCard('Heutiger Lernplan','▤',planBox));
+
+    // Recordings: none exist yet
+    main.append(dashCard('Letzte Aufzeichnungen','▶',dashEmpty('Noch keine Aufzeichnungen verfügbar. Aufzeichnungen erscheinen hier nach dem Live-Unterricht.')));
+
+    // Next live lesson
+    if(g){
+      const live=s&&s.status==='live';
+      const joinBtn=h('button',{class:'sd-join'+(live?'':' off'),onclick:()=>{if(live)nav('live',s.id)}},live?'▶ Am Unterricht teilnehmen':'Noch nicht gestartet');
+      joinBtn.disabled=!live;
+      side.append(dashCard('Nächster Live-Unterricht','◉',
+        s?h('div',{},
+          h('p',{class:'sd-meta',text:dashDay(s.scheduled_at)+' · '+dashTime(s.scheduled_at)}),
+          h('b',{class:'sd-big',text:s.title}),
+          joinBtn):dashEmpty('Kein Unterricht geplant.')));
+    }
+
+    // Homework
+    const hw=h('div',{class:'sd-list'});
+    if(!g)hw.append(dashEmpty('Keine Gruppe – keine Hausaufgaben.'));
+    else if(!openHw.length)hw.append(dashEmpty(assignments.length?'Alle Hausaufgaben sind erledigt.':'Keine Hausaufgaben.'));
+    openHw.slice(0,4).forEach(a=>hw.append(h('div',{class:'sd-li hw'},h('span',{class:'sd-box'}),h('div',{},h('b',{text:a.title}),h('small',{text:a.due_at?'bis '+dashDay(a.due_at)+' '+dashTime(a.due_at):'ohne Frist'})))));
+    side.append(dashCard('Hausaufgaben','✓',hw,openHw.length?h('span',{class:'sd-badge',text:openHw.length+' offen'}):''));
+
+    // My group
+    side.append(dashCard('Meine Gruppe','◎',
+      g?h('div',{},h('b',{text:g.name}),h('p',{class:'sd-meta',text:(ov?ov.member_count:0)+' Lernende · Lehrer: '+(nextTeacher||'–')}),
+        h('button',{class:'sd-link',onclick:()=>nav('mygroup')},'Gruppe öffnen →')):dashEmpty('Noch keiner Gruppe zugeordnet.')));
+
+    // Coursebook
+    side.append(dashCard('Kursbuch','▯',h('div',{},
+      h('p',{class:'sd-meta',text:g?'Kursbuch '+g.cefr_level:'Kursbuch'}),
+      h('button',{class:'sd-link',onclick:()=>nav('lessons')},'Kursbuch öffnen →'))));
+  }catch(e){root.append(h('p',{class:'lms-err',text:lmsErr(e)}))}
 }
 
 /* ---------- Mock Test management (admin): telc first ----------
@@ -10769,10 +10922,10 @@ addEventListener('hashchange',chkAdmin);chkAdmin();
 const MAIN=[['home','Home'],['teacher','AI Lehrer'],['speak','AI Sprecher'],['lessons','Lessons'],['vocab','My Vocabulary'],['learn','Exercises'],['stats','My results'],['profile','Profile']];
 const MORE=[['assess','Shaxsiy xarita'],['flash','Flashcards'],['translate','Translator'],['settings','Settings']];
 const BAR=[['home','Home'],['teacher','Lehrer'],['speak','Sprecher'],['mock','Mock Test'],['profile','Profile']];
-const TITLE={groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+const TITLE={dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
 const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
 const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
-const PK={'p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
+const PK={'p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
 const TAB={overview:'home',tests:'stats',goals:'stats',ach:'stats'};
 const KEEP=new Set(['vocab','learn','stats','flash','home','profile','lessons']);
 const body=document.body,q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -10783,7 +10936,8 @@ window.nav=function(key,arg){
   if(key==='start')key=u?'home':'register';
   if(key==='overview')key='home';
   K=GROUP[key]||key;
-  if(key==='home'){if(u){openPage('p-profil');renderProfile('overview')}else openPage('home')}
+  if(key==='home'){if(u){openPage('p-dash');dashMain()}else openPage('home')}
+  else if(key==='dash'){openPage('p-dash');dashMain()}
   else if(key==='mock'){openPage('p-mock');vMockHub()}
   else if(plNav(key,arg)){}
   else if(pmNav(key)){}
@@ -10857,11 +11011,14 @@ const item=(key,label,icon)=>h('button',{class:'sb-i','data-go':key,'data-k':key
 window.shellRender=function(){
   const u=curUser(),p=u?prof(u):null;
   const sn=$('sb-nav');sn.innerHTML='';
-  sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l,k==='assess'?'goals':null)));
-  if(u){sn.append(item('mygroup','Mening guruhim','lessons'))}
+  if(u){
+    const NAV=[['home','Übersicht','home'],['lessons','Mein Kurs','lessons'],['mygroup','Meine Gruppe','teacher'],['mygroup','Live-Unterricht','mic'],['mygroup','Hausaufgaben','tests'],['lessons','Kursbuch','lessons'],['vocab','Wortschatz','vocab'],['learn','Grammatik','learn'],['stats','Ergebnisse','stats'],['mygroup','Mitteilungen','ach'],['profile','Profil','profile']];
+    sn.append(h('span',{class:'sb-ind'}),...NAV.map(([k,l,ic])=>item(k,l,ic)));
+  } else {
+    sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l,k==='assess'?'goals':null)));
+  }
   if(u&&(u.role==='teacher'||u.role==='admin'||u.role==='super_admin')){sn.append(item('teach','Dars paneli','teacher'))}
   if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(item('admin','Admin'));sn.append(item('ladmin','Lesson management','admin'));sn.append(item('groups','Guruhlar','teacher'));sn.append(item('pladmin','Placement exams','admin'));sn.append(item('mockadm','Mock Test (telc)','admin'));sn.append(item('payadmin','Payments & subscriptions','admin'))}
-  if(u)sn.append(item('premium','Premium','lessons'));
   const sf=$('sb-foot');sf.innerHTML='';
   if(u)sf.append(h('button',{class:'sb-user','data-go':'profile','aria-label':'Profile'},avatarEl(p,38),h('div',{},h('b',{text:(p.first+' '+p.last).trim()||u.name}),h('small',{text:u.email}))),h('button',{class:'sb-i','data-go':'logout'},ic('logout'),h('span',{text:'Sign out'})));
   else sf.append(h('div',{class:'sb-auth'},h('button',{class:'b','data-go':'register',text:'Register'}),h('button',{class:'b alt','data-go':'login',text:'Login'})));
