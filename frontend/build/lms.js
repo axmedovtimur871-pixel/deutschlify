@@ -42,7 +42,8 @@ function lgEdit(root,g){
   const isNew=!g;g=g||{name:'',description:'',cefr_level:'A1',status:'active',schedule:[]};
   const name=h('input',{class:'inp',value:g.name,maxlength:'120',placeholder:'Masalan: A1 kechki guruh'});
   const desc=h('textarea',{class:'inp',rows:'3',placeholder:'Guruh haqida qisqa izoh'});desc.value=g.description||'';
-  const lvl=h('select',{class:'inp'},...lmsLevels.map(l=>h('option',{value:l,text:l,selected:l===g.cefr_level})));
+  const lvl=h('select',{class:'inp'},...lmsLevels.map(l=>h('option',{value:l,text:l})));
+  lvl.value=g.cefr_level;
   const sch=h('textarea',{class:'inp',rows:'3',placeholder:'Har bir qatorga bitta dars vaqti. Masalan: Dushanba 18:00–19:30'});sch.value=(g.schedule||[]).join('\n');
   const msg=h('div',{});
   const save=async()=>{
