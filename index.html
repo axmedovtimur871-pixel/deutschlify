@@ -2220,6 +2220,9 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 .mvp-ico{width:42px;height:42px;border-radius:14px;background:var(--gold-soft);color:var(--gold-ink);display:grid;place-items:center;font-weight:800;font-size:1.2rem;margin-bottom:6px}
 @media (max-width:760px){.mvp-grid{grid-template-columns:minmax(0,1fr)}}
 
+/* MVP 1.0: AI Lehrer and AI Sprecher are not presented yet. Their code stays in place; remove this class to show them again. */
+.mvp-off{display:none!important}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -2267,8 +2270,8 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
     <nav class="lnav-links" aria-label="Asosiy menyu">
       <a href="#top" data-scroll="top" data-uz="Bosh sahifa" data-en="Home"></a>
       <a href="#features" data-scroll="features" data-uz="Imkoniyatlar" data-en="Features"></a>
-      <button data-go="teacher">AI Lehrer</button>
-      <button data-go="speak">AI Sprecher</button>
+      <button class="mvp-off" data-go="teacher">AI Lehrer</button>
+      <button class="mvp-off" data-go="speak">AI Sprecher</button>
       <a href="#pricing" data-scroll="pricing" data-uz="Narxlar" data-en="Pricing"></a>
     </nav>
     <div class="lnav-cta">
@@ -2283,8 +2286,8 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   <div class="lmobile" id="lmobile" hidden>
     <a href="#top" data-scroll="top" data-uz="Bosh sahifa" data-en="Home"></a>
     <a href="#features" data-scroll="features" data-uz="Imkoniyatlar" data-en="Features"></a>
-    <button data-go="teacher">AI Lehrer</button>
-    <button data-go="speak">AI Sprecher</button>
+    <button class="mvp-off" data-go="teacher">AI Lehrer</button>
+    <button class="mvp-off" data-go="speak">AI Sprecher</button>
     <a href="#pricing" data-scroll="pricing" data-uz="Narxlar" data-en="Pricing"></a>
     <div class="lmobile-cta">
       <button class="lbtn ghost" data-go="login" data-uz="Kirish" data-en="Login"></button>
@@ -2298,8 +2301,8 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   <div class="hero-copy">
     <span class="eyebrow rv-in"><i class="dot" aria-hidden="true"></i>Lerne Deutsch. Gehe weiter.</span>
     <h1 class="split-words" data-uz="Nemis tilini o‘rganishning yangi yo‘li." data-en="A new path to learning German."></h1>
-    <p class="grad-line" data-uz="AI bilan o‘rgan. Erkinroq gapir." data-en="Learn with AI. Speak with more confidence."></p>
-    <p class="lead" data-uz="Shaxsiy AI o‘qituvchi, ovozli suhbatlar, aqlli kartochkalar va interaktiv mashqlar — barchasi bitta platformada." data-en="A personal AI teacher, voice conversations, smart flashcards and interactive exercises — all in one platform."></p>
+    <p class="grad-line" data-uz="Bosqichma-bosqich o‘rganing." data-en="Learn step by step."></p>
+    <p class="lead" data-uz="Darslar, so‘zlar va kartochkalar, mashqlar va o‘z progressingiz — barchasi bitta platformada." data-en="Lessons, vocabulary, flashcards, exercises and your own progress — all in one platform."></p>
     <div class="hero-cta">
       <button class="lbtn solid lg magnetic" data-go="register"><span data-uz="O‘rganishni boshlash" data-en="Start learning"></span><span aria-hidden="true"> →</span></button>
       <button class="lbtn ghost lg magnetic" data-scroll="features" data-uz="Imkoniyatlarni ko‘rish" data-en="Explore features"></button>
@@ -2307,7 +2310,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
     <p class="brand-line">Dein Deutsch. Deine Zukunft. Dein Kompass.</p>
   </div>
 
-  <div class="hero-visual tilt-scene" aria-hidden="true">
+  <div class="hero-visual tilt-scene mvp-off" aria-hidden="true">
     <div class="win tilt">
       <div class="win-top"><i></i><i></i><i></i><span>AI Lehrer</span></div>
       <div class="win-body">
@@ -2332,11 +2335,11 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
     <p data-uz="Nemis tilini o‘rganish jarayonini aqlliroq, interaktivroq va qulayroq qilamiz." data-en="We make learning German smarter, more interactive and easier."></p>
   </header>
   <div class="fgrid stagger">
-    <button class="fcard spot" data-go="teacher">
+    <button class="fcard spot mvp-off" data-go="teacher">
       <span class="fart fart-lehrer" aria-hidden="true"></span>
       <h3>AI Lehrer</h3><p data-uz="Grammatika savollari, tushuntirishlar va doskada bosqichma-bosqich darslar." data-en="Grammar questions, explanations and step-by-step lessons on a board."></p>
     </button>
-    <button class="fcard spot" data-go="speak">
+    <button class="fcard spot mvp-off" data-go="speak">
       <span class="fart fart-sprecher" aria-hidden="true"></span>
       <h3>AI Sprecher</h3><p data-uz="Nemischa gapiring: mikrofon orqali suhbat, AI javobni ovoz bilan aytadi." data-en="Speak German: talk through your microphone and the AI answers out loud."></p>
     </button>
@@ -2360,7 +2363,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 </section>
 
 <!-- ===================== 4. AI LEHRER ===================== -->
-<section class="sec split" id="lehrer-landing" data-rv>
+<section class="sec split mvp-off" id="lehrer-landing" data-rv>
   <div class="split-copy">
     <span class="kicker">AI Lehrer</span>
     <h2 class="rv-line" data-uz="Shaxsiy AI o‘qituvchi doimo yoningda." data-en="A personal AI teacher, always with you."></h2>
@@ -2383,7 +2386,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 </section>
 
 <!-- ===================== 5. AI SPRECHER ===================== -->
-<section class="sec split rev" id="sprecher-landing" data-rv>
+<section class="sec split rev mvp-off" id="sprecher-landing" data-rv>
   <div class="split-copy">
     <span class="kicker">AI Sprecher</span>
     <h2 class="rv-line" data-uz="Nemis tilida gapirishni boshlash vaqti keldi." data-en="Time to start speaking German."></h2>
@@ -2516,7 +2519,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
       <ul class="checks stagger">
         <li data-uz="Lug‘at va kartochkalar" data-en="Vocabulary and flashcards"></li>
         <li data-uz="Darslar va mashqlar" data-en="Lessons and exercises"></li>
-        <li data-uz="AI Lehrer — kunlik xabar limiti bilan" data-en="AI Lehrer — with a daily message limit"></li>
+        <li class="mvp-off" data-uz="AI Lehrer — kunlik xabar limiti bilan" data-en="AI Lehrer — with a daily message limit"></li>
         <li data-uz="Progress paneli" data-en="Progress panel"></li>
       </ul>
       <button class="lbtn ghost" data-go="register" data-uz="Bepul boshlash" data-en="Start for free"></button>
@@ -2543,8 +2546,8 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   </header>
   <div class="faq stagger">
     <details><summary data-uz="DEUTSCH KOMPASS nima?" data-en="What is DEUTSCH KOMPASS?"></summary><p data-uz="Nemis tilini o‘rganishga yordam beradigan AI asosidagi platforma: o‘qituvchi, ovozli suhbat, kartochkalar va testlar bitta joyda." data-en="An AI-powered platform for learning German: a teacher, voice conversation, flashcards and tests in one place."></p></details>
-    <details><summary data-uz="AI Lehrer qanday ishlaydi?" data-en="How does AI Lehrer work?"></summary><p data-uz="Savolingizni yozasiz yoki mavzuni tanlaysiz. AI o‘zingizning darajangizga mos tushuntiradi, misollar beradi va qisqa savol bilan tekshiradi." data-en="You write a question or pick a topic. The AI explains it at your level, gives examples and checks you with a short question."></p></details>
-    <details><summary data-uz="AI Sprecher nima?" data-en="What is AI Sprecher?"></summary><p data-uz="Nemischa gaplashish mashqi. Mikrofon orqali gapirasiz, AI javobni nemischa ovoz bilan aytadi va xatolaringizni tushuntiradi." data-en="German speaking practice. You speak into the microphone, the AI answers in German with a voice and explains your mistakes."></p></details>
+    <details class="mvp-off"><summary data-uz="AI Lehrer qanday ishlaydi?" data-en="How does AI Lehrer work?"></summary><p data-uz="Savolingizni yozasiz yoki mavzuni tanlaysiz. AI o‘zingizning darajangizga mos tushuntiradi, misollar beradi va qisqa savol bilan tekshiradi." data-en="You write a question or pick a topic. The AI explains it at your level, gives examples and checks you with a short question."></p></details>
+    <details class="mvp-off"><summary data-uz="AI Sprecher nima?" data-en="What is AI Sprecher?"></summary><p data-uz="Nemischa gaplashish mashqi. Mikrofon orqali gapirasiz, AI javobni nemischa ovoz bilan aytadi va xatolaringizni tushuntiradi." data-en="German speaking practice. You speak into the microphone, the AI answers in German with a voice and explains your mistakes."></p></details>
     <details><summary data-uz="PDF fayl yuklash mumkinmi?" data-en="Can I upload PDF files?"></summary><p data-uz="Ha. PDF, rasm yoki matndan nemischa so‘zlarni ajratib olib, kartochkalarga saqlash mumkin." data-en="Yes. You can extract German words from a PDF, an image or text and save them as cards."></p></details>
     <details><summary data-uz="O‘zim kartochka yarata olamanmi?" data-en="Can I create my own flashcards?"></summary><p data-uz="Ha. So‘zlarni qo‘lda kiritishingiz, tarjima va misollar qo‘shishingiz mumkin." data-en="Yes. You can add words by hand, with translations and examples."></p></details>
     <details><summary data-uz="Bepul tarif bormi?" data-en="Is there a free plan?"></summary><p data-uz="Ha. Asosiy imkoniyatlar bepul. AI xabarlari kunlik limit bilan cheklangan." data-en="Yes. The core features are free. AI messages are limited per day."></p></details>
@@ -2564,14 +2567,14 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   <div class="lfoot-grid">
     <div class="lfoot-brand">
       <div class="lbrand static"><span class="logo logo-img" aria-hidden="true"></span><b>DEUTSCH <i>KOMPASS</i></b></div>
-      <p data-uz="AI bilan nemis tilini o‘rganish platformasi: o‘qituvchi, ovozli suhbat, kartochkalar va testlar." data-en="A German-learning platform with AI: a teacher, voice conversation, flashcards and tests."></p>
+      <p data-uz="Nemis tilini o‘rganish platformasi: darslar, kartochkalar va mashqlar." data-en="A German-learning platform with AI: a teacher, voice conversation, flashcards and tests."></p>
       <p class="tag">Lerne Deutsch. Gehe weiter.</p>
     </div>
     <nav class="lfoot-col" aria-label="Navigatsiya"><h4 data-uz="Navigatsiya" data-en="Navigation"></h4>
       <a href="#top" data-scroll="top" data-uz="Bosh sahifa" data-en="Home"></a>
       <a href="#features" data-scroll="features" data-uz="Imkoniyatlar" data-en="Features"></a>
-      <button data-go="teacher">AI Lehrer</button>
-      <button data-go="speak">AI Sprecher</button>
+      <button class="mvp-off" data-go="teacher">AI Lehrer</button>
+      <button class="mvp-off" data-go="speak">AI Sprecher</button>
       <a href="#pricing" data-scroll="pricing" data-uz="Narxlar" data-en="Pricing"></a></nav>
     <nav class="lfoot-col" aria-label="Hujjatlar va aloqa"><h4 data-uz="Hujjatlar" data-en="Documents"></h4>
       <button data-go="privacy" data-uz="Maxfiylik siyosati" data-en="Privacy Policy"></button>
@@ -8431,35 +8434,118 @@ function mvpMain(){
   root.append(grid);
 }
 
-/* ---------- Cloud sync for vocabulary and learning statistics (MVP 1.0) ----------
-   One row per user in public.user_data (existing table, RLS: each user reads and writes only their own row).
-   Local data is never deleted by sync. Pull merges remote and local; push writes the merged result back.
-   Merge rules: arrays of objects with an id are merged by id (local wins on conflicts); other arrays are
-   united; plain objects are merged key by key; scalars keep the local value. */
-const SYNC={keys:['fc','lprog','tests','goals','ach','log'],timer:null,running:null};
-const syncUid=()=>{const u=curUser();return u?u.id:null};
+/* ---------- Pure merge rules for synced data (no DOM, no network: testable on its own) ----------
+   Deletions are recorded as tombstones: a map  "kind:id" -> time it was deleted (ISO string).
+   kinds: "col" (flashcard collection), "card" (flashcard), "goal" (learning goal).
+   A tombstoned id is removed on every device and never comes back, even if an older copy still exists
+   somewhere. Deletion wins over a concurrent edit. Nothing is ever removed without a tombstone. */
 
-function syncMerge(local,remote){
+function smAllFc(fc){
+  const cols=[];const cards=[];
+  ((fc&&fc.cols)||[]).forEach(c=>{if(!c||c.id==null)return;cols.push(String(c.id));(c.cards||[]).forEach(k=>{if(k&&k.id!=null)cards.push(String(k.id))})});
+  return {cols,cards};
+}
+
+/* Ids removed between an old and a new value of a synced key. Moving a card keeps its id, so it is not a deletion. */
+function smRemovedIds(key,oldVal,newVal){
+  const out=[];
+  if(key==='fc'){
+    const a=smAllFc(oldVal),b=smAllFc(newVal);
+    const nc=new Set(b.cols),nk=new Set(b.cards);
+    a.cols.forEach(id=>{if(!nc.has(id))out.push(['col',id])});
+    a.cards.forEach(id=>{if(!nk.has(id))out.push(['card',id])});
+  }else if(key==='goals'){
+    const ids=v=>new Set(Array.isArray(v)?v.filter(x=>x&&x.id!=null).map(x=>String(x.id)):[]);
+    const nb=ids(newVal);
+    ids(oldVal).forEach(id=>{if(!nb.has(id))out.push(['goal',id])});
+  }
+  return out;
+}
+
+function smTombMerge(a,b){
+  const out=Object.assign({},a||{});
+  Object.keys(b||{}).forEach(k=>{if(!out[k]||String(b[k])<String(out[k]))out[k]=b[k]});
+  return out;
+}
+
+/* Merge two fc values (flashcard collections) under the tombstones. */
+function smMergeFc(local,remote,tomb){
+  const dead=new Set(Object.keys(tomb||{}));
+  const isDeadCol=id=>dead.has('col:'+id);
+  const isDeadCard=id=>dead.has('card:'+id);
+  const lc=((local&&local.cols)||[]),rc=((remote&&remote.cols)||[]);
+  const rmap=new Map(rc.map(c=>[String(c.id),c]));
+  const seen=new Set();const out=[];
+  const newer=(x,y)=>{if(!x)return y;if(!y)return x;return String(y.updated||'')>String(x.updated||'')?y:x};
+  const mergeCol=(lcol,rcol)=>{
+    const base=newer(lcol,rcol);
+    const cards=new Map();
+    [...((rcol&&rcol.cards)||[]),...((lcol&&lcol.cards)||[])].forEach(k=>{
+      if(!k||k.id==null||isDeadCard(String(k.id)))return;
+      const id=String(k.id),prev=cards.get(id);
+      cards.set(id,newer(prev,k));
+    });
+    // keep the local order first, then remote-only cards
+    const order=[];const added=new Set();
+    [...((lcol&&lcol.cards)||[]),...((rcol&&rcol.cards)||[])].forEach(k=>{if(!k)return;const id=String(k.id);if(cards.has(id)&&!added.has(id)){added.add(id);order.push(cards.get(id))}});
+    return Object.assign({},base,{cards:order});
+  };
+  lc.forEach(l=>{
+    if(!l||l.id==null)return;const id=String(l.id);if(isDeadCol(id))return;
+    seen.add(id);out.push(mergeCol(l,rmap.get(id)));
+  });
+  rc.forEach(r=>{
+    if(!r||r.id==null)return;const id=String(r.id);if(isDeadCol(id)||seen.has(id))return;
+    seen.add(id);out.push(mergeCol(null,r));
+  });
+  return {cols:out};
+}
+
+/* Merge arrays of objects with ids (goals): union, newer copy wins, tombstones removed. */
+function smMergeById(local,remote,tomb,kind){
+  const dead=new Set(Object.keys(tomb||{}).filter(k=>k.startsWith(kind+':')).map(k=>k.slice(kind.length+1)));
+  const map=new Map();
+  [...(remote||[]),...(local||[])].forEach(x=>{
+    if(!x||x.id==null||dead.has(String(x.id)))return;
+    const id=String(x.id),prev=map.get(id);
+    if(!prev||String(x.updated||x.t||'')>=String(prev.updated||prev.t||''))map.set(id,x);
+  });
+  return [...map.values()];
+}
+
+/* Generic merge for the other synced keys (no tombstones needed: they are additive or scalar). */
+function smMergeGeneric(local,remote){
   if(remote===undefined||remote===null)return local;
   if(local===undefined||local===null)return remote;
   if(Array.isArray(local)&&Array.isArray(remote)){
     const withId=local.every(x=>x&&typeof x==='object'&&'id' in x)&&remote.every(x=>x&&typeof x==='object'&&'id' in x);
-    if(withId){
-      const map=new Map();remote.forEach(x=>map.set(String(x.id),x));
-      local.forEach(x=>map.set(String(x.id),x));
-      return [...map.values()];
-    }
+    if(withId){const map=new Map();remote.forEach(x=>map.set(String(x.id),x));local.forEach(x=>map.set(String(x.id),x));return [...map.values()]}
     const seen=new Set(),out=[];
     [...local,...remote].forEach(x=>{const k=JSON.stringify(x);if(!seen.has(k)){seen.add(k);out.push(x)}});
     return out;
   }
-  if(typeof local==='object'&&typeof remote==='object'&&!Array.isArray(local)&&!Array.isArray(remote)){
-    const out={...remote};
-    Object.keys(local).forEach(k=>{out[k]=syncMerge(local[k],remote[k])});
+  if(local&&remote&&typeof local==='object'&&typeof remote==='object'&&!Array.isArray(local)&&!Array.isArray(remote)){
+    const out=Object.assign({},remote);
+    Object.keys(local).forEach(k=>{out[k]=smMergeGeneric(local[k],remote[k])});
     return out;
   }
   return local;
 }
+
+/* Build the payload written to user_data: our keys replace only themselves; every other field stays as it was. */
+function smBuildPayload(remoteData,merged){
+  return Object.assign({},(remoteData&&typeof remoteData==='object')?remoteData:{},merged);
+}
+
+/* ---------- Cloud sync for vocabulary and learning statistics ----------
+   One row per user in public.user_data (existing table; RLS: each user reads and writes only their own row).
+   - Pull + merge + push: remote and local are merged with the rules in syncmerge.js and written back.
+   - Deletions are tombstones (key "sync_tomb"), so a deleted card or collection never comes back.
+   - Only our keys are written. Any other field already in user_data is kept as it is.
+   - Offline: local changes are kept; the sync retries on the next change, when the device comes back online,
+     and every 30 s while there is something pending. Nothing is lost while offline. */
+const SYNC={keys:['fc','goals','lprog','tests','ach','log','sync_tomb'],timer:null,retry:null,running:null,dirty:false};
+const syncUid=()=>{const u=curUser();return u?u.id:null};
 
 function syncReadLocal(){
   const out={};
@@ -8467,40 +8553,92 @@ function syncReadLocal(){
   return out;
 }
 
-function syncWriteLocal(data){
-  SYNC.keys.forEach(k=>{if(data[k]!==undefined){try{localStorage.setItem('dl_'+k,JSON.stringify(data[k]))}catch(e){}}});
+/* Write merged values locally. Refresh the page's in-memory flashcard data, or the next save would write stale data back. */
+function syncWriteLocal(merged){
+  Object.keys(merged).forEach(k=>{
+    if(merged[k]===undefined)return;
+    try{localStorage.setItem('dl_'+k,JSON.stringify(merged[k]))}catch(e){}
+  });
+  if(merged.fc!==undefined&&typeof fd!=='undefined')fd=merged.fc;
+}
+
+/* Merge the local data with a server copy and return the result, without writing anything yet. */
+function syncCompute(local,remoteAll){
+  const tomb=smTombMerge(local.sync_tomb,remoteAll.sync_tomb);
+  const merged={};
+  if(local.fc!==undefined||remoteAll.fc!==undefined)merged.fc=smMergeFc(local.fc,remoteAll.fc,tomb);
+  if(local.goals!==undefined||remoteAll.goals!==undefined)merged.goals=smMergeById(local.goals,remoteAll.goals,tomb,'goal');
+  ['lprog','tests','ach','log'].forEach(k=>{
+    if(local[k]!==undefined||remoteAll[k]!==undefined)merged[k]=smMergeGeneric(local[k],remoteAll[k]);
+  });
+  merged.sync_tomb=tomb;
+  return merged;
 }
 
 async function syncRun(){
   const uid=syncUid();if(!uid)return;
-  const rows=await sbRest('GET','user_data?select=data&user_id=eq.'+uid);
-  const remote=(rows&&rows[0]&&rows[0].data)||{};
-  const local=syncReadLocal();
-  const merged={};
-  SYNC.keys.forEach(k=>{const m=syncMerge(local[k],remote[k]);if(m!==undefined)merged[k]=m});
-  syncWriteLocal(merged);
-  await sbRest('POST','user_data?on_conflict=user_id',[{user_id:uid,data:merged,updated_at:new Date().toISOString()}],{Prefer:'resolution=merge-duplicates,return=minimal'});
+  // Compare-and-set: the row is replaced only if nobody else changed it since we read it.
+  // Another device that wrote in between makes this write fail, and the whole merge runs again.
+  for(let attempt=0;attempt<3;attempt++){
+    const rows=await sbRest('GET','user_data?select=data,updated_at&user_id=eq.'+uid);
+    const row=rows&&rows[0]||null;
+    const remoteAll=(row&&row.data&&typeof row.data==='object')?row.data:{};
+    // Read local after the server answer; compute and write in the same tick (no await in between).
+    const merged=syncCompute(syncReadLocal(),remoteAll);
+    syncWriteLocal(merged);
+    const payload=smBuildPayload(remoteAll,merged);
+    const stamp=new Date().toISOString();
+    if(!row){
+      try{await sbRest('POST','user_data',[{user_id:uid,data:payload,updated_at:stamp}],{Prefer:'return=minimal'});return}
+      catch(e){if(e&&e.message==='db 409')continue;throw e}
+    }
+    const out=await sbRest('PATCH','user_data?user_id=eq.'+uid+'&updated_at=eq.'+encodeURIComponent(row.updated_at),{data:payload,updated_at:stamp},{Prefer:'return=representation'});
+    if(Array.isArray(out)&&out.length)return;
+    // 0 rows: the row changed while we were merging. Try again with the newer copy.
+  }
+  throw new Error('sync_conflict');
 }
 
 function syncNow(){
   if(SYNC.running)return SYNC.running;
-  SYNC.running=syncRun().catch(()=>{}).finally(()=>{SYNC.running=null});
+  clearTimeout(SYNC.retry);
+  SYNC.dirty=false;
+  SYNC.running=syncRun().catch(e=>{
+    // Keep the change pending and try again later. A sign-in problem is not retried in a loop.
+    if(!(e&&e.message==='signin')){SYNC.dirty=true;SYNC.retry=setTimeout(()=>{syncNow()},30000)}
+  }).finally(()=>{
+    SYNC.running=null;
+    if(SYNC.dirty)syncSchedule();
+  });
   return SYNC.running;
 }
 
 function syncSchedule(){
+  SYNC.dirty=true;
   clearTimeout(SYNC.timer);
   SYNC.timer=setTimeout(()=>{syncNow()},2500);
 }
 
-/* Save hook: every write to a synced key schedules a push. */
+/* Hooks: every write to a synced key marks it pending; deletions also create tombstones. */
 (function(){
   const orig=store.set.bind(store);
-  store.set=(k,v)=>{orig(k,v);if(SYNC.keys.includes(k))syncSchedule()};
-  const origSet=cloud.set.bind(cloud);
-  cloud.set=(s)=>{origSet(s);if(s&&s.access_token)setTimeout(()=>{syncNow()},800)};
+  const cloudSet=cloud.set.bind(cloud);
+  store.set=(k,v)=>{
+    let removed=[];
+    if(k==='fc'||k==='goals'){removed=smRemovedIds(k,store.get(k,null),v)}
+    orig(k,v);
+    if(removed.length){
+      const t=Object.assign({},store.get('sync_tomb',{})||{});
+      const at=new Date().toISOString();
+      removed.forEach(([kind,id])=>{const key=kind+':'+id;if(!t[key])t[key]=at});
+      orig('sync_tomb',t);
+    }
+    if(SYNC.keys.includes(k))syncSchedule();
+  };
+  cloud.set=(s)=>{cloudSet(s);if(s&&s.access_token)setTimeout(()=>{syncNow()},800)};
   window.addEventListener('load',()=>setTimeout(()=>{if(syncUid())syncNow()},1500));
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncUid())syncNow()});
+  window.addEventListener('online',()=>{if(syncUid())syncNow()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncUid()&&SYNC.dirty)syncNow()});
 })();
 
 /* ---------- Mock Test management (admin): telc first ----------

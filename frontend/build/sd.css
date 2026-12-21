@@ -131,3 +131,6 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 .mvp-card small{color:var(--muted);font-size:14px}
 .mvp-ico{width:42px;height:42px;border-radius:14px;background:var(--gold-soft);color:var(--gold-ink);display:grid;place-items:center;font-weight:800;font-size:1.2rem;margin-bottom:6px}
 @media (max-width:760px){.mvp-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* MVP 1.0: AI Lehrer and AI Sprecher are not presented yet. Their code stays in place; remove this class to show them again. */
+.mvp-off{display:none!important}

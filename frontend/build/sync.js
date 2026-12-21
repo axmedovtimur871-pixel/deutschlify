@@ -1,32 +1,12 @@
-/* ---------- Cloud sync for vocabulary and learning statistics (MVP 1.0) ----------
-   One row per user in public.user_data (existing table, RLS: each user reads and writes only their own row).
-   Local data is never deleted by sync. Pull merges remote and local; push writes the merged result back.
-   Merge rules: arrays of objects with an id are merged by id (local wins on conflicts); other arrays are
-   united; plain objects are merged key by key; scalars keep the local value. */
-const SYNC={keys:['fc','lprog','tests','goals','ach','log'],timer:null,running:null};
+/* ---------- Cloud sync for vocabulary and learning statistics ----------
+   One row per user in public.user_data (existing table; RLS: each user reads and writes only their own row).
+   - Pull + merge + push: remote and local are merged with the rules in syncmerge.js and written back.
+   - Deletions are tombstones (key "sync_tomb"), so a deleted card or collection never comes back.
+   - Only our keys are written. Any other field already in user_data is kept as it is.
+   - Offline: local changes are kept; the sync retries on the next change, when the device comes back online,
+     and every 30 s while there is something pending. Nothing is lost while offline. */
+const SYNC={keys:['fc','goals','lprog','tests','ach','log','sync_tomb'],timer:null,retry:null,running:null,dirty:false};
 const syncUid=()=>{const u=curUser();return u?u.id:null};
-
-function syncMerge(local,remote){
-  if(remote===undefined||remote===null)return local;
-  if(local===undefined||local===null)return remote;
-  if(Array.isArray(local)&&Array.isArray(remote)){
-    const withId=local.every(x=>x&&typeof x==='object'&&'id' in x)&&remote.every(x=>x&&typeof x==='object'&&'id' in x);
-    if(withId){
-      const map=new Map();remote.forEach(x=>map.set(String(x.id),x));
-      local.forEach(x=>map.set(String(x.id),x));
-      return [...map.values()];
-    }
-    const seen=new Set(),out=[];
-    [...local,...remote].forEach(x=>{const k=JSON.stringify(x);if(!seen.has(k)){seen.add(k);out.push(x)}});
-    return out;
-  }
-  if(typeof local==='object'&&typeof remote==='object'&&!Array.isArray(local)&&!Array.isArray(remote)){
-    const out={...remote};
-    Object.keys(local).forEach(k=>{out[k]=syncMerge(local[k],remote[k])});
-    return out;
-  }
-  return local;
-}
 
 function syncReadLocal(){
   const out={};
@@ -34,38 +14,90 @@ function syncReadLocal(){
   return out;
 }
 
-function syncWriteLocal(data){
-  SYNC.keys.forEach(k=>{if(data[k]!==undefined){try{localStorage.setItem('dl_'+k,JSON.stringify(data[k]))}catch(e){}}});
+/* Write merged values locally. Refresh the page's in-memory flashcard data, or the next save would write stale data back. */
+function syncWriteLocal(merged){
+  Object.keys(merged).forEach(k=>{
+    if(merged[k]===undefined)return;
+    try{localStorage.setItem('dl_'+k,JSON.stringify(merged[k]))}catch(e){}
+  });
+  if(merged.fc!==undefined&&typeof fd!=='undefined')fd=merged.fc;
+}
+
+/* Merge the local data with a server copy and return the result, without writing anything yet. */
+function syncCompute(local,remoteAll){
+  const tomb=smTombMerge(local.sync_tomb,remoteAll.sync_tomb);
+  const merged={};
+  if(local.fc!==undefined||remoteAll.fc!==undefined)merged.fc=smMergeFc(local.fc,remoteAll.fc,tomb);
+  if(local.goals!==undefined||remoteAll.goals!==undefined)merged.goals=smMergeById(local.goals,remoteAll.goals,tomb,'goal');
+  ['lprog','tests','ach','log'].forEach(k=>{
+    if(local[k]!==undefined||remoteAll[k]!==undefined)merged[k]=smMergeGeneric(local[k],remoteAll[k]);
+  });
+  merged.sync_tomb=tomb;
+  return merged;
 }
 
 async function syncRun(){
   const uid=syncUid();if(!uid)return;
-  const rows=await sbRest('GET','user_data?select=data&user_id=eq.'+uid);
-  const remote=(rows&&rows[0]&&rows[0].data)||{};
-  const local=syncReadLocal();
-  const merged={};
-  SYNC.keys.forEach(k=>{const m=syncMerge(local[k],remote[k]);if(m!==undefined)merged[k]=m});
-  syncWriteLocal(merged);
-  await sbRest('POST','user_data?on_conflict=user_id',[{user_id:uid,data:merged,updated_at:new Date().toISOString()}],{Prefer:'resolution=merge-duplicates,return=minimal'});
+  // Compare-and-set: the row is replaced only if nobody else changed it since we read it.
+  // Another device that wrote in between makes this write fail, and the whole merge runs again.
+  for(let attempt=0;attempt<3;attempt++){
+    const rows=await sbRest('GET','user_data?select=data,updated_at&user_id=eq.'+uid);
+    const row=rows&&rows[0]||null;
+    const remoteAll=(row&&row.data&&typeof row.data==='object')?row.data:{};
+    // Read local after the server answer; compute and write in the same tick (no await in between).
+    const merged=syncCompute(syncReadLocal(),remoteAll);
+    syncWriteLocal(merged);
+    const payload=smBuildPayload(remoteAll,merged);
+    const stamp=new Date().toISOString();
+    if(!row){
+      try{await sbRest('POST','user_data',[{user_id:uid,data:payload,updated_at:stamp}],{Prefer:'return=minimal'});return}
+      catch(e){if(e&&e.message==='db 409')continue;throw e}
+    }
+    const out=await sbRest('PATCH','user_data?user_id=eq.'+uid+'&updated_at=eq.'+encodeURIComponent(row.updated_at),{data:payload,updated_at:stamp},{Prefer:'return=representation'});
+    if(Array.isArray(out)&&out.length)return;
+    // 0 rows: the row changed while we were merging. Try again with the newer copy.
+  }
+  throw new Error('sync_conflict');
 }
 
 function syncNow(){
   if(SYNC.running)return SYNC.running;
-  SYNC.running=syncRun().catch(()=>{}).finally(()=>{SYNC.running=null});
+  clearTimeout(SYNC.retry);
+  SYNC.dirty=false;
+  SYNC.running=syncRun().catch(e=>{
+    // Keep the change pending and try again later. A sign-in problem is not retried in a loop.
+    if(!(e&&e.message==='signin')){SYNC.dirty=true;SYNC.retry=setTimeout(()=>{syncNow()},30000)}
+  }).finally(()=>{
+    SYNC.running=null;
+    if(SYNC.dirty)syncSchedule();
+  });
   return SYNC.running;
 }
 
 function syncSchedule(){
+  SYNC.dirty=true;
   clearTimeout(SYNC.timer);
   SYNC.timer=setTimeout(()=>{syncNow()},2500);
 }
 
-/* Save hook: every write to a synced key schedules a push. */
+/* Hooks: every write to a synced key marks it pending; deletions also create tombstones. */
 (function(){
   const orig=store.set.bind(store);
-  store.set=(k,v)=>{orig(k,v);if(SYNC.keys.includes(k))syncSchedule()};
-  const origSet=cloud.set.bind(cloud);
-  cloud.set=(s)=>{origSet(s);if(s&&s.access_token)setTimeout(()=>{syncNow()},800)};
+  const cloudSet=cloud.set.bind(cloud);
+  store.set=(k,v)=>{
+    let removed=[];
+    if(k==='fc'||k==='goals'){removed=smRemovedIds(k,store.get(k,null),v)}
+    orig(k,v);
+    if(removed.length){
+      const t=Object.assign({},store.get('sync_tomb',{})||{});
+      const at=new Date().toISOString();
+      removed.forEach(([kind,id])=>{const key=kind+':'+id;if(!t[key])t[key]=at});
+      orig('sync_tomb',t);
+    }
+    if(SYNC.keys.includes(k))syncSchedule();
+  };
+  cloud.set=(s)=>{cloudSet(s);if(s&&s.access_token)setTimeout(()=>{syncNow()},800)};
   window.addEventListener('load',()=>setTimeout(()=>{if(syncUid())syncNow()},1500));
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncUid())syncNow()});
+  window.addEventListener('online',()=>{if(syncUid())syncNow()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncUid()&&SYNC.dirty)syncNow()});
 })();
