@@ -2223,6 +2223,9 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 /* MVP 1.0: AI Lehrer and AI Sprecher are not presented yet. Their code stays in place; remove this class to show them again. */
 .mvp-off{display:none!important}
 
+/* MVP 1.0 hero: when the AI demo visual is hidden, the copy takes one centred column instead of leaving an empty half */
+.hero:has(> .hero-visual.mvp-off){grid-template-columns:minmax(0,680px);justify-content:center;justify-items:start}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -2530,7 +2533,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
       <p class="price">—</p>
       <ul class="checks stagger">
         <li data-uz="Kengaytirilgan AI imkoniyatlari" data-en="Advanced AI features"></li>
-        <li data-uz="Ko‘proq kunlik xabarlar va ovoz" data-en="More daily messages and voice"></li>
+        <li class="mvp-off" data-uz="Ko‘proq kunlik xabarlar va ovoz" data-en="More daily messages and voice"></li>
         <li data-uz="Narx va to‘lov usullari e’lon qilinadi" data-en="Price and payment options will be announced"></li>
       </ul>
       <button class="lbtn solid" disabled aria-disabled="true" data-uz="Tez orada" data-en="Coming soon"></button>
@@ -2545,12 +2548,12 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
     <h2 class="rv-line" data-uz="Ko‘p so‘raladigan savollar" data-en="Frequently asked questions"></h2>
   </header>
   <div class="faq stagger">
-    <details><summary data-uz="DEUTSCH KOMPASS nima?" data-en="What is DEUTSCH KOMPASS?"></summary><p data-uz="Nemis tilini o‘rganishga yordam beradigan AI asosidagi platforma: o‘qituvchi, ovozli suhbat, kartochkalar va testlar bitta joyda." data-en="An AI-powered platform for learning German: a teacher, voice conversation, flashcards and tests in one place."></p></details>
+    <details><summary data-uz="DEUTSCH KOMPASS nima?" data-en="What is DEUTSCH KOMPASS?"></summary><p data-uz="Nemis tilini o‘rganishga yordam beradigan platforma: darslar, kartochkalar va testlar bitta joyda." data-en="A platform for learning German: lessons, flashcards and tests in one place."></p></details>
     <details class="mvp-off"><summary data-uz="AI Lehrer qanday ishlaydi?" data-en="How does AI Lehrer work?"></summary><p data-uz="Savolingizni yozasiz yoki mavzuni tanlaysiz. AI o‘zingizning darajangizga mos tushuntiradi, misollar beradi va qisqa savol bilan tekshiradi." data-en="You write a question or pick a topic. The AI explains it at your level, gives examples and checks you with a short question."></p></details>
     <details class="mvp-off"><summary data-uz="AI Sprecher nima?" data-en="What is AI Sprecher?"></summary><p data-uz="Nemischa gaplashish mashqi. Mikrofon orqali gapirasiz, AI javobni nemischa ovoz bilan aytadi va xatolaringizni tushuntiradi." data-en="German speaking practice. You speak into the microphone, the AI answers in German with a voice and explains your mistakes."></p></details>
     <details><summary data-uz="PDF fayl yuklash mumkinmi?" data-en="Can I upload PDF files?"></summary><p data-uz="Ha. PDF, rasm yoki matndan nemischa so‘zlarni ajratib olib, kartochkalarga saqlash mumkin." data-en="Yes. You can extract German words from a PDF, an image or text and save them as cards."></p></details>
     <details><summary data-uz="O‘zim kartochka yarata olamanmi?" data-en="Can I create my own flashcards?"></summary><p data-uz="Ha. So‘zlarni qo‘lda kiritishingiz, tarjima va misollar qo‘shishingiz mumkin." data-en="Yes. You can add words by hand, with translations and examples."></p></details>
-    <details><summary data-uz="Bepul tarif bormi?" data-en="Is there a free plan?"></summary><p data-uz="Ha. Asosiy imkoniyatlar bepul. AI xabarlari kunlik limit bilan cheklangan." data-en="Yes. The core features are free. AI messages are limited per day."></p></details>
+    <details><summary data-uz="Bepul tarif bormi?" data-en="Is there a free plan?"></summary><p data-uz="Ha. Asosiy imkoniyatlar bepul." data-en="Yes. The core features are free."></p></details>
     <details><summary data-uz="Progressimni qanday kuzataman?" data-en="How can I track my progress?"></summary><p data-uz="Profil bo‘limida o‘zlashtirilgan so‘zlar, yakunlangan testlar va kunlik faollik ko‘rsatiladi." data-en="The profile section shows the words you have learned, completed tests and daily activity."></p></details>
   </div>
 </section>
@@ -2567,7 +2570,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   <div class="lfoot-grid">
     <div class="lfoot-brand">
       <div class="lbrand static"><span class="logo logo-img" aria-hidden="true"></span><b>DEUTSCH <i>KOMPASS</i></b></div>
-      <p data-uz="Nemis tilini o‘rganish platformasi: darslar, kartochkalar va mashqlar." data-en="A German-learning platform with AI: a teacher, voice conversation, flashcards and tests."></p>
+      <p data-uz="Nemis tilini o‘rganish platformasi: darslar, kartochkalar va mashqlar." data-en="A German-learning platform: lessons, flashcards and tests."></p>
       <p class="tag">Lerne Deutsch. Gehe weiter.</p>
     </div>
     <nav class="lfoot-col" aria-label="Navigatsiya"><h4 data-uz="Navigatsiya" data-en="Navigation"></h4>

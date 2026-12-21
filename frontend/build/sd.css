@@ -134,3 +134,6 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 
 /* MVP 1.0: AI Lehrer and AI Sprecher are not presented yet. Their code stays in place; remove this class to show them again. */
 .mvp-off{display:none!important}
+
+/* MVP 1.0 hero: when the AI demo visual is hidden, the copy takes one centred column instead of leaving an empty half */
+.hero:has(> .hero-visual.mvp-off){grid-template-columns:minmax(0,680px);justify-content:center;justify-items:start}
