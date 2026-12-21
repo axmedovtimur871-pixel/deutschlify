@@ -354,7 +354,7 @@ async function llMain(sid){
     if(!r.ok){status.className='lms-err';status.textContent='Xonaga kirish rad etildi.';return}
     const LK=await lkLoad();
     await llConnect(LK,data,root,status,sid);
-  }catch(e){status.className='lms-err';status.textContent=lmsErr(e)}
+  }catch(e){status.className='lms-err';status.textContent='Ulanishda xatolik: '+((e&&e.message)||String(e)).slice(0,300);console.error('live join failed',e)}
 }
 
 async function llConnect(LK,data,root,status,sid){
@@ -415,7 +415,7 @@ async function llConnect(LK,data,root,status,sid){
   root.append(h('div',{class:'lms-live'},stage,side));
   root.append(status);
 
-  await room.connect(data.url,data.token);
+  try{await room.connect(data.url,data.token)}catch(e){throw new Error('connect: '+((e&&e.message)||String(e)))}
   status.className='lms-ok';status.textContent='Ulandi.';
   await room.localParticipant.setMicrophoneEnabled(true).catch(()=>{});
   await room.localParticipant.setCameraEnabled(true).catch(()=>{status.textContent='Ulandi. Kamera ruxsati berilmadi.'});
