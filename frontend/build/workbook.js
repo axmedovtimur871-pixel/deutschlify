@@ -40,14 +40,45 @@ function wbMark(lessonId,itemId,ok){
   if(ok&&!cur.ok){cur.ok=true;cur.firstTry=cur.tries===1}
   p[lessonId].items[itemId]=cur;wbSave(p);
 }
-function wbGermanVoice(){
-  if(!('speechSynthesis' in window))return false;
-  try{return speechSynthesis.getVoices().some(v=>/^de([-_]|$)/i.test(v.lang||''))}catch(e){return false}
+/* ---------- Sprachausgabe (Hörübungen) ----------
+   Ursachen, die früher zu „kein Ton“ führten:
+   - getVoices() ist beim ersten Aufruf leer (Chrome, Safari). Die Stimmen kommen später mit „voiceschanged“.
+     Früher wurde sofort geprüft und fälschlich „keine deutsche Stimme“ gemeldet.
+   - Ausgabe wurde nicht mit Ereignissen geprüft: kein Status „läuft“ oder „fertig“, Fehler blieben unsichtbar.
+   - Safari kann im Zustand „pausiert“ stehen. Ohne resume() passiert nichts.
+   Jetzt: Stimmen vorbereiten, Ausgabe direkt im Klick starten (Nutzergeste), Status nur aus den Browser-Ereignissen. */
+const WB_AUDIO={prepared:false,voice:null};
+function wbPickVoice(){
+  if(!!!window.speechSynthesis)return null;
+  let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){vs=[]}
+  return vs.find(v=>/^de-DE$/i.test(v.lang||''))||vs.find(v=>/^de([-_]|$)/i.test(v.lang||''))||null;
 }
-function wbSpeak(text){
-  // Only speak when a German voice exists; otherwise the caller shows the text instead (no silent failure).
-  if(!wbGermanVoice())return false;
-  try{const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}
+function wbPrepareVoices(){
+  if(WB_AUDIO.prepared||!!!window.speechSynthesis)return;
+  WB_AUDIO.prepared=true;
+  WB_AUDIO.voice=wbPickVoice();
+  try{speechSynthesis.addEventListener('voiceschanged',()=>{WB_AUDIO.voice=wbPickVoice()})}catch(e){}
+}
+function wbVoicesLoaded(){
+  // true once the browser has reported its voice list (non-empty), false while still loading
+  try{return !!window.speechSynthesis&&speechSynthesis.getVoices().length>0}catch(e){return false}
+}
+/* Starts speech inside the user's click. cb(event, detail): 'start' | 'end' | 'error' | 'nogerman' | 'unsupported' */
+function wbSpeakTo(text,cb){
+  if(!!!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){cb('unsupported');return}
+  wbPrepareVoices();
+  if(wbVoicesLoaded()&&!WB_AUDIO.voice){cb('nogerman');return}   // voices known, none German: do not pretend
+  try{
+    try{speechSynthesis.resume()}catch(e){}
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='de-DE';u.rate=0.9;
+    if(WB_AUDIO.voice)u.voice=WB_AUDIO.voice;
+    u.onstart=()=>cb('start');
+    u.onend=()=>cb('end');
+    u.onerror=e=>cb('error',(e&&e.error)||'unbekannt');
+    speechSynthesis.speak(u);
+  }catch(e){console.error('wbSpeakTo',e);cb('unsupported')}
 }
 
 function wbMain(lessonId){
@@ -175,9 +206,34 @@ function wbExercise(lessonId,itemId){
 function wbAudioBlock(body,it,fb){
   const box=h('div',{class:'wb-audio'});
   const txt=h('p',{class:'wb-text',hidden:''},it.audio);
-  const play=h('button',{class:'wb-btn',onclick:()=>{if(!wbSpeak(it.audio)){fb.className='wb-fb bad';fb.textContent='Ihr Gerät hat keine deutsche Stimme. Lesen Sie den Text unten.';txt.hidden=false}}},'▶ Anhören');
-  const show=h('button',{class:'wb-link',onclick:()=>{txt.hidden=!txt.hidden;show.textContent=txt.hidden?'Text anzeigen':'Text verbergen'}},'Text anzeigen');
-  box.append(play,show,txt);
+  const status=h('p',{class:'wb-audio-status',role:'status','aria-live':'polite'});
+  let timer=null;
+  const LABEL={idle:'▶ Audio abspielen',playing:'Audio läuft…',done:'↻ Erneut abspielen',error:'▶ Erneut versuchen'};
+  const play=h('button',{class:'wb-btn wb-play',type:'button'},LABEL.idle);
+  const show=h('button',{class:'wb-link',type:'button'},'Text anzeigen');
+  const setState=(st,msg)=>{
+    play.textContent=LABEL[st];play.disabled=st==='playing';
+    play.dataset.state=st;
+    status.className='wb-audio-status '+({playing:'run',done:'good',error:'bad'}[st]||'');
+    status.textContent=msg||'';
+    if(st==='error'){txt.hidden=false;show.textContent='Text verbergen'}
+  };
+  play.onclick=()=>{
+    clearTimeout(timer);
+    let started=false;
+    setState('playing','');
+    wbSpeakTo(it.audio,(ev,detail)=>{
+      if(ev==='start'){started=true;clearTimeout(timer);setState('playing','Audio läuft…')}
+      else if(ev==='end'){clearTimeout(timer);setState('done','Fertig. Sie können den Text erneut anhören.')}
+      else if(ev==='nogerman'){clearTimeout(timer);setState('error','Auf diesem Gerät ist keine deutsche Stimme installiert. Lesen Sie den Text unten.')}
+      else if(ev==='unsupported'){clearTimeout(timer);setState('error','Ihr Browser unterstützt keine Sprachausgabe. Lesen Sie den Text unten.')}
+      else if(ev==='error'){clearTimeout(timer);setState('error','Die Wiedergabe ist nicht möglich'+(detail?' ('+detail+')':'')+'. Lesen Sie den Text unten.')}
+    });
+    // The browser never reported a start: say so instead of showing a fake "läuft"
+    timer=setTimeout(()=>{if(!started)setState('error','Die Wiedergabe startet nicht. Prüfen Sie die Lautstärke und den Stumm-Schalter, oder lesen Sie den Text unten.')},3000);
+  };
+  show.onclick=()=>{txt.hidden=!txt.hidden;show.textContent=txt.hidden?'Text anzeigen':'Text verbergen'};
+  box.append(play,status,show,txt);
   body.append(box);
 }
 
