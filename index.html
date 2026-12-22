@@ -2211,6 +2211,116 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   .adm-tbl td::before{content:attr(data-l);color:var(--muted);font-size:12.5px;font-weight:600;text-align:left}
 }
 
+/* MVP 1.0 home: three module cards */
+.mvp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mvp-card{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:8px;cursor:pointer;color:var(--ink);font:inherit;box-shadow:0 14px 30px -24px rgba(15,42,68,.3)}
+.mvp-card:hover{border-color:var(--gold)}
+.mvp-card b{font-family:var(--f-head);font-size:1.15rem}
+.mvp-card small{color:var(--muted);font-size:14px}
+.mvp-ico{width:42px;height:42px;border-radius:14px;background:var(--gold-soft);color:var(--gold-ink);display:grid;place-items:center;font-weight:800;font-size:1.2rem;margin-bottom:6px}
+@media (max-width:760px){.mvp-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* MVP 1.0: AI Lehrer and AI Sprecher are not presented yet. Their code stays in place; remove this class to show them again. */
+.mvp-off{display:none!important}
+
+/* MVP 1.0 hero: when the AI demo visual is hidden, the copy takes one centred column instead of leaving an empty half */
+.hero:has(> .hero-visual.mvp-off){grid-template-columns:minmax(0,680px);justify-content:center;justify-items:start}
+/* Arbeitsbuch-Prototyp (Lektion 1). Mobile first, nutzt die Design-Tokens der Seite. */
+.wb-head{margin:6px 0 16px}
+.wb-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink,#0E7D48)}
+.wb-head h2{margin:6px 0 4px;font-size:clamp(1.5rem,4vw,2rem);font-family:var(--f-head,inherit);letter-spacing:-.02em}
+.wb-sub{color:var(--muted);margin:0 0 14px}
+.wb-prog{display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.wb-bar{height:8px;border-radius:99px;background:var(--bg-2,#EEEBE3);overflow:hidden;border:1px solid var(--line)}
+.wb-bar i{display:block;height:100%;background:var(--gold,#16A05F);border-radius:99px;transition:width .3s}
+.wb-sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px}
+.wb-sec h3{margin:2px 4px 10px;font-size:1.02rem;font-family:var(--f-head,inherit)}
+.wb-row{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) 28px;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;margin:0 0 8px}
+.wb-row:last-child{margin-bottom:0}
+.wb-row.ok{border-color:var(--gold,#16A05F);background:var(--gold-soft,#E5F5EC)}
+.wb-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px}
+.wb-state{text-align:center;font-weight:800;color:var(--gold-ink,#0E7D48)}
+.wb-done{background:var(--gold-soft,#E5F5EC);border-radius:18px;padding:16px;margin-top:8px}
+.wb-done b{font-size:1.05rem}
+.wb-done p{margin:4px 0 10px;color:var(--ink)}
+.wb-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 12px}
+.wb-link{background:none;border:0;color:var(--gold-ink,#0E7D48);font:inherit;font-weight:700;padding:8px 2px;cursor:pointer;min-height:40px}
+.wb-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:14px;min-width:0}
+.wb-prompt{font-size:1.08rem;font-weight:600;margin:0;line-height:1.45}
+.wb-hint{color:var(--muted);font-size:14px;margin:-6px 0 0}
+.wb-muted{color:var(--muted);font-size:14px}
+.wb-btn{min-height:50px;padding:12px 20px;border-radius:999px;border:0;background:var(--gold,#16A05F);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;justify-self:start}
+.wb-btn:hover{filter:brightness(1.05)}
+.wb-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2,#D5D0C4)}
+.wb-actions{display:flex;gap:10px;flex-wrap:wrap}
+.wb-input{width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:1px solid var(--line-2,#D5D0C4);background:var(--bg);color:var(--ink);font:inherit;font-size:17px;min-width:0}
+.wb-input:focus{outline:3px solid var(--gold,#16A05F);outline-offset:1px}
+.wb-opts{display:grid;gap:10px}
+.wb-opt{min-height:52px;padding:12px 14px;border-radius:14px;border:1px solid var(--line-2,#D5D0C4);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.wb-opt.sel{border:2px solid var(--gold,#16A05F);background:var(--gold-soft,#E5F5EC);font-weight:700}
+.wb-line{min-height:56px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-radius:14px;border:2px dashed var(--line-2,#D5D0C4);background:var(--bg)}
+.wb-bank{display:flex;flex-wrap:wrap;gap:8px}
+.wb-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2,#D5D0C4);background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.wb-chip.on{background:var(--navy,#0F2A44);color:#fff;border-color:var(--navy,#0F2A44)}
+.wb-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.wb-col{display:grid;gap:10px;align-content:start;min-width:0}
+.wb-pair{min-height:52px;padding:10px 10px;border-radius:14px;border:1px solid var(--line-2,#D5D0C4);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.wb-pair.sel{border:2px solid var(--navy,#0F2A44);font-weight:700}
+.wb-pair.ok{background:var(--gold-soft,#E5F5EC);border-color:var(--gold,#16A05F);color:var(--gold-ink,#0E7D48)}
+.wb-pair.bad{background:var(--red-soft,#FDE9E7);border-color:var(--red,#C2362B)}
+.wb-pair:disabled{cursor:default}
+.wb-audio{display:grid;gap:8px;justify-items:start}
+.wb-text{margin:0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:15px;width:100%}
+.wb-fb{min-height:0;border-radius:14px;padding:12px 14px;font-size:15px}
+.wb-fb:empty{display:none}
+.wb-fb b{display:block;margin-bottom:2px}
+.wb-fb p{margin:0}
+.wb-fb.good{background:var(--gold-soft,#E5F5EC);color:var(--gold-ink,#0E7D48);border:1px solid var(--gold,#16A05F)}
+.wb-fb.bad{background:var(--red-soft,#FDE9E7);color:var(--red,#C2362B);border:1px solid var(--red,#C2362B)}
+.wb-fb.bad p{color:var(--ink)}
+@media (max-width:640px){
+  .wb-card{padding:16px;border-radius:18px}
+  .wb-match{gap:8px}
+}
+
+/* Arbeitsbuch-Block auf der Lernen-Seite */
+.wb-block{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:18px}
+.wb-block-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.wb-block h3{margin:4px 0 0;font-family:var(--f-head,inherit);font-size:clamp(1.3rem,3vw,1.7rem);letter-spacing:-.02em}
+.wb-overall{display:grid;gap:4px;min-width:min(100%,260px);padding:14px 16px;border-radius:16px;background:var(--bg,#F6F5F1);border:1px solid var(--line)}
+.wb-overall-t{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wb-overall b{font-family:var(--f-head,inherit);font-size:1.15rem}
+.wb-overall span:last-of-type{font-size:13px;color:var(--muted)}
+.wb-overall .wb-bar{margin-top:6px}
+.wb-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px;border-radius:20px;background:var(--navy,#0F2A44);color:#fff;border:0}
+.wb-hero .wb-kicker{color:#9ED8BA}
+.wb-hero h4{margin:4px 0 4px;font-family:var(--f-head,inherit);font-size:1.3rem;color:#fff}
+.wb-hero p{margin:0 0 6px;color:#D7E3EF;font-size:14px}
+.wb-hero small{color:#D7E3EF;font-size:13px}
+.wb-cta{min-height:56px;padding:14px 26px;border-radius:999px;border:0;background:var(--gold,#16A05F);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;white-space:nowrap;box-shadow:0 12px 24px -14px rgba(22,160,95,.9)}
+.wb-cta:hover{filter:brightness(1.06)}
+.wb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.wb-chap{background:var(--bg,#F6F5F1);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.wb-chap.is-open{background:var(--card);border:2px solid var(--gold,#16A05F);box-shadow:0 0 0 4px var(--gold-soft,#E5F5EC)}
+.wb-chap.is-planned{opacity:.72}
+.wb-chap-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wb-chap-no{font-family:var(--f-head,inherit);font-size:12px;font-weight:700;color:var(--muted)}
+.wb-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.wb-badge.ok{background:var(--gold-soft,#E5F5EC);color:var(--gold-ink,#0E7D48)}
+.wb-badge.plan{background:var(--bg-2,#EEEBE3);color:var(--muted)}
+.wb-chap h5{margin:2px 0 0;font-family:var(--f-head,inherit);font-size:1.02rem;line-height:1.25}
+.wb-chap p{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+.wb-chap-foot{display:grid;gap:6px;margin-top:4px}
+.wb-count{font-size:13px;font-weight:600;color:var(--ink)}
+.wb-bar.thin{height:6px}
+@media (max-width:980px){.wb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .wb-block{padding:16px;border-radius:18px}
+  .wb-hero{grid-template-columns:minmax(0,1fr)}
+  .wb-cta{width:100%}
+  .wb-grid{grid-template-columns:minmax(0,1fr)}
+}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -2258,8 +2368,8 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
     <nav class="lnav-links" aria-label="Asosiy menyu">
       <a href="#top" data-scroll="top" data-uz="Bosh sahifa" data-en="Home"></a>
       <a href="#features" data-scroll="features" data-uz="Imkoniyatlar" data-en="Features"></a>
-      <button data-go="teacher">AI Lehrer</button>
-      <button data-go="speak">AI Sprecher</button>
+      <button class="mvp-off" data-go="teacher">AI Lehrer</button>
+      <button class="mvp-off" data-go="speak">AI Sprecher</button>
       <a href="#pricing" data-scroll="pricing" data-uz="Narxlar" data-en="Pricing"></a>
     </nav>
     <div class="lnav-cta">
@@ -2274,8 +2384,8 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   <div class="lmobile" id="lmobile" hidden>
     <a href="#top" data-scroll="top" data-uz="Bosh sahifa" data-en="Home"></a>
     <a href="#features" data-scroll="features" data-uz="Imkoniyatlar" data-en="Features"></a>
-    <button data-go="teacher">AI Lehrer</button>
-    <button data-go="speak">AI Sprecher</button>
+    <button class="mvp-off" data-go="teacher">AI Lehrer</button>
+    <button class="mvp-off" data-go="speak">AI Sprecher</button>
     <a href="#pricing" data-scroll="pricing" data-uz="Narxlar" data-en="Pricing"></a>
     <div class="lmobile-cta">
       <button class="lbtn ghost" data-go="login" data-uz="Kirish" data-en="Login"></button>
@@ -2289,8 +2399,8 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   <div class="hero-copy">
     <span class="eyebrow rv-in"><i class="dot" aria-hidden="true"></i>Lerne Deutsch. Gehe weiter.</span>
     <h1 class="split-words" data-uz="Nemis tilini o‘rganishning yangi yo‘li." data-en="A new path to learning German."></h1>
-    <p class="grad-line" data-uz="AI bilan o‘rgan. Erkinroq gapir." data-en="Learn with AI. Speak with more confidence."></p>
-    <p class="lead" data-uz="Shaxsiy AI o‘qituvchi, ovozli suhbatlar, aqlli kartochkalar va interaktiv mashqlar — barchasi bitta platformada." data-en="A personal AI teacher, voice conversations, smart flashcards and interactive exercises — all in one platform."></p>
+    <p class="grad-line" data-uz="Bosqichma-bosqich o‘rganing." data-en="Learn step by step."></p>
+    <p class="lead" data-uz="Darslar, so‘zlar va kartochkalar, mashqlar va o‘z progressingiz — barchasi bitta platformada." data-en="Lessons, vocabulary, flashcards, exercises and your own progress — all in one platform."></p>
     <div class="hero-cta">
       <button class="lbtn solid lg magnetic" data-go="register"><span data-uz="O‘rganishni boshlash" data-en="Start learning"></span><span aria-hidden="true"> →</span></button>
       <button class="lbtn ghost lg magnetic" data-scroll="features" data-uz="Imkoniyatlarni ko‘rish" data-en="Explore features"></button>
@@ -2298,7 +2408,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
     <p class="brand-line">Dein Deutsch. Deine Zukunft. Dein Kompass.</p>
   </div>
 
-  <div class="hero-visual tilt-scene" aria-hidden="true">
+  <div class="hero-visual tilt-scene mvp-off" aria-hidden="true">
     <div class="win tilt">
       <div class="win-top"><i></i><i></i><i></i><span>AI Lehrer</span></div>
       <div class="win-body">
@@ -2323,11 +2433,11 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
     <p data-uz="Nemis tilini o‘rganish jarayonini aqlliroq, interaktivroq va qulayroq qilamiz." data-en="We make learning German smarter, more interactive and easier."></p>
   </header>
   <div class="fgrid stagger">
-    <button class="fcard spot" data-go="teacher">
+    <button class="fcard spot mvp-off" data-go="teacher">
       <span class="fart fart-lehrer" aria-hidden="true"></span>
       <h3>AI Lehrer</h3><p data-uz="Grammatika savollari, tushuntirishlar va doskada bosqichma-bosqich darslar." data-en="Grammar questions, explanations and step-by-step lessons on a board."></p>
     </button>
-    <button class="fcard spot" data-go="speak">
+    <button class="fcard spot mvp-off" data-go="speak">
       <span class="fart fart-sprecher" aria-hidden="true"></span>
       <h3>AI Sprecher</h3><p data-uz="Nemischa gapiring: mikrofon orqali suhbat, AI javobni ovoz bilan aytadi." data-en="Speak German: talk through your microphone and the AI answers out loud."></p>
     </button>
@@ -2351,7 +2461,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 </section>
 
 <!-- ===================== 4. AI LEHRER ===================== -->
-<section class="sec split" id="lehrer-landing" data-rv>
+<section class="sec split mvp-off" id="lehrer-landing" data-rv>
   <div class="split-copy">
     <span class="kicker">AI Lehrer</span>
     <h2 class="rv-line" data-uz="Shaxsiy AI o‘qituvchi doimo yoningda." data-en="A personal AI teacher, always with you."></h2>
@@ -2374,7 +2484,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 </section>
 
 <!-- ===================== 5. AI SPRECHER ===================== -->
-<section class="sec split rev" id="sprecher-landing" data-rv>
+<section class="sec split rev mvp-off" id="sprecher-landing" data-rv>
   <div class="split-copy">
     <span class="kicker">AI Sprecher</span>
     <h2 class="rv-line" data-uz="Nemis tilida gapirishni boshlash vaqti keldi." data-en="Time to start speaking German."></h2>
@@ -2507,7 +2617,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
       <ul class="checks stagger">
         <li data-uz="Lug‘at va kartochkalar" data-en="Vocabulary and flashcards"></li>
         <li data-uz="Darslar va mashqlar" data-en="Lessons and exercises"></li>
-        <li data-uz="AI Lehrer — kunlik xabar limiti bilan" data-en="AI Lehrer — with a daily message limit"></li>
+        <li class="mvp-off" data-uz="AI Lehrer — kunlik xabar limiti bilan" data-en="AI Lehrer — with a daily message limit"></li>
         <li data-uz="Progress paneli" data-en="Progress panel"></li>
       </ul>
       <button class="lbtn ghost" data-go="register" data-uz="Bepul boshlash" data-en="Start for free"></button>
@@ -2518,7 +2628,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
       <p class="price">—</p>
       <ul class="checks stagger">
         <li data-uz="Kengaytirilgan AI imkoniyatlari" data-en="Advanced AI features"></li>
-        <li data-uz="Ko‘proq kunlik xabarlar va ovoz" data-en="More daily messages and voice"></li>
+        <li class="mvp-off" data-uz="Ko‘proq kunlik xabarlar va ovoz" data-en="More daily messages and voice"></li>
         <li data-uz="Narx va to‘lov usullari e’lon qilinadi" data-en="Price and payment options will be announced"></li>
       </ul>
       <button class="lbtn solid" disabled aria-disabled="true" data-uz="Tez orada" data-en="Coming soon"></button>
@@ -2533,12 +2643,12 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
     <h2 class="rv-line" data-uz="Ko‘p so‘raladigan savollar" data-en="Frequently asked questions"></h2>
   </header>
   <div class="faq stagger">
-    <details><summary data-uz="DEUTSCH KOMPASS nima?" data-en="What is DEUTSCH KOMPASS?"></summary><p data-uz="Nemis tilini o‘rganishga yordam beradigan AI asosidagi platforma: o‘qituvchi, ovozli suhbat, kartochkalar va testlar bitta joyda." data-en="An AI-powered platform for learning German: a teacher, voice conversation, flashcards and tests in one place."></p></details>
-    <details><summary data-uz="AI Lehrer qanday ishlaydi?" data-en="How does AI Lehrer work?"></summary><p data-uz="Savolingizni yozasiz yoki mavzuni tanlaysiz. AI o‘zingizning darajangizga mos tushuntiradi, misollar beradi va qisqa savol bilan tekshiradi." data-en="You write a question or pick a topic. The AI explains it at your level, gives examples and checks you with a short question."></p></details>
-    <details><summary data-uz="AI Sprecher nima?" data-en="What is AI Sprecher?"></summary><p data-uz="Nemischa gaplashish mashqi. Mikrofon orqali gapirasiz, AI javobni nemischa ovoz bilan aytadi va xatolaringizni tushuntiradi." data-en="German speaking practice. You speak into the microphone, the AI answers in German with a voice and explains your mistakes."></p></details>
+    <details><summary data-uz="DEUTSCH KOMPASS nima?" data-en="What is DEUTSCH KOMPASS?"></summary><p data-uz="Nemis tilini o‘rganishga yordam beradigan platforma: darslar, kartochkalar va testlar bitta joyda." data-en="A platform for learning German: lessons, flashcards and tests in one place."></p></details>
+    <details class="mvp-off"><summary data-uz="AI Lehrer qanday ishlaydi?" data-en="How does AI Lehrer work?"></summary><p data-uz="Savolingizni yozasiz yoki mavzuni tanlaysiz. AI o‘zingizning darajangizga mos tushuntiradi, misollar beradi va qisqa savol bilan tekshiradi." data-en="You write a question or pick a topic. The AI explains it at your level, gives examples and checks you with a short question."></p></details>
+    <details class="mvp-off"><summary data-uz="AI Sprecher nima?" data-en="What is AI Sprecher?"></summary><p data-uz="Nemischa gaplashish mashqi. Mikrofon orqali gapirasiz, AI javobni nemischa ovoz bilan aytadi va xatolaringizni tushuntiradi." data-en="German speaking practice. You speak into the microphone, the AI answers in German with a voice and explains your mistakes."></p></details>
     <details><summary data-uz="PDF fayl yuklash mumkinmi?" data-en="Can I upload PDF files?"></summary><p data-uz="Ha. PDF, rasm yoki matndan nemischa so‘zlarni ajratib olib, kartochkalarga saqlash mumkin." data-en="Yes. You can extract German words from a PDF, an image or text and save them as cards."></p></details>
     <details><summary data-uz="O‘zim kartochka yarata olamanmi?" data-en="Can I create my own flashcards?"></summary><p data-uz="Ha. So‘zlarni qo‘lda kiritishingiz, tarjima va misollar qo‘shishingiz mumkin." data-en="Yes. You can add words by hand, with translations and examples."></p></details>
-    <details><summary data-uz="Bepul tarif bormi?" data-en="Is there a free plan?"></summary><p data-uz="Ha. Asosiy imkoniyatlar bepul. AI xabarlari kunlik limit bilan cheklangan." data-en="Yes. The core features are free. AI messages are limited per day."></p></details>
+    <details><summary data-uz="Bepul tarif bormi?" data-en="Is there a free plan?"></summary><p data-uz="Ha. Asosiy imkoniyatlar bepul." data-en="Yes. The core features are free."></p></details>
     <details><summary data-uz="Progressimni qanday kuzataman?" data-en="How can I track my progress?"></summary><p data-uz="Profil bo‘limida o‘zlashtirilgan so‘zlar, yakunlangan testlar va kunlik faollik ko‘rsatiladi." data-en="The profile section shows the words you have learned, completed tests and daily activity."></p></details>
   </div>
 </section>
@@ -2555,14 +2665,14 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   <div class="lfoot-grid">
     <div class="lfoot-brand">
       <div class="lbrand static"><span class="logo logo-img" aria-hidden="true"></span><b>DEUTSCH <i>KOMPASS</i></b></div>
-      <p data-uz="AI bilan nemis tilini o‘rganish platformasi: o‘qituvchi, ovozli suhbat, kartochkalar va testlar." data-en="A German-learning platform with AI: a teacher, voice conversation, flashcards and tests."></p>
+      <p data-uz="Nemis tilini o‘rganish platformasi: darslar, kartochkalar va mashqlar." data-en="A German-learning platform: lessons, flashcards and tests."></p>
       <p class="tag">Lerne Deutsch. Gehe weiter.</p>
     </div>
     <nav class="lfoot-col" aria-label="Navigatsiya"><h4 data-uz="Navigatsiya" data-en="Navigation"></h4>
       <a href="#top" data-scroll="top" data-uz="Bosh sahifa" data-en="Home"></a>
       <a href="#features" data-scroll="features" data-uz="Imkoniyatlar" data-en="Features"></a>
-      <button data-go="teacher">AI Lehrer</button>
-      <button data-go="speak">AI Sprecher</button>
+      <button class="mvp-off" data-go="teacher">AI Lehrer</button>
+      <button class="mvp-off" data-go="speak">AI Sprecher</button>
       <a href="#pricing" data-scroll="pricing" data-uz="Narxlar" data-en="Pricing"></a></nav>
     <nav class="lfoot-col" aria-label="Hujjatlar va aloqa"><h4 data-uz="Hujjatlar" data-en="Documents"></h4>
       <button data-go="privacy" data-uz="Maxfiylik siyosati" data-en="Privacy Policy"></button>
@@ -2662,13 +2772,15 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 <div class="page" id="p-exam"><div class="wrap narrow"><div id="exam"></div></div></div>
 
 <div class="page" id="p-profil"><div class="wrap"><div id="dash"></div></div></div>
-<div class="page" id="p-level"><div class="wrap narrow"><div id="lv"></div></div></div>
+<div class="page" id="p-level"><div class="wrap narrow"><div id="lv"></div><div id="wb-block"></div></div></div>
 <div class="page" id="p-auth"><div id="au"></div></div>
 <div class="page" id="p-admin"><div class="wrap narrow"><div id="adm"></div></div></div>
 <div class="page" id="p-ladmin"><div class="wrap"><div id="lm"></div></div></div>
 <div class="page" id="p-dash"><div class="wrap sd"><div id="sd-root"></div></div></div>
 <div class="page" id="p-notif"><div class="wrap lms"><div id="nt-root"></div></div></div>
 <div class="page" id="p-admlive"><div class="wrap lms"><div id="al-root"></div></div></div>
+<div class="page" id="p-mvp"><div class="wrap lms"><div id="mvp-root"></div></div></div>
+<div class="page" id="p-workbook"><div class="wrap narrow"><div id="wb-root"></div></div></div>
 <div class="page" id="p-groups"><div class="wrap lms"><div id="lg-root"></div></div></div>
 <div class="page" id="p-teach"><div class="wrap lms"><div id="lt-root"></div></div></div>
 <div class="page" id="p-mygroup"><div class="wrap lms"><div id="ls-root"></div></div></div>
@@ -8406,6 +8518,512 @@ async function alMain(){
   }catch(e){root.append(h('p',{class:'lms-err',text:lmsErr(e)}))}
 }
 
+/* ---------- MVP 1.0 home: the three modules only ---------- */
+const MVP_MODULES=[
+  {key:'lessons',title:'Deutsch lernen',sub:'A1 darslari, grammatika va mashqlar',icon:'learn'},
+  {key:'vocab',title:'Wortschatz',sub:'So‘zlar va kartochkalar',icon:'vocab'},
+  {key:'stats',title:'Mening progressim',sub:'Statistika, natijalar va maqsadlar',icon:'stats'}];
+function mvpMain(){
+  const root=$('mvp-root');root.innerHTML='';
+  const u=curUser();
+  root.append(h('div',{class:'lms-head'},h('div',{},h('h2',{text:'Salom'+(u&&u.name?', '+String(u.name).split(' ')[0]:'')+'!'}),h('p',{class:'lms-sub',text:'Bugun qaysi bo‘limdan boshlaysiz?'}))));
+  const grid=h('div',{class:'mvp-grid'});
+  MVP_MODULES.forEach(m=>grid.append(h('button',{class:'mvp-card',onclick:()=>nav(m.key)},
+    h('span',{class:'mvp-ico',text:'›'}),h('b',{text:m.title}),h('small',{text:m.sub}))));
+  root.append(grid);
+}
+
+/* ---------- Pure merge rules for synced data (no DOM, no network: testable on its own) ----------
+   Deletions are recorded as tombstones: a map  "kind:id" -> time it was deleted (ISO string).
+   kinds: "col" (flashcard collection), "card" (flashcard), "goal" (learning goal).
+   A tombstoned id is removed on every device and never comes back, even if an older copy still exists
+   somewhere. Deletion wins over a concurrent edit. Nothing is ever removed without a tombstone. */
+
+function smAllFc(fc){
+  const cols=[];const cards=[];
+  ((fc&&fc.cols)||[]).forEach(c=>{if(!c||c.id==null)return;cols.push(String(c.id));(c.cards||[]).forEach(k=>{if(k&&k.id!=null)cards.push(String(k.id))})});
+  return {cols,cards};
+}
+
+/* Ids removed between an old and a new value of a synced key. Moving a card keeps its id, so it is not a deletion. */
+function smRemovedIds(key,oldVal,newVal){
+  const out=[];
+  if(key==='fc'){
+    const a=smAllFc(oldVal),b=smAllFc(newVal);
+    const nc=new Set(b.cols),nk=new Set(b.cards);
+    a.cols.forEach(id=>{if(!nc.has(id))out.push(['col',id])});
+    a.cards.forEach(id=>{if(!nk.has(id))out.push(['card',id])});
+  }else if(key==='goals'){
+    const ids=v=>new Set(Array.isArray(v)?v.filter(x=>x&&x.id!=null).map(x=>String(x.id)):[]);
+    const nb=ids(newVal);
+    ids(oldVal).forEach(id=>{if(!nb.has(id))out.push(['goal',id])});
+  }
+  return out;
+}
+
+function smTombMerge(a,b){
+  const out=Object.assign({},a||{});
+  Object.keys(b||{}).forEach(k=>{if(!out[k]||String(b[k])<String(out[k]))out[k]=b[k]});
+  return out;
+}
+
+/* Merge two fc values (flashcard collections) under the tombstones. */
+function smMergeFc(local,remote,tomb){
+  const dead=new Set(Object.keys(tomb||{}));
+  const isDeadCol=id=>dead.has('col:'+id);
+  const isDeadCard=id=>dead.has('card:'+id);
+  const lc=((local&&local.cols)||[]),rc=((remote&&remote.cols)||[]);
+  const rmap=new Map(rc.map(c=>[String(c.id),c]));
+  const seen=new Set();const out=[];
+  const newer=(x,y)=>{if(!x)return y;if(!y)return x;return String(y.updated||'')>String(x.updated||'')?y:x};
+  const mergeCol=(lcol,rcol)=>{
+    const base=newer(lcol,rcol);
+    const cards=new Map();
+    [...((rcol&&rcol.cards)||[]),...((lcol&&lcol.cards)||[])].forEach(k=>{
+      if(!k||k.id==null||isDeadCard(String(k.id)))return;
+      const id=String(k.id),prev=cards.get(id);
+      cards.set(id,newer(prev,k));
+    });
+    // keep the local order first, then remote-only cards
+    const order=[];const added=new Set();
+    [...((lcol&&lcol.cards)||[]),...((rcol&&rcol.cards)||[])].forEach(k=>{if(!k)return;const id=String(k.id);if(cards.has(id)&&!added.has(id)){added.add(id);order.push(cards.get(id))}});
+    return Object.assign({},base,{cards:order});
+  };
+  lc.forEach(l=>{
+    if(!l||l.id==null)return;const id=String(l.id);if(isDeadCol(id))return;
+    seen.add(id);out.push(mergeCol(l,rmap.get(id)));
+  });
+  rc.forEach(r=>{
+    if(!r||r.id==null)return;const id=String(r.id);if(isDeadCol(id)||seen.has(id))return;
+    seen.add(id);out.push(mergeCol(null,r));
+  });
+  return {cols:out};
+}
+
+/* Merge arrays of objects with ids (goals): union, newer copy wins, tombstones removed. */
+function smMergeById(local,remote,tomb,kind){
+  const dead=new Set(Object.keys(tomb||{}).filter(k=>k.startsWith(kind+':')).map(k=>k.slice(kind.length+1)));
+  const map=new Map();
+  [...(remote||[]),...(local||[])].forEach(x=>{
+    if(!x||x.id==null||dead.has(String(x.id)))return;
+    const id=String(x.id),prev=map.get(id);
+    if(!prev||String(x.updated||x.t||'')>=String(prev.updated||prev.t||''))map.set(id,x);
+  });
+  return [...map.values()];
+}
+
+/* Generic merge for the other synced keys (no tombstones needed: they are additive or scalar). */
+function smMergeGeneric(local,remote){
+  if(remote===undefined||remote===null)return local;
+  if(local===undefined||local===null)return remote;
+  if(Array.isArray(local)&&Array.isArray(remote)){
+    const withId=local.every(x=>x&&typeof x==='object'&&'id' in x)&&remote.every(x=>x&&typeof x==='object'&&'id' in x);
+    if(withId){const map=new Map();remote.forEach(x=>map.set(String(x.id),x));local.forEach(x=>map.set(String(x.id),x));return [...map.values()]}
+    const seen=new Set(),out=[];
+    [...local,...remote].forEach(x=>{const k=JSON.stringify(x);if(!seen.has(k)){seen.add(k);out.push(x)}});
+    return out;
+  }
+  if(local&&remote&&typeof local==='object'&&typeof remote==='object'&&!Array.isArray(local)&&!Array.isArray(remote)){
+    const out=Object.assign({},remote);
+    Object.keys(local).forEach(k=>{out[k]=smMergeGeneric(local[k],remote[k])});
+    return out;
+  }
+  return local;
+}
+
+/* Build the payload written to user_data: our keys replace only themselves; every other field stays as it was. */
+function smBuildPayload(remoteData,merged){
+  return Object.assign({},(remoteData&&typeof remoteData==='object')?remoteData:{},merged);
+}
+
+/* ---------- Cloud sync for vocabulary and learning statistics ----------
+   One row per user in public.user_data (existing table; RLS: each user reads and writes only their own row).
+   - Pull + merge + push: remote and local are merged with the rules in syncmerge.js and written back.
+   - Deletions are tombstones (key "sync_tomb"), so a deleted card or collection never comes back.
+   - Only our keys are written. Any other field already in user_data is kept as it is.
+   - Offline: local changes are kept; the sync retries on the next change, when the device comes back online,
+     and every 30 s while there is something pending. Nothing is lost while offline. */
+const SYNC={keys:['fc','goals','lprog','tests','ach','log','sync_tomb'],timer:null,retry:null,running:null,dirty:false};
+const syncUid=()=>{const u=curUser();return u?u.id:null};
+
+function syncReadLocal(){
+  const out={};
+  SYNC.keys.forEach(k=>{const v=localStorage.getItem('dl_'+k);if(v!==null){try{out[k]=JSON.parse(v)}catch(e){}}});
+  return out;
+}
+
+/* Write merged values locally. Refresh the page's in-memory flashcard data, or the next save would write stale data back. */
+function syncWriteLocal(merged){
+  Object.keys(merged).forEach(k=>{
+    if(merged[k]===undefined)return;
+    try{localStorage.setItem('dl_'+k,JSON.stringify(merged[k]))}catch(e){}
+  });
+  if(merged.fc!==undefined&&typeof fd!=='undefined')fd=merged.fc;
+}
+
+/* Merge the local data with a server copy and return the result, without writing anything yet. */
+function syncCompute(local,remoteAll){
+  const tomb=smTombMerge(local.sync_tomb,remoteAll.sync_tomb);
+  const merged={};
+  if(local.fc!==undefined||remoteAll.fc!==undefined)merged.fc=smMergeFc(local.fc,remoteAll.fc,tomb);
+  if(local.goals!==undefined||remoteAll.goals!==undefined)merged.goals=smMergeById(local.goals,remoteAll.goals,tomb,'goal');
+  ['lprog','tests','ach','log'].forEach(k=>{
+    if(local[k]!==undefined||remoteAll[k]!==undefined)merged[k]=smMergeGeneric(local[k],remoteAll[k]);
+  });
+  merged.sync_tomb=tomb;
+  return merged;
+}
+
+async function syncRun(){
+  const uid=syncUid();if(!uid)return;
+  // Compare-and-set: the row is replaced only if nobody else changed it since we read it.
+  // Another device that wrote in between makes this write fail, and the whole merge runs again.
+  for(let attempt=0;attempt<3;attempt++){
+    const rows=await sbRest('GET','user_data?select=data,updated_at&user_id=eq.'+uid);
+    const row=rows&&rows[0]||null;
+    const remoteAll=(row&&row.data&&typeof row.data==='object')?row.data:{};
+    // Read local after the server answer; compute and write in the same tick (no await in between).
+    const merged=syncCompute(syncReadLocal(),remoteAll);
+    syncWriteLocal(merged);
+    const payload=smBuildPayload(remoteAll,merged);
+    const stamp=new Date().toISOString();
+    if(!row){
+      try{await sbRest('POST','user_data',[{user_id:uid,data:payload,updated_at:stamp}],{Prefer:'return=minimal'});return}
+      catch(e){if(e&&e.message==='db 409')continue;throw e}
+    }
+    const out=await sbRest('PATCH','user_data?user_id=eq.'+uid+'&updated_at=eq.'+encodeURIComponent(row.updated_at),{data:payload,updated_at:stamp},{Prefer:'return=representation'});
+    if(Array.isArray(out)&&out.length)return;
+    // 0 rows: the row changed while we were merging. Try again with the newer copy.
+  }
+  throw new Error('sync_conflict');
+}
+
+function syncNow(){
+  if(SYNC.running)return SYNC.running;
+  clearTimeout(SYNC.retry);
+  SYNC.dirty=false;
+  SYNC.running=syncRun().catch(e=>{
+    // Keep the change pending and try again later. A sign-in problem is not retried in a loop.
+    if(!(e&&e.message==='signin')){SYNC.dirty=true;SYNC.retry=setTimeout(()=>{syncNow()},30000)}
+  }).finally(()=>{
+    SYNC.running=null;
+    if(SYNC.dirty)syncSchedule();
+  });
+  return SYNC.running;
+}
+
+function syncSchedule(){
+  SYNC.dirty=true;
+  clearTimeout(SYNC.timer);
+  SYNC.timer=setTimeout(()=>{syncNow()},2500);
+}
+
+/* Hooks: every write to a synced key marks it pending; deletions also create tombstones. */
+(function(){
+  const orig=store.set.bind(store);
+  const cloudSet=cloud.set.bind(cloud);
+  store.set=(k,v)=>{
+    let removed=[];
+    if(k==='fc'||k==='goals'){removed=smRemovedIds(k,store.get(k,null),v)}
+    orig(k,v);
+    if(removed.length){
+      const t=Object.assign({},store.get('sync_tomb',{})||{});
+      const at=new Date().toISOString();
+      removed.forEach(([kind,id])=>{const key=kind+':'+id;if(!t[key])t[key]=at});
+      orig('sync_tomb',t);
+    }
+    if(SYNC.keys.includes(k))syncSchedule();
+  };
+  cloud.set=(s)=>{cloudSet(s);if(s&&s.access_token)setTimeout(()=>{syncNow()},800)};
+  window.addEventListener('load',()=>setTimeout(()=>{if(syncUid())syncNow()},1500));
+  window.addEventListener('online',()=>{if(syncUid())syncNow()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncUid()&&SYNC.dirty)syncNow()});
+})();
+
+/* Arbeitsbuch A1 – Lektion 1 "Hallo, ich bin …". Eigene Übungen und eigene Hörtexte (kein Lehrwerk-Material).
+   Typen: match (Wortzuordnung), mc (Multiple Choice), order (Satzbildung), fill (Lückentext),
+   listen (Hörübung mit eigenem Text; Gerätestimme, Text nach der ersten Antwort sichtbar). */
+const WB_LESSONS=[{
+  id:'l1',no:1,title:'Hallo, ich bin …',goal:'Begrüßen, nach dem Namen fragen, sich vorstellen',
+  sections:[
+    {id:'a',title:'Begrüßen',items:[
+      {id:'l1-match',type:'match',prompt:'Ordnen Sie die deutschen Wörter der passenden Bedeutung zu.',
+       pairs:[['Guten Morgen','Xayrli tong'],['Guten Abend','Xayrli kech'],['Tschüs','Xayr'],['Danke','Rahmat'],['Bitte','Marhamat']],
+       explain:'„Guten Morgen“ sagt man am Vormittag. „Guten Abend“ am Abend. „Tschüs“ ist die lockere Form von „Auf Wiedersehen“.'},
+      {id:'l1-mc-morgen',type:'mc',prompt:'Sie kommen um 8 Uhr morgens in den Deutschkurs. Was sagen Sie?',
+       options:['Guten Morgen!','Gute Nacht!','Auf Wiedersehen!','Danke!'],answer:0,
+       explain:'Am Morgen sagt man „Guten Morgen!“. „Gute Nacht!“ sagt man vor dem Schlafengehen.'},
+      {id:'l1-mc-name',type:'mc',prompt:'Wie fragen Sie höflich nach dem Namen einer Person?',
+       options:['Wie heißen Sie?','Woher kommen Sie?','Wie alt sind Sie?','Was machen Sie?'],answer:0,
+       explain:'„Wie heißen Sie?“ fragt nach dem Namen. „Woher kommen Sie?“ fragt nach dem Land.'}]},
+    {id:'b',title:'Sich vorstellen',items:[
+      {id:'l1-order-name',type:'order',prompt:'Bilden Sie den Satz: Ich heiße Lena.',
+       words:['heiße','Lena','Ich'],answer:'Ich heiße Lena',
+       explain:'Im Aussagesatz steht das Verb an zweiter Stelle: „Ich heiße …“. Das Subjekt „Ich“ steht vorn.'},
+      {id:'l1-order-herkunft',type:'order',prompt:'Bilden Sie den Satz: Ich komme aus Usbekistan.',
+       words:['aus','komme','Usbekistan','Ich'],answer:'Ich komme aus Usbekistan',
+       explain:'„Ich komme aus …“ – das Verb steht auch hier an zweiter Stelle.'},
+      {id:'l1-fill-heissen',type:'fill',prompt:'Ergänzen Sie: Ich ___ Max.',hint:'heißen, Ich-Form',
+       accept:['heiße'],explain:'Bei „ich“ endet „heißen“ auf „-e“: ich heiße.'},
+      {id:'l1-fill-kommen',type:'fill',prompt:'Ergänzen Sie: Woher ___ du?',hint:'kommen, du-Form',
+       accept:['kommst'],explain:'Bei „du“ endet „kommen“ auf „-st“: du kommst.'},
+      {id:'l1-fill-alt',type:'fill',prompt:'Ergänzen Sie: Ich bin 20 Jahre ___.',hint:'Wie alt sind Sie? → Ich bin … Jahre …',
+       accept:['alt'],explain:'Das Alter drückt man mit „Ich bin … Jahre alt“ aus.'}]},
+    {id:'c',title:'Zuhören',items:[
+      {id:'l1-listen-herkunft',type:'listen',audio:'Hallo! Ich heiße Lisa. Ich komme aus Berlin. Ich bin vierundzwanzig Jahre alt.',
+       prompt:'Woher kommt Lisa?',kind:'mc',options:['Berlin','Hamburg','Wien','Taschkent'],answer:0,
+       explain:'Lisa sagt: „Ich komme aus Berlin.“'},
+      {id:'l1-listen-name',type:'listen',audio:'Guten Tag! Mein Name ist Karim. Ich bin Student.',
+       prompt:'Ergänzen Sie den Namen: Er heißt ___.',kind:'fill',accept:['Karim'],
+       explain:'„Mein Name ist Karim“ bedeutet: Er heißt Karim.'}]}
+  ]}];
+
+/* Arbeitsbuch A1: die 12 Kapitel. Eigene allgemeine A1-Themen, keine Übernahme aus einem Lehrwerk.
+   status: 'available' nur für Kapitel mit fertigen Übungen (WB_LESSONS). Alle anderen: 'planned'. */
+const WB_CHAPTERS=[
+  {no:1,id:'l1',title:'Hallo, ich bin …',goal:'Begrüßen, nach dem Namen fragen, sich vorstellen',status:'available'},
+  {no:2,id:null,title:'Zahlen und Alter',goal:'Zahlen bis 100, Alter nennen',status:'planned'},
+  {no:3,id:null,title:'Familie und Freunde',goal:'Familie beschreiben, Besitz ausdrücken',status:'planned'},
+  {no:4,id:null,title:'Beruf und Alltag',goal:'Tätigkeiten nennen, Tagesablauf',status:'planned'},
+  {no:5,id:null,title:'Wohnen',goal:'Räume, Möbel, Wo ist …?',status:'planned'},
+  {no:6,id:null,title:'Essen und Trinken',goal:'Im Café bestellen, Vorlieben',status:'planned'},
+  {no:7,id:null,title:'Einkaufen',goal:'Preise, Mengen, Wünsche',status:'planned'},
+  {no:8,id:null,title:'Zeit und Termine',goal:'Uhrzeit, Wochentage, Verabredungen',status:'planned'},
+  {no:9,id:null,title:'Wetter und Kleidung',goal:'Wetter beschreiben, Kleidung',status:'planned'},
+  {no:10,id:null,title:'Freizeit',goal:'Hobbys, Vorlieben, Einladungen',status:'planned'},
+  {no:11,id:null,title:'Gesundheit',goal:'Körper, Beschwerden, Arzt',status:'planned'},
+  {no:12,id:null,title:'Reisen und Orientierung',goal:'Wegbeschreibung, Fahrplan, Hotel',status:'planned'}];
+
+/* ---------- Arbeitsbuch (Prototyp, Lektion 1): Übungs-Engine mit lokaler Fortschrittsspeicherung ----------
+   Lokal only: fortschritt liegt in store 'wb' (localStorage). Nicht in der Synchronisierung. Keine Netzwerkaufrufe. */
+function wbNorm(s){
+  return String(s||'').trim().toLowerCase()
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+    .replace(/[.!?,;:]+$/g,'').replace(/\s+/g,' ').trim();
+}
+function wbCorrectFill(input,accept){return accept.some(a=>wbNorm(a)===wbNorm(input))}
+function wbCorrectOrder(tokens,answer){return wbNorm(tokens.join(' '))===wbNorm(answer)}
+function wbShuffleDet(arr,seed){ // deterministic order so the screen does not change on every render
+  const a=arr.slice();let s=seed||1;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* Pure summary over progress, lessons and chapters (no storage access). */
+function wbSummary(prog,lessons,chapters){
+  const perChapter=chapters.map(c=>{
+    const les=c.id?lessons.find(l=>l.id===c.id):null;
+    if(!les)return {no:c.no,status:'planned',total:0,done:0,complete:false};
+    const items=les.sections.flatMap(sec=>sec.items);
+    const pr=(prog[les.id]||{}).items||{};
+    const done=items.filter(i=>(pr[i.id]||{}).ok).length;
+    return {no:c.no,status:'available',total:items.length,done,complete:items.length>0&&done===items.length};
+  });
+  const avail=perChapter.filter(c=>c.status==='available');
+  return {
+    chaptersTotal:chapters.length,
+    chaptersDone:perChapter.filter(c=>c.complete).length,
+    exercisesTotal:avail.reduce((a,c)=>a+c.total,0),
+    exercisesDone:avail.reduce((a,c)=>a+c.done,0),
+    perChapter
+  };
+}
+function wbLoad(){return store.get('wb',{})||{}}
+function wbSave(p){store.set('wb',p)}
+function wbLesson(id){return WB_LESSONS.find(l=>l.id===id)}
+function wbItems(lesson){return lesson.sections.flatMap(s=>s.items.map(i=>Object.assign({section:s.id},i)))}
+function wbStatus(prog,lessonId,itemId){return ((prog[lessonId]||{}).items||{})[itemId]||null}
+function wbMark(lessonId,itemId,ok){
+  const p=wbLoad();p[lessonId]=p[lessonId]||{items:{}};
+  const cur=p[lessonId].items[itemId]||{ok:false,tries:0,firstTry:false};
+  cur.tries+=1;
+  if(ok&&!cur.ok){cur.ok=true;cur.firstTry=cur.tries===1}
+  p[lessonId].items[itemId]=cur;wbSave(p);
+}
+function wbGermanVoice(){
+  if(!('speechSynthesis' in window))return false;
+  try{return speechSynthesis.getVoices().some(v=>/^de([-_]|$)/i.test(v.lang||''))}catch(e){return false}
+}
+function wbSpeak(text){
+  // Only speak when a German voice exists; otherwise the caller shows the text instead (no silent failure).
+  if(!wbGermanVoice())return false;
+  try{const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}
+}
+
+function wbMain(lessonId){
+  const root=$('wb-root');root.innerHTML='';
+  const lesson=wbLesson(lessonId||'l1');
+  if(!lesson){root.append(h('p',{class:'lms-err',text:'Lektion nicht gefunden.'}));return}
+  const items=wbItems(lesson);const prog=wbLoad();
+  const done=items.filter(i=>(wbStatus(prog,lesson.id,i.id)||{}).ok).length;
+  root.append(h('div',{class:'wb-top'},h('button',{class:'wb-link',onclick:()=>nav('lessons')},'← Deutsch lernen')));
+  root.append(h('div',{class:'wb-head'},
+    h('span',{class:'wb-kicker',text:'Arbeitsbuch A1 · Lektion '+lesson.no}),
+    h('h2',{text:lesson.title}),
+    h('p',{class:'wb-sub',text:lesson.goal}),
+    h('div',{class:'wb-prog'},h('span',{text:done+' von '+items.length+' Übungen'}),h('div',{class:'wb-bar'},h('i',{style:'width:'+Math.round(done/items.length*100)+'%'})))));
+  lesson.sections.forEach(sec=>{
+    const box=h('section',{class:'wb-sec'},h('h3',{text:sec.title}));
+    sec.items.forEach((it,idx)=>{
+      const st=wbStatus(prog,lesson.id,it.id)||{};
+      const row=h('button',{class:'wb-row'+(st.ok?' ok':''),onclick:()=>wbExercise(lesson.id,it.id)},
+        h('span',{class:'wb-num',text:String(idx+1)}),
+        h('span',{class:'wb-rt',text:wbTypeLabel(it.type)}),
+        h('span',{class:'wb-state',text:st.ok?'✓':'›'}));
+      box.append(row);
+    });
+    root.append(box);
+  });
+  if(done===items.length)root.append(h('div',{class:'wb-done'},h('b',{text:'Lektion abgeschlossen!'}),h('p',{text:'Sie haben alle Übungen dieser Lektion richtig gelöst.'}),
+    h('button',{class:'wb-btn ghost',onclick:()=>{const p=wbLoad();delete p[lesson.id];wbSave(p);wbMain(lesson.id)}},'Lektion zurücksetzen')));
+}
+function wbTypeLabel(t){return {match:'Wortzuordnung',mc:'Auswahl',order:'Satzbildung',fill:'Lückentext',listen:'Hörübung'}[t]||t}
+
+function wbExercise(lessonId,itemId){
+  const root=$('wb-root');root.innerHTML='';
+  const lesson=wbLesson(lessonId);const items=wbItems(lesson);
+  const idx=items.findIndex(i=>i.id===itemId);const it=items[idx];
+  const fb=h('div',{class:'wb-fb',role:'status','aria-live':'polite'});
+  const body=h('div',{class:'wb-body'});
+  root.append(h('div',{class:'wb-top'},h('button',{class:'wb-link',onclick:()=>wbMain(lessonId)},'← Lektion'),h('span',{class:'wb-kicker',text:(idx+1)+' / '+items.length+' · '+wbTypeLabel(it.type)})));
+  root.append(h('div',{class:'wb-card'},h('p',{class:'wb-prompt',text:it.prompt}),body,fb));
+  const next=()=>{const nx=items[idx+1];nx?wbExercise(lessonId,nx.id):wbMain(lessonId)};
+  const result=(ok,msg,explain)=>{
+    fb.className='wb-fb '+(ok?'good':'bad');
+    fb.innerHTML='';fb.append(h('b',{text:msg}),h('p',{text:explain}));
+  };
+  const nextBtn=()=>h('button',{class:'wb-btn',onclick:next},idx+1<items.length?'Weiter →':'Zur Übersicht');
+
+  if(it.type==='mc'||(it.type==='listen'&&it.kind==='mc')){
+    if(it.type==='listen')wbAudioBlock(body,it,fb);
+    let chosen=null;const opts=h('div',{class:'wb-opts',role:'radiogroup'});
+    it.options.forEach((o,i)=>opts.append(h('button',{class:'wb-opt',role:'radio','aria-checked':'false',onclick:()=>{chosen=i;[...opts.children].forEach((b,j)=>{b.classList.toggle('sel',j===i);b.setAttribute('aria-checked',String(j===i))})}},o)));
+    body.append(opts);
+    const check=h('button',{class:'wb-btn',onclick:()=>{
+      if(chosen===null){fb.className='wb-fb bad';fb.textContent='Bitte wählen Sie zuerst eine Antwort.';return}
+      const ok=chosen===it.answer;wbMark(lessonId,itemId,ok);
+      if(ok){result(true,'Richtig!',it.explain);body.append(nextBtn());check.remove()}
+      else{result(false,'Noch nicht ganz.',it.explain+' Versuchen Sie es noch einmal.')}
+    }},'Prüfen');
+    body.append(check);
+  }
+  else if(it.type==='listen'&&it.kind==='fill'){
+    wbAudioBlock(body,it,fb);
+    const inp=h('input',{class:'wb-input',type:'text',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'Ihre Antwort'});
+    body.append(inp);
+    const check=()=>{const ok=wbCorrectFill(inp.value,it.accept);wbMark(lessonId,itemId,ok);
+      if(ok){result(true,'Richtig!',it.explain);body.append(nextBtn());inp.disabled=true;}
+      else{result(false,'Noch nicht ganz.',it.explain)}};
+    body.append(h('button',{class:'wb-btn',onclick:check},'Prüfen'));
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  }
+  else if(it.type==='fill'){
+    body.append(h('p',{class:'wb-hint',text:'Tipp: '+it.hint}));
+    const inp=h('input',{class:'wb-input',type:'text',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'Ihre Antwort'});
+    body.append(inp);
+    const check=()=>{const ok=wbCorrectFill(inp.value,it.accept);wbMark(lessonId,itemId,ok);
+      if(ok){result(true,'Richtig!',it.explain);body.append(nextBtn());inp.disabled=true}
+      else{result(false,'Noch nicht ganz.',it.explain)}};
+    body.append(h('button',{class:'wb-btn',onclick:check},'Prüfen'));
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  }
+  else if(it.type==='order'){
+    const line=h('div',{class:'wb-line','aria-label':'Ihr Satz'});
+    const bank=h('div',{class:'wb-bank'});
+    let picked=[];
+    const draw=()=>{
+      line.innerHTML='';bank.innerHTML='';
+      if(!picked.length)line.append(h('span',{class:'wb-muted',text:'Tippen Sie die Wörter in der richtigen Reihenfolge.'}));
+      picked.forEach((w,i)=>line.append(h('button',{class:'wb-chip on',onclick:()=>{picked.splice(i,1);draw()}},w)));
+      wbShuffleDet(it.words,it.words.length).forEach(w=>{
+        const used=picked.indexOf(w)>=0;
+        // words are used once each; a per-word count keeps duplicates simple
+        if(!used)bank.append(h('button',{class:'wb-chip',onclick:()=>{picked.push(w);draw()}},w));
+      });
+    };
+    body.append(line,bank);
+    draw();
+    const check=h('button',{class:'wb-btn',onclick:()=>{
+      if(picked.length!==it.words.length){fb.className='wb-fb bad';fb.textContent='Bitte verwenden Sie alle Wörter.';return}
+      const ok=wbCorrectOrder(picked,it.answer);wbMark(lessonId,itemId,ok);
+      if(ok){result(true,'Richtig!',it.explain);body.append(nextBtn());check.remove()}
+      else{result(false,'Die Reihenfolge stimmt noch nicht.',it.explain)}
+    }},'Prüfen');
+    const reset=h('button',{class:'wb-btn ghost',onclick:()=>{picked=[];draw()}},'Neu anordnen');
+    body.append(h('div',{class:'wb-actions'},check,reset));
+  }
+  else if(it.type==='match'){
+    const left=it.pairs.map(p=>p[0]);const right=wbShuffleDet(it.pairs.map(p=>p[1]),7);
+    let selL=null,done=new Set();
+    const cols=h('div',{class:'wb-match'});
+    const colL=h('div',{class:'wb-col'}),colR=h('div',{class:'wb-col'});
+    const bL=[],bR=[];
+    left.forEach(t=>{const b=h('button',{class:'wb-pair',onclick:()=>{if(done.has(t))return;selL=t;bL.forEach(x=>x.classList.toggle('sel',x===b))}},t);bL.push(b);colL.append(b)});
+    right.forEach(t=>{const b=h('button',{class:'wb-pair',onclick:()=>{
+      if(!selL)return;const rightOf=it.pairs.find(p=>p[0]===selL)[1];
+      if(rightOf===t){done.add(selL);b.classList.add('ok');bL[left.indexOf(selL)].classList.add('ok');bL[left.indexOf(selL)].classList.remove('sel');b.disabled=true;selL=null;
+        if(done.size===it.pairs.length){result(true,'Alle Paare richtig!',it.explain);body.append(nextBtn());wbMark(lessonId,itemId,true)}
+        else{result(true,'Richtig.','Suchen Sie das nächste Paar.')}
+      }else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),600);result(false,'Das passt nicht.','Versuchen Sie es noch einmal. Wählen Sie links ein Wort und rechts die Bedeutung.')}
+    }},t);bR.push(b);colR.append(b)});
+    cols.append(colL,colR);body.append(cols);
+  }
+  else {body.append(h('p',{text:'Dieser Übungstyp ist noch nicht verfügbar.'}))}
+
+}
+
+function wbAudioBlock(body,it,fb){
+  const box=h('div',{class:'wb-audio'});
+  const txt=h('p',{class:'wb-text',hidden:''},it.audio);
+  const play=h('button',{class:'wb-btn',onclick:()=>{if(!wbSpeak(it.audio)){fb.className='wb-fb bad';fb.textContent='Ihr Gerät hat keine deutsche Stimme. Lesen Sie den Text unten.';txt.hidden=false}}},'▶ Anhören');
+  const show=h('button',{class:'wb-link',onclick:()=>{txt.hidden=!txt.hidden;show.textContent=txt.hidden?'Text anzeigen':'Text verbergen'}},'Text anzeigen');
+  box.append(play,show,txt);
+  body.append(box);
+}
+
+/* Direct link for testing and for Android: index.html#arbeitsbuch opens the prototype */
+window.addEventListener('load',()=>{try{if(location.hash==='#arbeitsbuch')nav('workbook')}catch(e){}});
+
+/* ---------- Arbeitsbuch-Block auf der Lernen-Seite (nur Anzeige; Fortschritt lokal unter dl_wb) ---------- */
+function wbRenderLessonsBlock(){
+  const box=$('wb-block');if(!box)return;
+  box.innerHTML='';
+  const prog=wbLoad();
+  const sum=wbSummary(prog,WB_LESSONS,WB_CHAPTERS);
+  const first=WB_CHAPTERS.find(c=>c.status==='available');
+  const firstLesson=first?wbLesson(first.id):null;
+  const firstSum=sum.perChapter.find(c=>c.no===(first&&first.no));
+  const pct=sum.exercisesTotal?Math.round(sum.exercisesDone/sum.exercisesTotal*100):0;
+  box.append(h('section',{class:'wb-block','aria-labelledby':'wb-block-h'},
+    h('div',{class:'wb-block-head'},
+      h('div',{},h('span',{class:'wb-kicker',text:'Arbeitsbuch A1'}),h('h3',{id:'wb-block-h',text:'Übungen zu jeder Lektion'})),
+      h('div',{class:'wb-overall'},
+        h('span',{class:'wb-overall-t',text:'A1-Gesamtfortschritt'}),
+        h('b',{text:sum.chaptersDone+' von '+sum.chaptersTotal+' Lektionen'}),
+        h('span',{text:sum.exercisesDone+' von '+sum.exercisesTotal+' verfügbaren Übungen'}),
+        h('div',{class:'wb-bar'},h('i',{style:'width:'+pct+'%'}))))));
+  if(firstLesson){
+    const started=firstSum&&firstSum.done>0;
+    const label=!firstSum?'Lektion starten':firstSum.complete?'Noch einmal üben':started?'Weiter üben':'Lektion starten';
+    box.append(h('div',{class:'wb-hero'},
+      h('div',{},h('span',{class:'wb-kicker',text:'Empfohlen für den Einstieg'}),
+        h('h4',{text:'Lektion '+first.no+' · '+first.title}),
+        h('p',{text:first.goal}),
+        h('small',{text:firstLesson.sections.reduce((a,s)=>a+s.items.length,0)+' Übungen · '+(firstSum?firstSum.done:0)+' erledigt'})),
+      h('button',{class:'wb-cta',onclick:()=>nav('workbook')},label+' →')));
+  }
+  box.append(h('div',{class:'wb-grid'},...WB_CHAPTERS.map(c=>{
+    const cs=sum.perChapter.find(x=>x.no===c.no);
+    const avail=c.status==='available';
+    return h('article',{class:'wb-chap'+(avail?' is-open':' is-planned')},
+      h('div',{class:'wb-chap-top'},h('span',{class:'wb-chap-no',text:'Lektion '+c.no}),
+        h('span',{class:'wb-badge '+(avail?'ok':'plan'),text:avail?'Verfügbar':'Geplant'})),
+      h('h5',{text:c.title}),
+      h('p',{text:c.goal}),
+      avail
+        ? h('div',{class:'wb-chap-foot'},
+            h('span',{class:'wb-count',text:cs.total+' Übungen · '+cs.done+' erledigt'}),
+            h('div',{class:'wb-bar thin'},h('i',{style:'width:'+(cs.total?Math.round(cs.done/cs.total*100):0)+'%'})))
+        : h('div',{class:'wb-chap-foot'},h('span',{class:'wb-count',text:'Übungen folgen'})));
+  })));
+}
+
 /* ---------- Mock Test management (admin): telc first ----------
    Admin creates tests, sets module time limits, adds items by hand or asks the AI for DRAFT items.
    Nothing generated is saved until the admin presses Save for an item. Publish makes a test visible to learners.
@@ -11037,10 +11655,14 @@ addEventListener('hashchange',chkAdmin);chkAdmin();
 const MAIN=[['home','Home'],['teacher','AI Lehrer'],['speak','AI Sprecher'],['lessons','Lessons'],['vocab','My Vocabulary'],['learn','Exercises'],['stats','My results'],['profile','Profile']];
 const MORE=[['assess','Shaxsiy xarita'],['flash','Flashcards'],['translate','Translator'],['settings','Settings']];
 const BAR=[['home','Home'],['teacher','Lehrer'],['speak','Sprecher'],['mock','Mock Test'],['profile','Profile']];
-const TITLE={admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+/* MVP 1.0: only three modules plus home and profile are shown in navigation. Other code is kept, just not listed. */
+const MVP_ONLY=true;
+const MVP_NAV=[['home','Bosh sahifa','home'],['lessons','Deutsch lernen','learn'],['vocab','Wortschatz','vocab'],['stats','Mening progressim','stats'],['profile','Profil','profile']];
+const MVP_BAR=[['home','Bosh sahifa'],['lessons','Lernen'],['vocab','So‘zlar'],['stats','Progress'],['profile','Profil']];
+const TITLE={workbook:'Arbeitsbuch',mvp:'Bosh sahifa',admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
 const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
 const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
-const PK={'p-admlive':'admlive','p-notif':'mitteilungen','p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
+const PK={'p-mvp':'home','p-admlive':'admlive','p-notif':'mitteilungen','p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
 const TAB={overview:'home',tests:'stats',goals:'stats',ach:'stats'};
 const KEEP=new Set(['vocab','learn','stats','flash','home','profile','lessons']);
 const body=document.body,q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -11051,7 +11673,7 @@ window.nav=function(key,arg){
   if(key==='start')key=u?'home':'register';
   if(key==='overview')key='home';
   K=GROUP[key]||key;
-  if(key==='home'){if(u){openPage('p-dash');dashMain()}else openPage('home')}
+  if(key==='home'){if(u&&MVP_ONLY){openPage('p-mvp');mvpMain()}else if(u){openPage('p-dash');dashMain()}else openPage('home')}
   else if(key==='dash'){openPage('p-dash');dashMain()}
   else if(key==='mock'){openPage('p-mock');vMockHub()}
   else if(plNav(key,arg)){}
@@ -11059,7 +11681,7 @@ window.nav=function(key,arg){
   else if(key==='payadmin'){openPage('p-payadmin');payMain()}
   else if(key==='pladmin'){openPage('p-pladmin');plaMain()}
   else if(key==='mockadm'){openPage('p-mockadm');maMain()}
-  else if(key==='lessons'){stuLevels()}
+  else if(key==='lessons'){stuLevels();wbRenderLessonsBlock()}
   else if(key==='stulesson'){stuLesson(arg)}
   else if(key==='ladmin'){openPage('p-ladmin');lmMain()}
   else if(key==='groups'){openPage('p-groups');lgMain(arg)}
@@ -11068,6 +11690,7 @@ window.nav=function(key,arg){
   else if(key==='live'){openPage('p-live');llMain(arg)}
   else if(key==='mitteilungen'){openPage('p-notif');notifMain()}
   else if(key==='admlive'){openPage('p-admlive');alMain()}
+  else if(key==='workbook'){openPage('p-workbook');wbMain()}
   else if(PAGE[key])openPage(PAGE[key]);
   else if(key==='teacher'){openPage('p-teacher');vLehrer(arg)}
   else if(key==='speak'){openPage('p-sprechen');vSpeak()}
@@ -11128,7 +11751,9 @@ const item=(key,label,icon)=>h('button',{class:'sb-i','data-go':key,'data-k':key
 window.shellRender=function(){
   const u=curUser(),p=u?prof(u):null;
   const sn=$('sb-nav');sn.innerHTML='';
-  if(u){
+  if(MVP_ONLY){
+    sn.append(h('span',{class:'sb-ind'}),...MVP_NAV.map(([k,l,ic])=>item(k,l,ic)));
+  } else if(u){
     const NAV=[['home','Übersicht','home'],['lessons','Mein Kurs','lessons'],['mygroup','Meine Gruppe','teacher'],['mygroup','Live-Unterricht','mic'],['mygroup','Hausaufgaben','tests'],['lessons','Kursbuch','lessons'],['vocab','Wortschatz','vocab'],['learn','Grammatik','learn'],['stats','Ergebnisse','stats'],['mitteilungen','Mitteilungen','ach'],['profile','Profil','profile']];
     const seenK=new Set();
     sn.append(h('span',{class:'sb-ind'}),...NAV.map(([k,l,ic],i)=>{const el=item(k,l,ic);if(seenK.has(k))el.dataset.k=k+'-'+i;seenK.add(k);return el}));
@@ -11143,7 +11768,7 @@ window.shellRender=function(){
   const ar=$('ab-right');ar.innerHTML='';ar.append(langBtn(),themeBtn());
   if(u)ar.append(h('button',{class:'iconb','data-go':'profile','aria-label':'Profile',style:'border-radius:50%'},avatarEl(p,34)));
   else ar.append(h('button',{class:'b ab-login','data-go':'login',text:'Login'}));
-  const bar=$('bar');bar.innerHTML='';bar.append(...BAR.map(([k,l])=>h('button',{'data-go':k,'data-k':k},ic(k),l)));
+  const bar=$('bar');bar.innerHTML='';bar.append(...(MVP_ONLY?MVP_BAR:BAR).map(([k,l])=>h('button',{'data-go':k,'data-k':k},ic(k),l)));
   qa('[data-ai-chip]').forEach(e=>{e.hidden=lehrerOn()});
   shellSync();
 };

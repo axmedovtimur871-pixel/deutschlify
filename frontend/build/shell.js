@@ -5,10 +5,14 @@
 const MAIN=[['home','Home'],['teacher','AI Lehrer'],['speak','AI Sprecher'],['lessons','Lessons'],['vocab','My Vocabulary'],['learn','Exercises'],['stats','My results'],['profile','Profile']];
 const MORE=[['assess','Shaxsiy xarita'],['flash','Flashcards'],['translate','Translator'],['settings','Settings']];
 const BAR=[['home','Home'],['teacher','Lehrer'],['speak','Sprecher'],['mock','Mock Test'],['profile','Profile']];
-const TITLE={admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+/* MVP 1.0: only three modules plus home and profile are shown in navigation. Other code is kept, just not listed. */
+const MVP_ONLY=true;
+const MVP_NAV=[['home','Bosh sahifa','home'],['lessons','Deutsch lernen','learn'],['vocab','Wortschatz','vocab'],['stats','Mening progressim','stats'],['profile','Profil','profile']];
+const MVP_BAR=[['home','Bosh sahifa'],['lessons','Lernen'],['vocab','So‘zlar'],['stats','Progress'],['profile','Profil']];
+const TITLE={workbook:'Arbeitsbuch',mvp:'Bosh sahifa',admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
 const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
 const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
-const PK={'p-admlive':'admlive','p-notif':'mitteilungen','p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
+const PK={'p-mvp':'home','p-admlive':'admlive','p-notif':'mitteilungen','p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
 const TAB={overview:'home',tests:'stats',goals:'stats',ach:'stats'};
 const KEEP=new Set(['vocab','learn','stats','flash','home','profile','lessons']);
 const body=document.body,q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -19,7 +23,7 @@ window.nav=function(key,arg){
   if(key==='start')key=u?'home':'register';
   if(key==='overview')key='home';
   K=GROUP[key]||key;
-  if(key==='home'){if(u){openPage('p-dash');dashMain()}else openPage('home')}
+  if(key==='home'){if(u&&MVP_ONLY){openPage('p-mvp');mvpMain()}else if(u){openPage('p-dash');dashMain()}else openPage('home')}
   else if(key==='dash'){openPage('p-dash');dashMain()}
   else if(key==='mock'){openPage('p-mock');vMockHub()}
   else if(plNav(key,arg)){}
@@ -27,7 +31,7 @@ window.nav=function(key,arg){
   else if(key==='payadmin'){openPage('p-payadmin');payMain()}
   else if(key==='pladmin'){openPage('p-pladmin');plaMain()}
   else if(key==='mockadm'){openPage('p-mockadm');maMain()}
-  else if(key==='lessons'){stuLevels()}
+  else if(key==='lessons'){stuLevels();wbRenderLessonsBlock()}
   else if(key==='stulesson'){stuLesson(arg)}
   else if(key==='ladmin'){openPage('p-ladmin');lmMain()}
   else if(key==='groups'){openPage('p-groups');lgMain(arg)}
@@ -36,6 +40,7 @@ window.nav=function(key,arg){
   else if(key==='live'){openPage('p-live');llMain(arg)}
   else if(key==='mitteilungen'){openPage('p-notif');notifMain()}
   else if(key==='admlive'){openPage('p-admlive');alMain()}
+  else if(key==='workbook'){openPage('p-workbook');wbMain()}
   else if(PAGE[key])openPage(PAGE[key]);
   else if(key==='teacher'){openPage('p-teacher');vLehrer(arg)}
   else if(key==='speak'){openPage('p-sprechen');vSpeak()}
@@ -96,7 +101,9 @@ const item=(key,label,icon)=>h('button',{class:'sb-i','data-go':key,'data-k':key
 window.shellRender=function(){
   const u=curUser(),p=u?prof(u):null;
   const sn=$('sb-nav');sn.innerHTML='';
-  if(u){
+  if(MVP_ONLY){
+    sn.append(h('span',{class:'sb-ind'}),...MVP_NAV.map(([k,l,ic])=>item(k,l,ic)));
+  } else if(u){
     const NAV=[['home','Übersicht','home'],['lessons','Mein Kurs','lessons'],['mygroup','Meine Gruppe','teacher'],['mygroup','Live-Unterricht','mic'],['mygroup','Hausaufgaben','tests'],['lessons','Kursbuch','lessons'],['vocab','Wortschatz','vocab'],['learn','Grammatik','learn'],['stats','Ergebnisse','stats'],['mitteilungen','Mitteilungen','ach'],['profile','Profil','profile']];
     const seenK=new Set();
     sn.append(h('span',{class:'sb-ind'}),...NAV.map(([k,l,ic],i)=>{const el=item(k,l,ic);if(seenK.has(k))el.dataset.k=k+'-'+i;seenK.add(k);return el}));
@@ -111,7 +118,7 @@ window.shellRender=function(){
   const ar=$('ab-right');ar.innerHTML='';ar.append(langBtn(),themeBtn());
   if(u)ar.append(h('button',{class:'iconb','data-go':'profile','aria-label':'Profile',style:'border-radius:50%'},avatarEl(p,34)));
   else ar.append(h('button',{class:'b ab-login','data-go':'login',text:'Login'}));
-  const bar=$('bar');bar.innerHTML='';bar.append(...BAR.map(([k,l])=>h('button',{'data-go':k,'data-k':k},ic(k),l)));
+  const bar=$('bar');bar.innerHTML='';bar.append(...(MVP_ONLY?MVP_BAR:BAR).map(([k,l])=>h('button',{'data-go':k,'data-k':k},ic(k),l)));
   qa('[data-ai-chip]').forEach(e=>{e.hidden=lehrerOn()});
   shellSync();
 };
