@@ -9,6 +9,25 @@ function wbCorrectFill(input,accept){return accept.some(a=>wbNorm(a)===wbNorm(in
 function wbCorrectOrder(tokens,answer){return wbNorm(tokens.join(' '))===wbNorm(answer)}
 function wbShuffleDet(arr,seed){ // deterministic order so the screen does not change on every render
   const a=arr.slice();let s=seed||1;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* Pure summary over progress, lessons and chapters (no storage access). */
+function wbSummary(prog,lessons,chapters){
+  const perChapter=chapters.map(c=>{
+    const les=c.id?lessons.find(l=>l.id===c.id):null;
+    if(!les)return {no:c.no,status:'planned',total:0,done:0,complete:false};
+    const items=les.sections.flatMap(sec=>sec.items);
+    const pr=(prog[les.id]||{}).items||{};
+    const done=items.filter(i=>(pr[i.id]||{}).ok).length;
+    return {no:c.no,status:'available',total:items.length,done,complete:items.length>0&&done===items.length};
+  });
+  const avail=perChapter.filter(c=>c.status==='available');
+  return {
+    chaptersTotal:chapters.length,
+    chaptersDone:perChapter.filter(c=>c.complete).length,
+    exercisesTotal:avail.reduce((a,c)=>a+c.total,0),
+    exercisesDone:avail.reduce((a,c)=>a+c.done,0),
+    perChapter
+  };
+}
 function wbLoad(){return store.get('wb',{})||{}}
 function wbSave(p){store.set('wb',p)}
 function wbLesson(id){return WB_LESSONS.find(l=>l.id===id)}
@@ -37,6 +56,7 @@ function wbMain(lessonId){
   if(!lesson){root.append(h('p',{class:'lms-err',text:'Lektion nicht gefunden.'}));return}
   const items=wbItems(lesson);const prog=wbLoad();
   const done=items.filter(i=>(wbStatus(prog,lesson.id,i.id)||{}).ok).length;
+  root.append(h('div',{class:'wb-top'},h('button',{class:'wb-link',onclick:()=>nav('lessons')},'← Deutsch lernen')));
   root.append(h('div',{class:'wb-head'},
     h('span',{class:'wb-kicker',text:'Arbeitsbuch A1 · Lektion '+lesson.no}),
     h('h2',{text:lesson.title}),
@@ -163,3 +183,47 @@ function wbAudioBlock(body,it,fb){
 
 /* Direct link for testing and for Android: index.html#arbeitsbuch opens the prototype */
 window.addEventListener('load',()=>{try{if(location.hash==='#arbeitsbuch')nav('workbook')}catch(e){}});
+
+/* ---------- Arbeitsbuch-Block auf der Lernen-Seite (nur Anzeige; Fortschritt lokal unter dl_wb) ---------- */
+function wbRenderLessonsBlock(){
+  const box=$('wb-block');if(!box)return;
+  box.innerHTML='';
+  const prog=wbLoad();
+  const sum=wbSummary(prog,WB_LESSONS,WB_CHAPTERS);
+  const first=WB_CHAPTERS.find(c=>c.status==='available');
+  const firstLesson=first?wbLesson(first.id):null;
+  const firstSum=sum.perChapter.find(c=>c.no===(first&&first.no));
+  const pct=sum.exercisesTotal?Math.round(sum.exercisesDone/sum.exercisesTotal*100):0;
+  box.append(h('section',{class:'wb-block','aria-labelledby':'wb-block-h'},
+    h('div',{class:'wb-block-head'},
+      h('div',{},h('span',{class:'wb-kicker',text:'Arbeitsbuch A1'}),h('h3',{id:'wb-block-h',text:'Übungen zu jeder Lektion'})),
+      h('div',{class:'wb-overall'},
+        h('span',{class:'wb-overall-t',text:'A1-Gesamtfortschritt'}),
+        h('b',{text:sum.chaptersDone+' von '+sum.chaptersTotal+' Lektionen'}),
+        h('span',{text:sum.exercisesDone+' von '+sum.exercisesTotal+' verfügbaren Übungen'}),
+        h('div',{class:'wb-bar'},h('i',{style:'width:'+pct+'%'}))))));
+  if(firstLesson){
+    const started=firstSum&&firstSum.done>0;
+    const label=!firstSum?'Lektion starten':firstSum.complete?'Noch einmal üben':started?'Weiter üben':'Lektion starten';
+    box.append(h('div',{class:'wb-hero'},
+      h('div',{},h('span',{class:'wb-kicker',text:'Empfohlen für den Einstieg'}),
+        h('h4',{text:'Lektion '+first.no+' · '+first.title}),
+        h('p',{text:first.goal}),
+        h('small',{text:firstLesson.sections.reduce((a,s)=>a+s.items.length,0)+' Übungen · '+(firstSum?firstSum.done:0)+' erledigt'})),
+      h('button',{class:'wb-cta',onclick:()=>nav('workbook')},label+' →')));
+  }
+  box.append(h('div',{class:'wb-grid'},...WB_CHAPTERS.map(c=>{
+    const cs=sum.perChapter.find(x=>x.no===c.no);
+    const avail=c.status==='available';
+    return h('article',{class:'wb-chap'+(avail?' is-open':' is-planned')},
+      h('div',{class:'wb-chap-top'},h('span',{class:'wb-chap-no',text:'Lektion '+c.no}),
+        h('span',{class:'wb-badge '+(avail?'ok':'plan'),text:avail?'Verfügbar':'Geplant'})),
+      h('h5',{text:c.title}),
+      h('p',{text:c.goal}),
+      avail
+        ? h('div',{class:'wb-chap-foot'},
+            h('span',{class:'wb-count',text:cs.total+' Übungen · '+cs.done+' erledigt'}),
+            h('div',{class:'wb-bar thin'},h('i',{style:'width:'+(cs.total?Math.round(cs.done/cs.total*100):0)+'%'})))
+        : h('div',{class:'wb-chap-foot'},h('span',{class:'wb-count',text:'Übungen folgen'})));
+  })));
+}

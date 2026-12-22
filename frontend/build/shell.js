@@ -31,7 +31,7 @@ window.nav=function(key,arg){
   else if(key==='payadmin'){openPage('p-payadmin');payMain()}
   else if(key==='pladmin'){openPage('p-pladmin');plaMain()}
   else if(key==='mockadm'){openPage('p-mockadm');maMain()}
-  else if(key==='lessons'){stuLevels()}
+  else if(key==='lessons'){stuLevels();wbRenderLessonsBlock()}
   else if(key==='stulesson'){stuLesson(arg)}
   else if(key==='ladmin'){openPage('p-ladmin');lmMain()}
   else if(key==='groups'){openPage('p-groups');lgMain(arg)}

@@ -2283,6 +2283,44 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   .wb-match{gap:8px}
 }
 
+/* Arbeitsbuch-Block auf der Lernen-Seite */
+.wb-block{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:18px}
+.wb-block-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.wb-block h3{margin:4px 0 0;font-family:var(--f-head,inherit);font-size:clamp(1.3rem,3vw,1.7rem);letter-spacing:-.02em}
+.wb-overall{display:grid;gap:4px;min-width:min(100%,260px);padding:14px 16px;border-radius:16px;background:var(--bg,#F6F5F1);border:1px solid var(--line)}
+.wb-overall-t{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wb-overall b{font-family:var(--f-head,inherit);font-size:1.15rem}
+.wb-overall span:last-of-type{font-size:13px;color:var(--muted)}
+.wb-overall .wb-bar{margin-top:6px}
+.wb-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px;border-radius:20px;background:var(--navy,#0F2A44);color:#fff;border:0}
+.wb-hero .wb-kicker{color:#9ED8BA}
+.wb-hero h4{margin:4px 0 4px;font-family:var(--f-head,inherit);font-size:1.3rem;color:#fff}
+.wb-hero p{margin:0 0 6px;color:#D7E3EF;font-size:14px}
+.wb-hero small{color:#D7E3EF;font-size:13px}
+.wb-cta{min-height:56px;padding:14px 26px;border-radius:999px;border:0;background:var(--gold,#16A05F);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;white-space:nowrap;box-shadow:0 12px 24px -14px rgba(22,160,95,.9)}
+.wb-cta:hover{filter:brightness(1.06)}
+.wb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.wb-chap{background:var(--bg,#F6F5F1);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.wb-chap.is-open{background:var(--card);border:2px solid var(--gold,#16A05F);box-shadow:0 0 0 4px var(--gold-soft,#E5F5EC)}
+.wb-chap.is-planned{opacity:.72}
+.wb-chap-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wb-chap-no{font-family:var(--f-head,inherit);font-size:12px;font-weight:700;color:var(--muted)}
+.wb-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.wb-badge.ok{background:var(--gold-soft,#E5F5EC);color:var(--gold-ink,#0E7D48)}
+.wb-badge.plan{background:var(--bg-2,#EEEBE3);color:var(--muted)}
+.wb-chap h5{margin:2px 0 0;font-family:var(--f-head,inherit);font-size:1.02rem;line-height:1.25}
+.wb-chap p{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+.wb-chap-foot{display:grid;gap:6px;margin-top:4px}
+.wb-count{font-size:13px;font-weight:600;color:var(--ink)}
+.wb-bar.thin{height:6px}
+@media (max-width:980px){.wb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .wb-block{padding:16px;border-radius:18px}
+  .wb-hero{grid-template-columns:minmax(0,1fr)}
+  .wb-cta{width:100%}
+  .wb-grid{grid-template-columns:minmax(0,1fr)}
+}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -2734,7 +2772,7 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
 <div class="page" id="p-exam"><div class="wrap narrow"><div id="exam"></div></div></div>
 
 <div class="page" id="p-profil"><div class="wrap"><div id="dash"></div></div></div>
-<div class="page" id="p-level"><div class="wrap narrow"><div id="lv"></div></div></div>
+<div class="page" id="p-level"><div class="wrap narrow"><div id="lv"></div><div id="wb-block"></div></div></div>
 <div class="page" id="p-auth"><div id="au"></div></div>
 <div class="page" id="p-admin"><div class="wrap narrow"><div id="adm"></div></div></div>
 <div class="page" id="p-ladmin"><div class="wrap"><div id="lm"></div></div></div>
@@ -8740,6 +8778,22 @@ const WB_LESSONS=[{
        explain:'„Mein Name ist Karim“ bedeutet: Er heißt Karim.'}]}
   ]}];
 
+/* Arbeitsbuch A1: die 12 Kapitel. Eigene allgemeine A1-Themen, keine Übernahme aus einem Lehrwerk.
+   status: 'available' nur für Kapitel mit fertigen Übungen (WB_LESSONS). Alle anderen: 'planned'. */
+const WB_CHAPTERS=[
+  {no:1,id:'l1',title:'Hallo, ich bin …',goal:'Begrüßen, nach dem Namen fragen, sich vorstellen',status:'available'},
+  {no:2,id:null,title:'Zahlen und Alter',goal:'Zahlen bis 100, Alter nennen',status:'planned'},
+  {no:3,id:null,title:'Familie und Freunde',goal:'Familie beschreiben, Besitz ausdrücken',status:'planned'},
+  {no:4,id:null,title:'Beruf und Alltag',goal:'Tätigkeiten nennen, Tagesablauf',status:'planned'},
+  {no:5,id:null,title:'Wohnen',goal:'Räume, Möbel, Wo ist …?',status:'planned'},
+  {no:6,id:null,title:'Essen und Trinken',goal:'Im Café bestellen, Vorlieben',status:'planned'},
+  {no:7,id:null,title:'Einkaufen',goal:'Preise, Mengen, Wünsche',status:'planned'},
+  {no:8,id:null,title:'Zeit und Termine',goal:'Uhrzeit, Wochentage, Verabredungen',status:'planned'},
+  {no:9,id:null,title:'Wetter und Kleidung',goal:'Wetter beschreiben, Kleidung',status:'planned'},
+  {no:10,id:null,title:'Freizeit',goal:'Hobbys, Vorlieben, Einladungen',status:'planned'},
+  {no:11,id:null,title:'Gesundheit',goal:'Körper, Beschwerden, Arzt',status:'planned'},
+  {no:12,id:null,title:'Reisen und Orientierung',goal:'Wegbeschreibung, Fahrplan, Hotel',status:'planned'}];
+
 /* ---------- Arbeitsbuch (Prototyp, Lektion 1): Übungs-Engine mit lokaler Fortschrittsspeicherung ----------
    Lokal only: fortschritt liegt in store 'wb' (localStorage). Nicht in der Synchronisierung. Keine Netzwerkaufrufe. */
 function wbNorm(s){
@@ -8751,6 +8805,25 @@ function wbCorrectFill(input,accept){return accept.some(a=>wbNorm(a)===wbNorm(in
 function wbCorrectOrder(tokens,answer){return wbNorm(tokens.join(' '))===wbNorm(answer)}
 function wbShuffleDet(arr,seed){ // deterministic order so the screen does not change on every render
   const a=arr.slice();let s=seed||1;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* Pure summary over progress, lessons and chapters (no storage access). */
+function wbSummary(prog,lessons,chapters){
+  const perChapter=chapters.map(c=>{
+    const les=c.id?lessons.find(l=>l.id===c.id):null;
+    if(!les)return {no:c.no,status:'planned',total:0,done:0,complete:false};
+    const items=les.sections.flatMap(sec=>sec.items);
+    const pr=(prog[les.id]||{}).items||{};
+    const done=items.filter(i=>(pr[i.id]||{}).ok).length;
+    return {no:c.no,status:'available',total:items.length,done,complete:items.length>0&&done===items.length};
+  });
+  const avail=perChapter.filter(c=>c.status==='available');
+  return {
+    chaptersTotal:chapters.length,
+    chaptersDone:perChapter.filter(c=>c.complete).length,
+    exercisesTotal:avail.reduce((a,c)=>a+c.total,0),
+    exercisesDone:avail.reduce((a,c)=>a+c.done,0),
+    perChapter
+  };
+}
 function wbLoad(){return store.get('wb',{})||{}}
 function wbSave(p){store.set('wb',p)}
 function wbLesson(id){return WB_LESSONS.find(l=>l.id===id)}
@@ -8779,6 +8852,7 @@ function wbMain(lessonId){
   if(!lesson){root.append(h('p',{class:'lms-err',text:'Lektion nicht gefunden.'}));return}
   const items=wbItems(lesson);const prog=wbLoad();
   const done=items.filter(i=>(wbStatus(prog,lesson.id,i.id)||{}).ok).length;
+  root.append(h('div',{class:'wb-top'},h('button',{class:'wb-link',onclick:()=>nav('lessons')},'← Deutsch lernen')));
   root.append(h('div',{class:'wb-head'},
     h('span',{class:'wb-kicker',text:'Arbeitsbuch A1 · Lektion '+lesson.no}),
     h('h2',{text:lesson.title}),
@@ -8905,6 +8979,50 @@ function wbAudioBlock(body,it,fb){
 
 /* Direct link for testing and for Android: index.html#arbeitsbuch opens the prototype */
 window.addEventListener('load',()=>{try{if(location.hash==='#arbeitsbuch')nav('workbook')}catch(e){}});
+
+/* ---------- Arbeitsbuch-Block auf der Lernen-Seite (nur Anzeige; Fortschritt lokal unter dl_wb) ---------- */
+function wbRenderLessonsBlock(){
+  const box=$('wb-block');if(!box)return;
+  box.innerHTML='';
+  const prog=wbLoad();
+  const sum=wbSummary(prog,WB_LESSONS,WB_CHAPTERS);
+  const first=WB_CHAPTERS.find(c=>c.status==='available');
+  const firstLesson=first?wbLesson(first.id):null;
+  const firstSum=sum.perChapter.find(c=>c.no===(first&&first.no));
+  const pct=sum.exercisesTotal?Math.round(sum.exercisesDone/sum.exercisesTotal*100):0;
+  box.append(h('section',{class:'wb-block','aria-labelledby':'wb-block-h'},
+    h('div',{class:'wb-block-head'},
+      h('div',{},h('span',{class:'wb-kicker',text:'Arbeitsbuch A1'}),h('h3',{id:'wb-block-h',text:'Übungen zu jeder Lektion'})),
+      h('div',{class:'wb-overall'},
+        h('span',{class:'wb-overall-t',text:'A1-Gesamtfortschritt'}),
+        h('b',{text:sum.chaptersDone+' von '+sum.chaptersTotal+' Lektionen'}),
+        h('span',{text:sum.exercisesDone+' von '+sum.exercisesTotal+' verfügbaren Übungen'}),
+        h('div',{class:'wb-bar'},h('i',{style:'width:'+pct+'%'}))))));
+  if(firstLesson){
+    const started=firstSum&&firstSum.done>0;
+    const label=!firstSum?'Lektion starten':firstSum.complete?'Noch einmal üben':started?'Weiter üben':'Lektion starten';
+    box.append(h('div',{class:'wb-hero'},
+      h('div',{},h('span',{class:'wb-kicker',text:'Empfohlen für den Einstieg'}),
+        h('h4',{text:'Lektion '+first.no+' · '+first.title}),
+        h('p',{text:first.goal}),
+        h('small',{text:firstLesson.sections.reduce((a,s)=>a+s.items.length,0)+' Übungen · '+(firstSum?firstSum.done:0)+' erledigt'})),
+      h('button',{class:'wb-cta',onclick:()=>nav('workbook')},label+' →')));
+  }
+  box.append(h('div',{class:'wb-grid'},...WB_CHAPTERS.map(c=>{
+    const cs=sum.perChapter.find(x=>x.no===c.no);
+    const avail=c.status==='available';
+    return h('article',{class:'wb-chap'+(avail?' is-open':' is-planned')},
+      h('div',{class:'wb-chap-top'},h('span',{class:'wb-chap-no',text:'Lektion '+c.no}),
+        h('span',{class:'wb-badge '+(avail?'ok':'plan'),text:avail?'Verfügbar':'Geplant'})),
+      h('h5',{text:c.title}),
+      h('p',{text:c.goal}),
+      avail
+        ? h('div',{class:'wb-chap-foot'},
+            h('span',{class:'wb-count',text:cs.total+' Übungen · '+cs.done+' erledigt'}),
+            h('div',{class:'wb-bar thin'},h('i',{style:'width:'+(cs.total?Math.round(cs.done/cs.total*100):0)+'%'})))
+        : h('div',{class:'wb-chap-foot'},h('span',{class:'wb-count',text:'Übungen folgen'})));
+  })));
+}
 
 /* ---------- Mock Test management (admin): telc first ----------
    Admin creates tests, sets module time limits, adds items by hand or asks the AI for DRAFT items.
@@ -11563,7 +11681,7 @@ window.nav=function(key,arg){
   else if(key==='payadmin'){openPage('p-payadmin');payMain()}
   else if(key==='pladmin'){openPage('p-pladmin');plaMain()}
   else if(key==='mockadm'){openPage('p-mockadm');maMain()}
-  else if(key==='lessons'){stuLevels()}
+  else if(key==='lessons'){stuLevels();wbRenderLessonsBlock()}
   else if(key==='stulesson'){stuLesson(arg)}
   else if(key==='ladmin'){openPage('p-ladmin');lmMain()}
   else if(key==='groups'){openPage('p-groups');lgMain(arg)}
