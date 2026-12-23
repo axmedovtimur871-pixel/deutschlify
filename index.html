@@ -2321,6 +2321,24 @@ body.app .tag,body.app .badge{background:var(--gold-soft);color:var(--gold-ink)}
   .wb-grid{grid-template-columns:minmax(0,1fr)}
 }
 
+/* Audio-Player (Originalaufnahmen) */
+.wb-player{display:grid;gap:8px;width:100%;padding:12px;border-radius:16px;background:var(--bg,#F6F5F1);border:1px solid var(--line,#E7E4DC);min-width:0}
+.wb-player.is-off{background:var(--card,#fff);border-style:dashed}
+.wb-pl-row{display:grid;grid-template-columns:48px 44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.wb-pl-btn{width:48px;height:48px;border-radius:50%;border:0;background:var(--gold,#16A05F);color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.wb-pl-btn.ghost{width:44px;height:44px;background:var(--card,#fff);color:var(--ink,#0F2A44);border:1px solid var(--line-2,#D5D0C4);font-size:20px}
+.wb-pl-btn:focus-visible,.wb-pl-range:focus-visible{outline:3px solid var(--gold,#16A05F);outline-offset:2px}
+.wb-pl-range{width:100%;min-width:0;accent-color:var(--gold,#16A05F);height:28px}
+.wb-pl-time{font-size:13px;color:var(--muted,#5F6E80);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wb-pl-status{margin:0;font-size:14px;min-height:0;color:var(--muted,#5F6E80)}
+.wb-pl-status:empty{display:none}
+.wb-pl-status.bad{color:var(--red,#C2362B)}
+.wb-pl-status.good{color:var(--gold-ink,#0E7D48)}
+.wb-pl-msg{display:grid;gap:4px}
+.wb-pl-msg b{font-size:15px}
+.wb-pl-msg span{font-size:14px;color:var(--muted,#5F6E80)}
+@media (max-width:560px){.wb-pl-row{grid-template-columns:48px 44px minmax(0,1fr)}.wb-pl-time{grid-column:1 / -1}}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -8794,6 +8812,67 @@ const WB_CHAPTERS=[
   {no:11,id:null,title:'Gesundheit',goal:'Körper, Beschwerden, Arzt',status:'planned'},
   {no:12,id:null,title:'Reisen und Orientierung',goal:'Wegbeschreibung, Fahrplan, Hotel',status:'planned'}];
 
+/* Hörübungen: Zuordnung Übung → Originalaufnahme (MP3 aus dem Netzwerk-Neu-Archiv).
+   Status der Freigabe: pending_license = noch keine schriftliche Streaming-Freigabe.
+   Solange file = null ist, wird KEIN Audio geladen oder ausgeliefert. Dateinamen: nur nach Zuordnungsliste (siehe docs).
+   Eigene Übungen ohne Original-Entsprechung bekommen status no_match: keine Aufnahme, nur der eigene Text. */
+const WB_AUDIO_BASE='audio/workbook/';
+const WB_AUDIO_FILES={
+  'l1-listen-herkunft':{file:null,status:'no_match',note:'Für diese eigene Übung gibt es keine Originalaufnahme. Lesen Sie den Text unten.'},
+  'l1-listen-name':{file:null,status:'no_match',note:'Für diese eigene Übung gibt es keine Originalaufnahme. Lesen Sie den Text unten.'}
+};
+
+/* Audio-Player für Originalaufnahmen. Nutzt das native <audio>-Element, keine Sprachausgabe.
+   Ohne Dateiangabe (src) wird nichts geladen: nur ein Hinweis. */
+function wbFmtTime(sec){
+  if(!isFinite(sec)||sec<0)return '0:00';
+  const m=Math.floor(sec/60),s=Math.floor(sec%60);return m+':'+(s<10?'0':'')+s;
+}
+function wbPlayer(opts){
+  const src=opts&&opts.src?opts.src:null;
+  const note=(opts&&opts.note)||'Die Aufnahme ist noch nicht verfügbar. Lesen Sie den Text unten.';
+  const title=(opts&&opts.title)||'Audio';
+  const wrap=h('div',{class:'wb-player'+(src?'':' is-off'),role:'group','aria-label':title});
+  if(!src){
+    wrap.append(h('div',{class:'wb-pl-msg',role:'status'},h('b',{text:'Keine Aufnahme'}),h('span',{text:note})));
+    return wrap;
+  }
+  const audio=h('audio',{preload:'metadata',src:src});
+  const status=h('p',{class:'wb-pl-status',role:'status','aria-live':'polite'});
+  const playBtn=h('button',{class:'wb-pl-btn',type:'button','aria-label':'Abspielen'},'▶');
+  const replayBtn=h('button',{class:'wb-pl-btn ghost',type:'button','aria-label':'Von vorn abspielen'},'↺');
+  const range=h('input',{class:'wb-pl-range',type:'range',min:'0',max:'1000',step:'1',value:'0','aria-label':'Fortschritt','aria-valuemin':'0','aria-valuemax':'100'});
+  const time=h('span',{class:'wb-pl-time'},'0:00 / 0:00');
+  const setPlayLabel=()=>{const p=!audio.paused&&!audio.ended;playBtn.textContent=p?'❚❚':'▶';playBtn.setAttribute('aria-label',p?'Pause':'Abspielen')};
+  const fail=(msg)=>{status.className='wb-pl-status bad';status.textContent=msg;setPlayLabel()};
+  playBtn.onclick=()=>{
+    if(!audio.paused&&!audio.ended){audio.pause();setPlayLabel();status.textContent='';return}
+    status.className='wb-pl-status';status.textContent='Lädt…';
+    const p=audio.play();
+    if(p&&typeof p.then==='function')p.then(()=>{status.textContent='';setPlayLabel()},()=>fail('Die Wiedergabe ist auf diesem Gerät nicht möglich. Tippen Sie erneut auf ▶.'));
+  };
+  replayBtn.onclick=()=>{
+    audio.currentTime=0;
+    const p=audio.play();
+    status.className='wb-pl-status';status.textContent='';
+    if(p&&typeof p.then==='function')p.then(()=>setPlayLabel(),()=>fail('Die Wiedergabe ist auf diesem Gerät nicht möglich.'));
+  };
+  range.oninput=()=>{if(isFinite(audio.duration)&&audio.duration>0)audio.currentTime=(Number(range.value)/1000)*audio.duration};
+  audio.addEventListener('timeupdate',()=>{
+    const d=audio.duration;
+    if(isFinite(d)&&d>0){range.value=String(Math.round(audio.currentTime/d*1000));range.setAttribute('aria-valuenow',String(Math.round(audio.currentTime/d*100)))}
+    time.textContent=wbFmtTime(audio.currentTime)+' / '+wbFmtTime(d);
+  });
+  audio.addEventListener('loadedmetadata',()=>{time.textContent='0:00 / '+wbFmtTime(audio.duration);status.textContent=''});
+  audio.addEventListener('play',setPlayLabel);
+  audio.addEventListener('pause',setPlayLabel);
+  audio.addEventListener('ended',()=>{setPlayLabel();status.className='wb-pl-status good';status.textContent='Fertig. Mit ↺ von vorn abspielen.'});
+  audio.addEventListener('waiting',()=>{status.className='wb-pl-status';status.textContent='Lädt…'});
+  audio.addEventListener('error',()=>fail('Die Aufnahme konnte nicht geladen werden. Lesen Sie den Text unten.'));
+  wrap.append(h('div',{class:'wb-pl-row'},playBtn,replayBtn,range,time),status,audio);
+  return wrap;
+}
+
 /* ---------- Arbeitsbuch (Prototyp, Lektion 1): Übungs-Engine mit lokaler Fortschrittsspeicherung ----------
    Lokal only: fortschritt liegt in store 'wb' (localStorage). Nicht in der Synchronisierung. Keine Netzwerkaufrufe. */
 function wbNorm(s){
@@ -8836,47 +8915,6 @@ function wbMark(lessonId,itemId,ok){
   if(ok&&!cur.ok){cur.ok=true;cur.firstTry=cur.tries===1}
   p[lessonId].items[itemId]=cur;wbSave(p);
 }
-/* ---------- Sprachausgabe (Hörübungen) ----------
-   Ursachen, die früher zu „kein Ton“ führten:
-   - getVoices() ist beim ersten Aufruf leer (Chrome, Safari). Die Stimmen kommen später mit „voiceschanged“.
-     Früher wurde sofort geprüft und fälschlich „keine deutsche Stimme“ gemeldet.
-   - Ausgabe wurde nicht mit Ereignissen geprüft: kein Status „läuft“ oder „fertig“, Fehler blieben unsichtbar.
-   - Safari kann im Zustand „pausiert“ stehen. Ohne resume() passiert nichts.
-   Jetzt: Stimmen vorbereiten, Ausgabe direkt im Klick starten (Nutzergeste), Status nur aus den Browser-Ereignissen. */
-const WB_AUDIO={prepared:false,voice:null};
-function wbPickVoice(){
-  if(!!!window.speechSynthesis)return null;
-  let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){vs=[]}
-  return vs.find(v=>/^de-DE$/i.test(v.lang||''))||vs.find(v=>/^de([-_]|$)/i.test(v.lang||''))||null;
-}
-function wbPrepareVoices(){
-  if(WB_AUDIO.prepared||!!!window.speechSynthesis)return;
-  WB_AUDIO.prepared=true;
-  WB_AUDIO.voice=wbPickVoice();
-  try{speechSynthesis.addEventListener('voiceschanged',()=>{WB_AUDIO.voice=wbPickVoice()})}catch(e){}
-}
-function wbVoicesLoaded(){
-  // true once the browser has reported its voice list (non-empty), false while still loading
-  try{return !!window.speechSynthesis&&speechSynthesis.getVoices().length>0}catch(e){return false}
-}
-/* Starts speech inside the user's click. cb(event, detail): 'start' | 'end' | 'error' | 'nogerman' | 'unsupported' */
-function wbSpeakTo(text,cb){
-  if(!!!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){cb('unsupported');return}
-  wbPrepareVoices();
-  if(wbVoicesLoaded()&&!WB_AUDIO.voice){cb('nogerman');return}   // voices known, none German: do not pretend
-  try{
-    try{speechSynthesis.resume()}catch(e){}
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang='de-DE';u.rate=0.9;
-    if(WB_AUDIO.voice)u.voice=WB_AUDIO.voice;
-    u.onstart=()=>cb('start');
-    u.onend=()=>cb('end');
-    u.onerror=e=>cb('error',(e&&e.error)||'unbekannt');
-    speechSynthesis.speak(u);
-  }catch(e){console.error('wbSpeakTo',e);cb('unsupported')}
-}
-
 function wbMain(lessonId){
   const root=$('wb-root');root.innerHTML='';
   const lesson=wbLesson(lessonId||'l1');
@@ -9000,36 +9038,15 @@ function wbExercise(lessonId,itemId){
 }
 
 function wbAudioBlock(body,it,fb){
+  // Hörübung: nur die Originalaufnahme (Datei aus wb_audio_manifest.js) über den Player. Keine Sprachausgabe.
+  const entry=(typeof WB_AUDIO_FILES!=='undefined'&&WB_AUDIO_FILES[it.id])||null;
+  const src=entry&&entry.file?entry.file:null;
   const box=h('div',{class:'wb-audio'});
+  box.append(wbPlayer({src,title:'Hörübung',note:entry&&entry.note}));
   const txt=h('p',{class:'wb-text',hidden:''},it.audio);
-  const status=h('p',{class:'wb-audio-status',role:'status','aria-live':'polite'});
-  let timer=null;
-  const LABEL={idle:'▶ Audio abspielen',playing:'Audio läuft…',done:'↻ Erneut abspielen',error:'▶ Erneut versuchen'};
-  const play=h('button',{class:'wb-btn wb-play',type:'button'},LABEL.idle);
   const show=h('button',{class:'wb-link',type:'button'},'Text anzeigen');
-  const setState=(st,msg)=>{
-    play.textContent=LABEL[st];play.disabled=st==='playing';
-    play.dataset.state=st;
-    status.className='wb-audio-status '+({playing:'run',done:'good',error:'bad'}[st]||'');
-    status.textContent=msg||'';
-    if(st==='error'){txt.hidden=false;show.textContent='Text verbergen'}
-  };
-  play.onclick=()=>{
-    clearTimeout(timer);
-    let started=false;
-    setState('playing','');
-    wbSpeakTo(it.audio,(ev,detail)=>{
-      if(ev==='start'){started=true;clearTimeout(timer);setState('playing','Audio läuft…')}
-      else if(ev==='end'){clearTimeout(timer);setState('done','Fertig. Sie können den Text erneut anhören.')}
-      else if(ev==='nogerman'){clearTimeout(timer);setState('error','Auf diesem Gerät ist keine deutsche Stimme installiert. Lesen Sie den Text unten.')}
-      else if(ev==='unsupported'){clearTimeout(timer);setState('error','Ihr Browser unterstützt keine Sprachausgabe. Lesen Sie den Text unten.')}
-      else if(ev==='error'){clearTimeout(timer);setState('error','Die Wiedergabe ist nicht möglich'+(detail?' ('+detail+')':'')+'. Lesen Sie den Text unten.')}
-    });
-    // The browser never reported a start: say so instead of showing a fake "läuft"
-    timer=setTimeout(()=>{if(!started)setState('error','Die Wiedergabe startet nicht. Prüfen Sie die Lautstärke und den Stumm-Schalter, oder lesen Sie den Text unten.')},3000);
-  };
   show.onclick=()=>{txt.hidden=!txt.hidden;show.textContent=txt.hidden?'Text anzeigen':'Text verbergen'};
-  box.append(play,status,show,txt);
+  box.append(show,txt);
   body.append(box);
 }
 
