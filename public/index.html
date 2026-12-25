@@ -2454,6 +2454,53 @@ body.app .wb-cta:hover{background:var(--cta-d)}
 body.landing .lbtn.solid:disabled,body.landing .lbtn:disabled{background:var(--line-2);color:var(--muted);border-color:var(--line-2);box-shadow:none;cursor:not-allowed;opacity:1}
 :root[data-theme="light"] body.landing .lbtn.solid:disabled{background:#E2E8F0;color:#5B6B82}
 
+/* ===== Authenticated areas: shared component pass (student, teacher, admin) =====
+   Applies to the existing classes used by dash/studash/lms/admin modules.
+   Only styling; markup and data bindings are untouched. */
+body.app .card,body.app .adb-panel,body.app .lms-panel,body.app .sd-panel,body.app .pa-panel{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-2);padding:20px}
+body.app .lms-panel h3,body.app .adb-panel h3,body.app .card h3{color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;margin:0 0 12px}
+body.app h2{color:var(--ink);font-weight:700;letter-spacing:-.01em}
+body.app .tr,body.app .lms-meta,body.app .lms-sub{color:var(--muted);font-size:14px;line-height:1.5}
+/* Buttons: primary red, secondary navy outline, ghost text */
+body.app button.b,body.app a.b{min-height:44px;border-radius:12px;font-weight:600;font-size:15px;
+  border:1px solid var(--line-2);background:var(--card);color:var(--ink);box-shadow:none;transition:background .15s ease,border-color .15s ease}
+body.app button.b:hover,body.app a.b:hover{background:var(--bg-2);border-color:var(--navy)}
+body.app button.b.alt{background:var(--card);color:var(--navy);border-color:var(--line-2)}
+body.app button.b:focus-visible,body.app a.b:focus-visible,body.app input:focus-visible,body.app select:focus-visible,body.app textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+/* Inputs */
+body.app .inp,body.app .adb-in,body.app input[type="search"],body.app input[type="text"],body.app input[type="email"],body.app input[type="password"],body.app input[type="number"],body.app select,body.app textarea{
+  min-height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-size:15px;padding:10px 14px;font-family:inherit}
+body.app textarea{min-height:96px}
+body.app .inp::placeholder,body.app .adb-in::placeholder,body.app input::placeholder{color:var(--muted)}
+/* Progress bars */
+body.app .pbar{height:8px;border-radius:999px;background:var(--bg-2);overflow:hidden}
+body.app .pbar>i,body.app .pbar>span{background:var(--gold);display:block;height:100%;border-radius:999px}
+/* Status pills / badges */
+body.app .lm-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
+/* Tables */
+body.app .adb-tbl,body.app table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;color:var(--ink)}
+body.app .adb-tbl th,body.app table th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid var(--line)}
+body.app .adb-tbl td,body.app table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+body.app .adb-tbl tr:hover td,body.app table tr:hover td{background:var(--bg)}
+/* Lists */
+body.app .lm-row,body.app .lms-row,body.app .pa-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+body.app .lm-row:last-child,body.app .lms-row:last-child,body.app .pa-row:last-child{border-bottom:0}
+/* Page header rhythm */
+body.app .lms-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:8px 0 18px}
+body.app .lms-head h2{margin:0;font-size:26px}
+body.app .lms-actions{display:flex;flex-wrap:wrap;gap:8px}
+/* Dark theme: same components, tokens do the work */
+:root[data-theme="dark"] body.app .adb-tbl tr:hover td,:root[data-theme="dark"] body.app table tr:hover td{background:rgba(255,255,255,.03)}
+/* Row content: badges keep their size, label takes the remaining width */
+body.app .lm-row>*{flex:0 0 auto}
+body.app .lm-row>*:first-child{flex:1 1 auto;min-width:0}
+/* Filter row: search and select keep natural widths side by side on wide screens, stack on phones */
+body.app .adb-panel>.adb-in{width:auto;min-width:200px;margin:0 8px 12px 0;display:inline-block}
+@media (max-width:560px){body.app .adb-panel>.adb-in{display:block;width:100%;margin:0 0 10px}}
+/* Secondary button text follows the theme (navy text was invisible on the dark card) */
+body.app button.b.alt{color:var(--ink)}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
