@@ -426,3 +426,5 @@ body.app .wz-empty{grid-column:1 / -1;display:grid;gap:10px;justify-items:start;
 /* Stripes sit on the right side only, clear of the text (reference: decorative band) */
 body.app .wz-stripes{right:-40px;bottom:-60px;width:44%;height:170%}
 @media (max-width:760px){body.app .wz-stripes{width:55%;right:-60px;opacity:.35}}
+/* Mobile: decorative stripes are removed so the title and copy stay readable */
+@media (max-width:760px){body.app .wz-stripes{display:none}}
