@@ -198,51 +198,55 @@ D.overview=(u,box)=>{
   box.append(h('h3',{class:'sect sm',text:'Your progress'}),h('div',{class:'tiles'},tl(p.level,'Current level'),tl(S.total,'Saved words'),tl(lessonsDone(),'Completed lessons'),tl(answers,'Exercises today')));
 };
 
-function vocabWords(box){
-  const q=h('input',{type:'text','aria-label':'Search',placeholder:'Search by word or translation…',autocomplete:'off'});
-  const st=h('select',{'aria-label':'Status'},...[['all','All statuses'],['new','New'],['learning','Learning'],['learned','Learned'],['difficult','Difficult'],['fav','Favourites']].map(([v,t])=>h('option',{value:v,text:t})));
-  const cat=h('select',{'aria-label':'Collection'},h('option',{value:'',text:'All collections'}),...fd.cols.map(c=>h('option',{value:c.id,text:c.name})));
-  const list=h('div'),weakN=toCards().filter(x=>isWeak(x.k)).length;
-  box.append(h('div',{class:'card wz-filter'},q,h('div',{class:'row'},st,cat),
-    h('div',{class:'row'},h('button',{class:'b',text:'Add words',onclick:()=>nav('collections')}),h('button',{class:'b alt',text:'Collections',onclick:()=>nav('collections')}),weakN?h('button',{class:'b alt',text:'Review difficult words ('+weakN+')',onclick:weakSession}):null)),list);
-  function fill(){
-    list.innerHTML='';const all=toCards();
-    if(!all.length)return list.append(empty('No words yet','Create a collection and add your first German word. Flashcards, practice and statistics all start here.','Add your first word',()=>nav('collections'),'das Wort'));
-    const ql=q.value.trim().toLowerCase();
-    const rows=all.filter(x=>{const k=x.k,s=wordStatus(k);
-      return(!cat.value||x.c.id===cat.value)&&(!st.value||st.value==='all'||(st.value==='fav'?k.fav:s===st.value))&&(!ql||[k.de,k.uz,k.en,k.syn,k.ant].some(v=>(v||'').toLowerCase().includes(ql)))});
-    if(!rows.length)return list.append(h('p',{class:'tr',text:'Nothing matches these filters.'}));
-    list.append(h('p',{class:'tr',style:'margin:0 0 4px',text:plural(rows.length,'word')}));
-    rows.slice(0,100).forEach(({c,k})=>{
-      const s=wordStatus(k),det=h('details',{class:'vrow'});
-      const fav=h('button',{class:'star'+(k.fav?' on':''),'aria-label':k.fav?'Remove from favourites':'Add to favourites',text:k.fav?'★':'☆',onclick:e=>{e.preventDefault();k.fav=!k.fav;fsave();fill()}});
-      det.append(h('summary',{},fav,h('span',{class:'vw',text:dk(k)}),h('span',{class:'vt',text:k.uz||'—'}),h('span',{class:'vs s-'+s,text:LBL[s]})),
-        ...backEl(k),h('div',{class:'row'},
-          h('button',{class:'b alt',text:'Edit',onclick:()=>vEdit(c.id,k.id)}),
-          h('button',{class:'b alt',text:k.mk==='learned'?'Mark as not learned':'Mark as learned',onclick:()=>{k.mk=k.mk==='learned'?'':'learned';fsave();fill()}}),
-          h('button',{class:'b alt',text:'Delete',onclick:()=>{if(confirm(T('Delete “'+k.de+'”? This cannot be undone.'))){c.cards=c.cards.filter(z=>z.id!==k.id);c.updated=now();fsave();fill()}}})));
-      list.append(det);
-    });
-    if(rows.length>100)list.append(h('p',{class:'tr',text:'Showing the first 100. Use search or filters to narrow the list.'}));
-  }
-  q.oninput=fill;st.onchange=fill;cat.onchange=fill;fill();
-};
-
-/* Wortschatz page (reference layout): hero, four real stats, tabs, topic cards.
-   Everything comes from the learner's own collections (fd.cols) and card status; nothing is invented. */
-let wzTab='topics';
-const wzCount=()=>{const cs=toCards();return {cols:fd.cols.length,words:cs.length,learned:cs.filter(x=>x.k.mk==='learned').length}};
+/* Wortschatz page (reference layout) on the shared vocabulary tables.
+   Shared content: vocabulary_topics / vocabulary (published rows only; RLS hides drafts from learners).
+   Personal data: user_vocabulary rows of the signed-in user only (own-row RLS). Nothing is invented. */
+let wzTab='topics', wzTopic='', wzLevel='', wzQ='';
+let WZ={topics:null,entries:null,saved:null,error:'',loading:false};
+const WZ_LEVELS=['A1','A2','B1','B2','C1','C2'];
+async function wzRest(method,path,body,extra){
+  // Reads work for guests (anon key, RLS returns published rows); writes and personal rows need the session token.
+  const tk=await cloud.token();
+  const headers=Object.assign({'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(tk||SB_KEY),Prefer:'return=representation'},extra||{});
+  const r=await fetch(SB_URL+'/rest/v1/'+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)});
+  if(r.status===401&&tk){cloud.set(null);throw new Error('signin')}
+  const txt=await r.text();
+  if(!r.ok)throw new Error('db '+r.status);
+  return txt?JSON.parse(txt):null;
+}
+const WZ_COLS='id,source_key,topic_id,sort_order,de_word,article,plural,pos,uz_meaning,explanation_de,example_de,example_uz,synonyms_de,word_family,level,audio_text';
+async function wzLoad(){
+  if(WZ.loading)return;WZ.loading=true;WZ.error='';
+  try{
+    const [topics,entries]=await Promise.all([
+      wzRest('GET','vocabulary_topics?select=id,title_de,title_uz,sort_order,target_entries&order=sort_order.asc'),
+      wzRest('GET','vocabulary?select='+WZ_COLS+'&source_key=not.is.null&order=topic_id.asc,sort_order.asc&limit=1000')]);
+    WZ.topics=topics||[];WZ.entries=entries||[];
+    const uid=lmsUid();
+    WZ.saved=uid?((await wzRest('GET','user_vocabulary?select=vocabulary_id&user_id=eq.'+uid))||[]).map(r=>r.vocabulary_id):[];
+  }catch(e){WZ.error=String(e.message||e);WZ.topics=WZ.topics||[];WZ.entries=WZ.entries||[];WZ.saved=WZ.saved||[]}
+  finally{WZ.loading=false}
+}
+async function wzToggleSaved(vocabId){
+  const uid=lmsUid();if(!uid){nav('login');return}
+  const on=WZ.saved.includes(vocabId);
+  try{
+    if(on){await wzRest('DELETE','user_vocabulary?user_id=eq.'+uid+'&vocabulary_id=eq.'+vocabId,undefined,{Prefer:'return=minimal'});WZ.saved=WZ.saved.filter(x=>x!==vocabId)}
+    else{await wzRest('POST','user_vocabulary?on_conflict=user_id,vocabulary_id',{user_id:uid,vocabulary_id:vocabId,interval_days:0,ease:2.5,next_review_at:new Date().toISOString()},{Prefer:'resolution=ignore-duplicates,return=minimal'});WZ.saved.push(vocabId)}
+  }catch(e){WZ.error=String(e.message||e)}
+  renderWz();
+}
 function wzStats(box){
-  const n=wzCount(),pct=n.words?Math.round(n.learned/n.words*100):0;
+  const pub=WZ.entries||[];
   const card=(icon,big,label,tone)=>h('div',{class:'wz-stat tone-'+tone},h('span',{class:'wz-stat-ic','aria-hidden':'true'},ic(icon)),h('div',{},h('b',{text:big}),h('small',{text:label})));
   box.append(h('div',{class:'wz-stats'},
-    card('vocab',String(n.cols),'Mavzu (to‘plam)','red'),
-    card('flash',String(n.words),'Lug‘at va iboralar','violet'),
-    card('stats',String(n.learned),'O‘zlashtirilgan so‘z','amber'),
-    card('stats',pct+' %','O‘zlashtirish darajasi','green')));
+    card('vocab',String((WZ.topics||[]).length),'Mavzu','red'),
+    card('flash',String(pub.length),'Lug‘at va iboralar','violet'),
+    card('stats',String((WZ.saved||[]).length),'Saqlangan so‘z','amber'),
+    card('learn',String(new Set(pub.map(e=>e.level)).size)+' daraja','A1–C1 darajalari','green')));
 }
 function wzHero(box){
-  const more=h('p',{class:'wz-hint',hidden:''},'Mavzu tanlang, so‘zlarni qo‘shing, so‘ng kartochkalar va mashqlar bilan takrorlang. Natijalaringiz shu qurilmada saqlanadi.');
+  const more=h('p',{class:'wz-hint',hidden:''},'Mavzu tanlang, so‘zni yulduzcha bilan saqlang. Saqlangan so‘zlar faqat sizning hisobingizda ko‘rinadi.');
   const how=h('button',{class:'b alt wz-ghost',type:'button',onclick:()=>{more.hidden=!more.hidden}},ic('play'),'Qanday ishlaydi?');
   box.append(h('section',{class:'wz-hero'},
     h('div',{class:'wz-hero-t'},
@@ -255,30 +259,73 @@ function wzHero(box){
       more),
     h('span',{class:'wz-stripes','aria-hidden':'true'})));
 }
-function wzTopicCard(c){
-  const total=c.cards.length,learned=c.cards.filter(k=>k.mk==='learned').length,pct=total?Math.round(learned/total*100):0;
-  return h('button',{class:'wz-topic',type:'button',onclick:()=>vCol(c.id)},
+function wzTopicCard(t,count){
+  return h('button',{class:'wz-topic',type:'button',onclick:()=>{wzTopic=t.id;wzTab='words';renderWz()}},
     h('span',{class:'wz-topic-ic','aria-hidden':'true'},ic('vocab')),
-    h('div',{class:'wz-topic-t'},h('b',{text:c.name}),h('small',{text:total+' ta lug‘at · '+learned+' ta o‘zlashtirilgan'})),
-    h('div',{class:'wz-bar'},h('i',{style:'width:'+pct+'%'})),
+    h('div',{class:'wz-topic-t'},h('b',{text:t.title_de}),h('small',{text:t.title_uz+' · '+count+' ta lug‘at'})),
     h('span',{class:'wz-chev','aria-hidden':'true',text:'›'}));
 }
+function wzNote(box,msg){box.append(h('p',{class:'wz-note',role:'status',text:msg}))}
+function wzOwnCollections(box){
+  // The learner's own local collections stay reachable from this page.
+  if(!fd.cols.length)return;
+  box.append(h('h3',{class:'wz-sub',text:'Mening to‘plamlarim'}));
+  box.append(h('div',{class:'wz-grid'},...fd.cols.map(c=>h('button',{class:'wz-topic',type:'button',onclick:()=>vCol(c.id)},
+    h('span',{class:'wz-topic-ic','aria-hidden':'true'},ic('vocab')),
+    h('div',{class:'wz-topic-t'},h('b',{text:c.name}),h('small',{text:c.cards.length+' ta lug‘at'})),h('span',{class:'wz-chev','aria-hidden':'true',text:'›'})))));
+}
 function wzTopics(box){
-  const q=h('input',{type:'search',class:'wz-search','aria-label':'Mavzu ichidan qidirish',placeholder:'Mavzu ichidan qidirish…',autocomplete:'off'});
-  const grid=h('div',{class:'wz-grid'});
-  function fill(){
-    grid.innerHTML='';const ql=q.value.trim().toLowerCase();
-    const cols=fd.cols.filter(c=>!ql||String(c.name||'').toLowerCase().includes(ql));
-    if(!fd.cols.length){grid.append(h('div',{class:'wz-empty card'},h('h3',{text:'Hali mavzu yo‘q'}),h('p',{class:'tr',text:'Birinchi to‘plamni yarating, so‘ng unga lug‘atlarni qo‘shing.'}),h('button',{class:'b wz-cta',type:'button',onclick:()=>nav('collections')},'+ Yangi to‘plam')));return}
-    if(!cols.length){grid.append(h('p',{class:'tr',text:'Qidiruv bo‘yicha mavzu topilmadi.'}));return}
-    cols.forEach(c=>grid.append(wzTopicCard(c)));
+  const topics=WZ.topics||[],ents=WZ.entries||[];
+  if(WZ.error)wzNote(box,'Lug‘atlarni yuklab bo‘lmadi. Keyinroq qayta urinib ko‘ring.');
+  if(!topics.length||!ents.length){
+    box.append(h('div',{class:'wz-empty card'},h('h3',{text:'Lug‘atlar tez orada'}),h('p',{class:'tr',text:'Mavzular tahrir qilinib, nashr etilgandan so‘ng shu yerda chiqadi.'})));
+  }else{
+    const count=id=>ents.filter(e=>e.topic_id===id).length;
+    box.append(h('div',{class:'wz-grid'},...topics.map(t=>wzTopicCard(t,count(t.id)))));
   }
-  q.oninput=fill;
-  box.append(h('div',{class:'wz-sec-h'},h('div',{},h('h2',{text:'Mavzular bo‘yicha lug‘atlar'}),h('p',{class:'tr',text:'Mavzuni tanlang va yangi so‘zlarni o‘rganing.'})),q));
-  box.append(grid);fill();
+  wzOwnCollections(box);
+}
+function wzEntryRow(e){
+  const saved=(WZ.saved||[]).includes(e.id);
+  const art=e.article?e.article+' ':'';
+  const star=h('button',{class:'star'+(saved?' on':''),type:'button','aria-pressed':String(saved),'aria-label':saved?'Saqlangandan olib tashlash':'Saqlash',text:saved?'★':'☆',onclick:()=>wzToggleSaved(e.id)});
+  const det=h('details',{class:'wz-row'},
+    h('summary',{},star,h('span',{class:'wz-w',text:art+e.de_word}),h('span',{class:'wz-uz',text:e.uz_meaning}),h('span',{class:'wz-lvl',text:e.level})),
+    h('div',{class:'wz-row-b'},
+      e.plural?h('p',{},h('b',{text:'Ko‘plik: '}),e.plural):'',
+      e.pos?h('p',{},h('b',{text:'So‘z turi: '}),e.pos):'',
+      h('p',{},e.explanation_de),
+      h('p',{class:'wz-ex'},e.example_de,h('br'),h('small',{text:e.example_uz||''})),
+      e.synonyms_de?h('p',{},h('b',{text:'Sinonim: '}),e.synonyms_de):'',
+      e.word_family?h('p',{},h('b',{text:'So‘z oilasi: '}),e.word_family):''));
+  return det;
+}
+function wzWords(box){
+  const ents=WZ.entries||[];
+  const onlySaved=wzTab==='saved';
+  const q=h('input',{type:'search',class:'wz-search','aria-label':'Lug‘at qidirish',placeholder:'Nemischa so‘z, tarjima yoki sinonim…',value:wzQ,autocomplete:'off'});
+  const topicSel=h('select',{class:'wz-sel','aria-label':'Mavzu'},h('option',{value:'',text:'Barcha mavzular'}),...(WZ.topics||[]).map(t=>h('option',{value:t.id,text:t.title_de})));
+  topicSel.value=wzTopic;
+  const chips=h('div',{class:'wz-chips',role:'group','aria-label':'Daraja'},...WZ_LEVELS.map(l=>h('button',{class:'wz-chip'+(wzLevel===l?' on':''),type:'button','aria-pressed':String(wzLevel===l),onclick:()=>{wzLevel=wzLevel===l?'':l;renderWz()}},l)));
+  const list=h('div',{class:'wz-list'});
+  box.append(h('div',{class:'wz-filters card'},q,topicSel,chips));
+  function fill(){
+    list.innerHTML='';
+    let rows=ents.filter(e=>(!wzTopic||e.topic_id===wzTopic)&&(!wzLevel||e.level===wzLevel));
+    if(onlySaved)rows=rows.filter(e=>(WZ.saved||[]).includes(e.id));
+    const ql=wzQ.trim().toLowerCase();
+    if(ql)rows=rows.filter(e=>[e.de_word,e.uz_meaning,e.synonyms_de].some(v=>(v||'').toLowerCase().includes(ql)));
+    if(!ents.length)list.append(h('p',{class:'wz-note',text:'Lug‘atlar tez orada chiqadi.'}));
+    else if(!rows.length)list.append(h('p',{class:'wz-note',text:onlySaved?'Hali saqlangan so‘z yo‘q. Yulduzchani bosib so‘zlarni saqlang.':'Filtrlar bo‘yicha so‘z topilmadi.'}));
+    else{list.append(h('p',{class:'tr',style:'margin:0',text:rows.length+' ta so‘z'}));rows.slice(0,200).forEach(e=>list.append(wzEntryRow(e)))}
+  }
+  q.oninput=()=>{wzQ=q.value;fill()};
+  topicSel.onchange=()=>{wzTopic=topicSel.value;renderWz()};
+  box.append(list);fill();
+  if(!lmsUid())wzNote(box,'Saqlash uchun hisobingizga kiring.');
 }
 function wzTabs(box){
-  const tabs=[['topics','Mavzular','vocab'],['words','Meine Wörter','vocab'],['flash','Lernmodus','flash'],['progress','Fortschritt','stats']];
+  const tabs=[['topics','Mavzular','vocab'],['words','Lug‘atlar','flash'],['saved','Meine Wörter','stats'],['flash','Lernmodus','learn'],['progress','Fortschritt','stats']];
   box.append(h('div',{class:'wz-tabs',role:'tablist'},...tabs.map(([k,t,i])=>h('button',{class:'wz-tab'+(wzTab===k?' on':''),role:'tab','aria-selected':String(wzTab===k),type:'button',onclick:()=>{wzTab=k;renderWz()}},ic(i),t))));
 }
 function renderWz(){
@@ -287,13 +334,14 @@ function renderWz(){
   box.innerHTML='';box.classList.add('wz-page');
   wzHero(box);wzStats(box);wzTabs(box);
   const body=h('div',{class:'wz-body'});box.append(body);
+  if(!WZ.entries&&!WZ.loading){body.append(h('p',{class:'tr',text:'Yuklanmoqda…'}));wzLoad().then(()=>renderWz());return}
   if(wzTab==='topics')wzTopics(body);
-  else if(wzTab==='words')vocabWords(body);
+  else if(wzTab==='words')wzWords(body);
+  else if(wzTab==='saved'){wzTab='saved';wzWords(body)}
   else if(wzTab==='flash')D.flash(curUser(),body);
   else D.stats(curUser(),body);
 }
-D.vocab=(u,box)=>{wzTab=wzTab||'topics';const host=h('div',{class:'wz-host'});box.append(host);
-  const dbc=box;dbc.id=dbc.id||'dbc';renderWz();};
+D.vocab=(u,box)=>{renderWz()};
 
 D.flash=(u,box)=>{
   const src=h('select',{'aria-label':'Source',id:'flsrc'},...[['all','All words'],['fav','Favourites'],['hard','Difficult words'],...fd.cols.map(c=>['c'+c.id,c.name])].map(([v,t])=>h('option',{value:v,text:t})));

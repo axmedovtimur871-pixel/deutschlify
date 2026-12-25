@@ -428,3 +428,31 @@ body.app .wz-stripes{right:-40px;bottom:-60px;width:44%;height:170%}
 @media (max-width:760px){body.app .wz-stripes{width:55%;right:-60px;opacity:.35}}
 /* Mobile: decorative stripes are removed so the title and copy stay readable */
 @media (max-width:760px){body.app .wz-stripes{display:none}}
+
+/* Wortschatz: filters, level chips, entry rows (database-backed) */
+body.app .wz-note{margin:0;color:var(--muted);font-size:14px}
+body.app .wz-sub{margin:6px 0 0;font-size:18px;color:var(--ink)}
+body.app .wz-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;padding:14px;align-items:center}
+body.app .wz-filters .wz-chips{grid-column:1 / -1}
+body.app .wz-sel{min-height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:10px 12px;font:inherit}
+body.app .wz-chips{display:flex;flex-wrap:wrap;gap:8px}
+body.app .wz-chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font:inherit;font-weight:600;cursor:pointer}
+body.app .wz-chip.on{background:#0B1E3D;color:#fff;border-color:#0B1E3D}
+body.app .wz-chip:focus-visible,body.app .wz-sel:focus-visible,body.app .wz-search:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+body.app .wz-list{display:grid;gap:8px}
+body.app .wz-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;box-shadow:var(--sh-1)}
+body.app .wz-row summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;cursor:pointer}
+body.app .wz-row summary::-webkit-details-marker{display:none}
+body.app .wz-w{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.app .wz-uz{color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.app .wz-lvl{padding:3px 10px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);font-size:12px;font-weight:700}
+body.app .wz-row-b{display:grid;gap:8px;padding:0 0 14px 34px;color:var(--ink-2);font-size:15px;line-height:1.5}
+body.app .wz-row-b p{margin:0}
+body.app .wz-ex small{color:var(--muted)}
+body.app .wz-row .star{background:none;border:0;font-size:20px;color:var(--muted);cursor:pointer;padding:0 4px}
+body.app .wz-row .star.on{color:#D72631}
+@media (max-width:760px){body.app .wz-filters{grid-template-columns:minmax(0,1fr)}body.app .wz-row summary{grid-template-columns:auto minmax(0,1fr) auto}body.app .wz-uz{display:none}body.app .wz-row-b{padding-left:0}}
+/* five tabs fit one row on desktop and tablet; two rows on phones */
+body.app .wz-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){body.app .wz-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){body.app .wz-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
