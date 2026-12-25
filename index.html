@@ -2687,6 +2687,11 @@ body.app #side .sb-head{height:auto;min-height:0;align-items:flex-start;padding-
 /* Mobile header brand: official artwork in place of the old compass mark */
 .ab-brand .logo,.ab-brand .logo-img{background-image:url(assets/brand/dk-logo-full.png)!important;background-size:contain;background-repeat:no-repeat;background-position:left center;width:112px!important;height:48px!important;display:block}
 :root[data-theme="dark"] .ab-brand .logo,:root[data-theme="dark"] .ab-brand .logo-img{background-image:url(assets/brand/dk-logo-white.png)!important}
+/* Footers: the official logo replaces the old wordmark (colour version on light, white on dark) */
+.ft3-logo b,.lbrand.static b{display:none}
+.ft3-logo .logo-img,.lbrand.static .logo-img{background:url(assets/brand/dk-logo-full.png) left center/contain no-repeat;display:block;width:150px;height:63px}
+:root[data-theme="dark"] .ft3-logo .logo-img,:root[data-theme="dark"] .lbrand.static .logo-img,body.landing:not([data-theme="light"]) .lbrand.static .logo-img{background-image:url(assets/brand/dk-logo-white.png)}
+:root[data-theme="light"] .ft3-logo .logo-img,:root[data-theme="light"] body.landing .lbrand.static .logo-img{background-image:url(assets/brand/dk-logo-full.png)}
 
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
