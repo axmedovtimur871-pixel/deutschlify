@@ -1,0 +1,28 @@
+/* Deutsch Kompass v2.0 — Design-Tokens (Phase 2).
+   Loaded last, so it overrides the light theme tokens in a.css and sd.css.
+   Dark theme is not changed in this phase. */
+:root[data-theme="light"]{
+  --bg:#F8FAFC; --bg-2:#EEF2F7; --card:#FFFFFF;
+  --ink:#0B1E3D; --ink-2:#1E3352; --muted:#5B6B82;
+  --line:#E2E8F0; --line-2:#CBD5E1;
+  --navy:#0B1E3D; --navy-2:#1E3A5F;
+  --cta:#D72631; --cta-d:#B51F28; --cta-soft:#FDE8EA;
+  --hl:#FFC107; --hl-soft:#FFF4CC;
+  --red:#D72631; --red-soft:#FDE8EA;
+  --gold:#16A34A; --gold-ink:#15803D; --gold-soft:#DCFCE7;
+  --ok:#16A34A; --ok-soft:#DCFCE7; --grn:#15803D;
+  --vio:#7C3AED; --vio-soft:#EDE9FE;
+  --blu:#2563EB; --blue-soft:#DBEAFE;
+  --warn:#F59E0B; --err:#DC2626;
+  --sh-1:0 1px 2px rgba(11,30,61,.05);
+  --sh-2:0 1px 2px rgba(11,30,61,.04),0 10px 28px -14px rgba(11,30,61,.18);
+  --sh-3:0 2px 4px rgba(11,30,61,.05),0 28px 60px -24px rgba(11,30,61,.32);
+  color-scheme:light;
+}
+/* Dashboard local tokens follow the same palette */
+#p-dash{--sd-bg:#F8FAFC;--sd-card:#FFFFFF;--sd-ink:#0B1E3D;--sd-muted:#5B6B82;--sd-line:#E2E8F0;
+  --sd-green:#16A34A;--sd-green-d:#15803D;--sd-green-2:#DCFCE7;--sd-navy:#0B1E3D;--sd-navy-2:#1E3A5F}
+/* Primary CTA is red; navy stays the dominant brand colour */
+body.app .btn.pri,body.app button.pri{background:var(--cta);color:#fff;border-color:var(--cta)}
+body.app .btn.pri:hover,body.app button.pri:hover{background:var(--cta-d);border-color:var(--cta-d)}
+body.app .btn.pri:focus-visible,body.app button.pri:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
