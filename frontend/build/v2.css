@@ -160,3 +160,71 @@ body.app .adb-panel>.adb-in{width:auto;min-width:200px;margin:0 8px 12px 0;displ
 @media (max-width:560px){body.app .adb-panel>.adb-in{display:block;width:100%;margin:0 0 10px}}
 /* Secondary button text follows the theme (navy text was invisible on the dark card) */
 body.app button.b.alt{color:var(--ink)}
+
+/* ===== Student home (reference layout): hero, tiles, course + mock, levels, bottom row ===== */
+body.app #mvp-root{display:grid;gap:18px}
+body.app .mv-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center;
+  background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:24px;padding:36px 40px;min-height:260px}
+body.app .mv-hero h1{color:#fff;font-size:clamp(28px,3.4vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:14px 0 10px;max-width:14ch}
+body.app .mv-lead{color:rgba(255,255,255,.82);margin:0 0 22px;font-size:16px;line-height:1.5;max-width:46ch}
+body.app .mv-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600}
+body.app .mv-actions{display:flex;flex-wrap:wrap;gap:10px}
+body.app .mv-cta{background:var(--cta);color:#fff;border-color:var(--cta)}
+body.app .mv-cta:hover{background:var(--cta-d);border-color:var(--cta-d)}
+body.app .mv-cta.sm{min-height:40px;padding:8px 14px;font-size:14px}
+body.app .mv-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+body.app .mv-hero .mv-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+body.app .mv-hero-art{position:relative;min-height:200px}
+body.app .mv-flag{position:absolute;right:0;top:18%;width:78%;height:14px;border-radius:999px;background:#FFC107;transform:rotate(-8deg);box-shadow:0 -22px 0 #D72631,0 22px 0 #0B1E3D}
+body.app .mv-flag-2{position:absolute;right:8%;bottom:6%;width:46%;height:86px;border-radius:50%;border:2px solid rgba(255,193,7,.45)}
+body.app .mv-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body.app .mv-tile{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh-1)}
+body.app .mv-tile b{display:block;color:var(--ink);font-size:15px}
+body.app .mv-tile small{color:var(--muted);font-size:13px}
+body.app .mv-tile-ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--cta-soft);color:var(--cta);display:grid;place-items:center;font-weight:800}
+body.app .mv-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+body.app .mv-col{display:grid;gap:18px;align-content:start}
+body.app .mv-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh-2);display:grid;gap:12px;align-content:start}
+body.app .mv-card-h h3{margin:0;color:var(--ink);font-size:18px;font-weight:700}
+body.app .mv-course{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+body.app .mv-lvl{width:56px;height:56px;border-radius:16px;background:var(--cta);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+body.app .mv-course-t{flex:1 1 200px;min-width:0}
+body.app .mv-course-t b{display:block;color:var(--ink);font-size:16px}
+body.app .mv-course-t small,body.app .mv-foot{color:var(--muted);font-size:13px}
+body.app .mv-bar{height:10px;border-radius:999px;background:var(--bg-2);overflow:hidden}
+body.app .mv-bar i{display:block;height:100%;background:var(--gold);border-radius:999px}
+body.app .mv-foot{display:flex;justify-content:space-between;gap:8px}
+body.app .mv-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+body.app .mv-level{display:grid;gap:4px;justify-items:start;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+body.app .mv-level b{font-size:18px}
+body.app .mv-level small{color:var(--muted);font-size:12px}
+body.app .mv-level.on{border-color:var(--cta);background:var(--cta-soft)}
+body.app .mv-level:disabled{cursor:not-allowed;opacity:.75}
+body.app .mv-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body.app .mv-next{display:grid;gap:6px;justify-items:start}
+body.app .mv-next b{color:var(--ink);font-size:16px}
+body.app .mv-next small{color:var(--muted);font-size:13px}
+body.app .mv-prem{background:linear-gradient(160deg,var(--card) 0%,var(--bg-2) 100%)}
+@media (max-width:1100px){body.app .mv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}body.app .mv-body{grid-template-columns:minmax(0,1fr)}body.app .mv-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}body.app .mv-levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){body.app .mv-hero{grid-template-columns:minmax(0,1fr);padding:26px 22px;min-height:0}body.app .mv-hero-art{display:none}body.app .mv-bottom{grid-template-columns:minmax(0,1fr)}body.app .mv-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){body.app .mv-tiles{grid-template-columns:minmax(0,1fr)}}
+
+/* Reference: dark navy sidebar, white items, red active item */
+body.app #side{background:var(--navy);border-right:0;color:#fff}
+:root[data-theme="dark"] body.app #side{background:#06122A;border-right:1px solid #132B52}
+body.app #side .brand b{color:#fff}
+body.app #side .brand i{color:#FFC107}
+body.app #side .sb-i{color:rgba(255,255,255,.82)}
+body.app #side .sb-i svg,body.app #side .sb-i .ic{color:currentColor}
+body.app #side .sb-i:hover{color:#fff;background:rgba(255,255,255,.07)}
+body.app #side .sb-i.on,body.app #side .sb-i[aria-current="page"]{background:var(--cta);color:#fff}
+body.app #side .sb-label{color:rgba(255,255,255,.55)}
+body.app #side .sb-user b{color:#fff}
+body.app #side .sb-user small{color:rgba(255,255,255,.6)}
+body.app #side .sb-foot{border-top:1px solid rgba(255,255,255,.12)}
+body.app #side .sb-foot .b:not(:last-child){background:var(--cta);color:#fff;border-color:var(--cta)}
+body.app #side .sb-foot .b:last-child{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+/* Hero headline: two lines like the reference */
+body.app .mv-hero h1{max-width:20ch}
+/* Logo on the navy sidebar: white mark, as in the reference */
+body.app #side .brand svg,body.app #side .brand img{filter:brightness(0) invert(1)}
