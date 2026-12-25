@@ -2450,6 +2450,10 @@ body.app .wb-cta:hover{background:var(--cta-d)}
 #sd-root>.lms-err:only-child::before,#lt-root>.lms-err:only-child::before{
   background:var(--navy) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M8%2011V7a4%204%200%200%201%208%200v4%22/%3E%3C/svg%3E") center/28px 28px no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 
+/* Disabled actions read as disabled (flat, muted), not as washed-out primary (pricing "Tez orada") */
+body.landing .lbtn.solid:disabled,body.landing .lbtn:disabled{background:var(--line-2);color:var(--muted);border-color:var(--line-2);box-shadow:none;cursor:not-allowed;opacity:1}
+:root[data-theme="light"] body.landing .lbtn.solid:disabled{background:#E2E8F0;color:#5B6B82}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
