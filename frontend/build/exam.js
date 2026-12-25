@@ -51,6 +51,9 @@ function examOpen(code,skill){openPage('p-exam');vExam(code,skill||null)}
 function examCatalog(){return EXAM_LEVELS.filter(l=>EXAM_AVAILABLE(l.code))}
 
 /* Mock Test home: Full Mock first, then the four single skills, for every test in the catalog. */
+/* MVP: Speaking and AI-feedback sections stay hidden in the mock hub (decision: Speaking/AI Lehrer off in MVP). */
+const mockSkillHidden=id=>!!window.MVP_ONLY&&id==='sprechen';
+const mockSkillDesc=s=>!!window.MVP_ONLY&&s.id==='schreiben'?'Kurze Texte schreiben.':s.desc;
 function vMockHub(){
   const hub=document.getElementById('ex-hub');if(!hub)return;
   hub.innerHTML='';
@@ -62,14 +65,15 @@ function vMockHub(){
       h('h2',{text:t.title}),
       h('p',{class:'tr',text:'Alle vier Fertigkeiten in einer Simulation, in Reihenfolge.'}),
       h('button',{class:'b',text:'Full Mock starten',onclick:()=>examPick(null,t.code)})),
-    h('div',{class:'mk-grid'},...EXAM_SKILLS.map(s=>h('article',{class:'mk-card mk-'+s.id},
+    h('div',{class:'mk-grid'},...EXAM_SKILLS.filter(s=>!mockSkillHidden(s.id)).map(s=>h('article',{class:'mk-card mk-'+s.id},
       h('h3',{text:s.name}),
-      h('p',{text:s.desc}),
+      h('p',{text:mockSkillDesc(s)}),
       h('button',{class:'b alt',text:'Einzeltraining',onclick:()=>examPick(s.id,t.code)}))))));
 }
 
 /* Starts a test directly (no level step). Full Mock when skill is null, otherwise one skill. */
 function examPick(skill,code){
+  if(window.MVP_ONLY&&skill==='sprechen')return; // hidden in MVP
   openPage('p-exam');
   const t=code?examLevel(code):examCatalog()[0];
   if(!t||!EXAM_AVAILABLE(t.code)){

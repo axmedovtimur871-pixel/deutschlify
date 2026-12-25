@@ -7,6 +7,7 @@ const MORE=[['assess','Shaxsiy xarita'],['flash','Flashcards'],['translate','Tra
 const BAR=[['home','Home'],['teacher','Lehrer'],['speak','Sprecher'],['mock','Mock Test'],['profile','Profile']];
 /* MVP 1.0: only three modules plus home and profile are shown in navigation. Other code is kept, just not listed. */
 const MVP_ONLY=true;
+window.MVP_ONLY=MVP_ONLY; // shared flag for other modules (e.g. exam.js hides Speaking in MVP)
 const MVP_NAV=[['home','Bosh sahifa','home'],['lessons','Deutsch lernen','learn'],['vocab','Wortschatz','vocab'],['stats','Mening progressim','stats'],['profile','Profil','profile']];
 const MVP_BAR=[['home','Bosh sahifa'],['lessons','Lernen'],['vocab','So‘zlar'],['stats','Progress'],['profile','Profil']];
 const TITLE={workbook:'Arbeitsbuch',mvp:'Bosh sahifa',admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
@@ -112,10 +113,14 @@ window.shellRender=function(){
   }
   if(u&&(u.role==='teacher'||u.role==='admin'||u.role==='super_admin')){sn.append(item('teach','Dars paneli','teacher'))}
   if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(h('div',{class:'sb-label',text:'Verwaltung'}),item('admin','Dashboard','home'),item('groups','Gruppen','teacher'),item('admin','Benutzer','profile'),item('admlive','Live-Planung','mic'),h('div',{class:'sb-label',text:'Weitere'}),item('ladmin','Lesson management','admin'),item('pladmin','Placement exams','admin'),item('mockadm','Mock Test (telc)','admin'),item('payadmin','Payments & subscriptions','admin'))}
+  // Premium promo card (reference). Visual only: the action is disabled until Premium opens.
+  sn.append(h('div',{class:'sb-prem','aria-hidden':'false'},h('span',{class:'sb-prem-ic','aria-hidden':'true'},ic('crown')),h('b',{text:'Premium'}),h('p',{text:'Barcha kurslar va qo‘shimcha imkoniyatlar'}),(function(){const b=h('button',{class:'b sb-prem-b',text:'Tez orada'});b.disabled=true;return b})()));
   const sf=$('sb-foot');sf.innerHTML='';
   if(u)sf.append(h('button',{class:'sb-user','data-go':'profile','aria-label':'Profile'},avatarEl(p,38),h('div',{},h('b',{text:(p.first+' '+p.last).trim()||u.name}),h('small',{text:u.email}))),h('button',{class:'sb-i','data-go':'logout'},ic('logout'),h('span',{text:'Sign out'})));
   else sf.append(h('div',{class:'sb-auth'},h('button',{class:'b','data-go':'register',text:'Register'}),h('button',{class:'b alt','data-go':'login',text:'Login'})));
-  const ar=$('ab-right');ar.innerHTML='';ar.append(langBtn(),themeBtn());
+  const ar=$('ab-right');ar.innerHTML='';
+  if(u)ar.append(h('div',{class:'ab-vsearch','aria-hidden':'true'},ic('search'),h('span',{class:'ab-vs-t',text:'Dars, mavzu yoki lug‘at qidirish…'})),h('span',{class:'ab-vbell','aria-hidden':'true'},ic('bell')));
+  ar.append(langBtn(),themeBtn());
   if(u)ar.append(h('button',{class:'iconb','data-go':'profile','aria-label':'Profile',style:'border-radius:50%'},avatarEl(p,34)));
   else ar.append(h('button',{class:'b ab-login','data-go':'login',text:'Login'}));
   const bar=$('bar');bar.innerHTML='';bar.append(...(MVP_ONLY?MVP_BAR:BAR).map(([k,l])=>h('button',{'data-go':k,'data-k':k},ic(k),l)));
