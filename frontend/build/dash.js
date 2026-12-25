@@ -198,12 +198,12 @@ D.overview=(u,box)=>{
   box.append(h('h3',{class:'sect sm',text:'Your progress'}),h('div',{class:'tiles'},tl(p.level,'Current level'),tl(S.total,'Saved words'),tl(lessonsDone(),'Completed lessons'),tl(answers,'Exercises today')));
 };
 
-D.vocab=(u,box)=>{
+function vocabWords(box){
   const q=h('input',{type:'text','aria-label':'Search',placeholder:'Search by word or translation…',autocomplete:'off'});
   const st=h('select',{'aria-label':'Status'},...[['all','All statuses'],['new','New'],['learning','Learning'],['learned','Learned'],['difficult','Difficult'],['fav','Favourites']].map(([v,t])=>h('option',{value:v,text:t})));
   const cat=h('select',{'aria-label':'Collection'},h('option',{value:'',text:'All collections'}),...fd.cols.map(c=>h('option',{value:c.id,text:c.name})));
   const list=h('div'),weakN=toCards().filter(x=>isWeak(x.k)).length;
-  box.append(h('h3',{text:'My Vocabulary'}),h('div',{class:'card'},q,h('div',{class:'row'},st,cat),
+  box.append(h('div',{class:'card wz-filter'},q,h('div',{class:'row'},st,cat),
     h('div',{class:'row'},h('button',{class:'b',text:'Add words',onclick:()=>nav('collections')}),h('button',{class:'b alt',text:'Collections',onclick:()=>nav('collections')}),weakN?h('button',{class:'b alt',text:'Review difficult words ('+weakN+')',onclick:weakSession}):null)),list);
   function fill(){
     list.innerHTML='';const all=toCards();
@@ -227,6 +227,73 @@ D.vocab=(u,box)=>{
   }
   q.oninput=fill;st.onchange=fill;cat.onchange=fill;fill();
 };
+
+/* Wortschatz page (reference layout): hero, four real stats, tabs, topic cards.
+   Everything comes from the learner's own collections (fd.cols) and card status; nothing is invented. */
+let wzTab='topics';
+const wzCount=()=>{const cs=toCards();return {cols:fd.cols.length,words:cs.length,learned:cs.filter(x=>x.k.mk==='learned').length}};
+function wzStats(box){
+  const n=wzCount(),pct=n.words?Math.round(n.learned/n.words*100):0;
+  const card=(icon,big,label,tone)=>h('div',{class:'wz-stat tone-'+tone},h('span',{class:'wz-stat-ic','aria-hidden':'true'},ic(icon)),h('div',{},h('b',{text:big}),h('small',{text:label})));
+  box.append(h('div',{class:'wz-stats'},
+    card('vocab',String(n.cols),'Mavzu (to‘plam)','red'),
+    card('flash',String(n.words),'Lug‘at va iboralar','violet'),
+    card('stats',String(n.learned),'O‘zlashtirilgan so‘z','amber'),
+    card('stats',pct+' %','O‘zlashtirish darajasi','green')));
+}
+function wzHero(box){
+  const more=h('p',{class:'wz-hint',hidden:''},'Mavzu tanlang, so‘zlarni qo‘shing, so‘ng kartochkalar va mashqlar bilan takrorlang. Natijalaringiz shu qurilmada saqlanadi.');
+  const how=h('button',{class:'b alt wz-ghost',type:'button',onclick:()=>{more.hidden=!more.hidden}},ic('play'),'Qanday ishlaydi?');
+  box.append(h('section',{class:'wz-hero'},
+    h('div',{class:'wz-hero-t'},
+      h('span',{class:'wz-pill',text:'Deutsch Kompass'}),
+      h('h1',{},'Mein ',h('span',{class:'wz-accent',text:'Wortschatz'})),
+      h('p',{class:'wz-lead',text:'Mavzular bo‘yicha nemischa lug‘atlarni o‘rganing, ma’nosini anglang va amalda qo‘llang.'}),
+      h('div',{class:'wz-actions'},
+        h('button',{class:'b wz-cta',type:'button',onclick:()=>{wzTab='topics';renderWz()}},'Mavzularni ko‘rish →'),
+        how),
+      more),
+    h('span',{class:'wz-stripes','aria-hidden':'true'})));
+}
+function wzTopicCard(c){
+  const total=c.cards.length,learned=c.cards.filter(k=>k.mk==='learned').length,pct=total?Math.round(learned/total*100):0;
+  return h('button',{class:'wz-topic',type:'button',onclick:()=>vCol(c.id)},
+    h('span',{class:'wz-topic-ic','aria-hidden':'true'},ic('vocab')),
+    h('div',{class:'wz-topic-t'},h('b',{text:c.name}),h('small',{text:total+' ta lug‘at · '+learned+' ta o‘zlashtirilgan'})),
+    h('div',{class:'wz-bar'},h('i',{style:'width:'+pct+'%'})),
+    h('span',{class:'wz-chev','aria-hidden':'true',text:'›'}));
+}
+function wzTopics(box){
+  const q=h('input',{type:'search',class:'wz-search','aria-label':'Mavzu ichidan qidirish',placeholder:'Mavzu ichidan qidirish…',autocomplete:'off'});
+  const grid=h('div',{class:'wz-grid'});
+  function fill(){
+    grid.innerHTML='';const ql=q.value.trim().toLowerCase();
+    const cols=fd.cols.filter(c=>!ql||String(c.name||'').toLowerCase().includes(ql));
+    if(!fd.cols.length){grid.append(h('div',{class:'wz-empty card'},h('h3',{text:'Hali mavzu yo‘q'}),h('p',{class:'tr',text:'Birinchi to‘plamni yarating, so‘ng unga lug‘atlarni qo‘shing.'}),h('button',{class:'b wz-cta',type:'button',onclick:()=>nav('collections')},'+ Yangi to‘plam')));return}
+    if(!cols.length){grid.append(h('p',{class:'tr',text:'Qidiruv bo‘yicha mavzu topilmadi.'}));return}
+    cols.forEach(c=>grid.append(wzTopicCard(c)));
+  }
+  q.oninput=fill;
+  box.append(h('div',{class:'wz-sec-h'},h('div',{},h('h2',{text:'Mavzular bo‘yicha lug‘atlar'}),h('p',{class:'tr',text:'Mavzuni tanlang va yangi so‘zlarni o‘rganing.'})),q));
+  box.append(grid);fill();
+}
+function wzTabs(box){
+  const tabs=[['topics','Mavzular','vocab'],['words','Meine Wörter','vocab'],['flash','Lernmodus','flash'],['progress','Fortschritt','stats']];
+  box.append(h('div',{class:'wz-tabs',role:'tablist'},...tabs.map(([k,t,i])=>h('button',{class:'wz-tab'+(wzTab===k?' on':''),role:'tab','aria-selected':String(wzTab===k),type:'button',onclick:()=>{wzTab=k;renderWz()}},ic(i),t))));
+}
+function renderWz(){
+  const box=$('dbc');if(!box)return;
+  const bar=document.querySelector('#appbar h2');if(bar)bar.textContent='Wortschatz';
+  box.innerHTML='';box.classList.add('wz-page');
+  wzHero(box);wzStats(box);wzTabs(box);
+  const body=h('div',{class:'wz-body'});box.append(body);
+  if(wzTab==='topics')wzTopics(body);
+  else if(wzTab==='words')vocabWords(body);
+  else if(wzTab==='flash')D.flash(curUser(),body);
+  else D.stats(curUser(),body);
+}
+D.vocab=(u,box)=>{wzTab=wzTab||'topics';const host=h('div',{class:'wz-host'});box.append(host);
+  const dbc=box;dbc.id=dbc.id||'dbc';renderWz();};
 
 D.flash=(u,box)=>{
   const src=h('select',{'aria-label':'Source',id:'flsrc'},...[['all','All words'],['fav','Favourites'],['hard','Difficult words'],...fd.cols.map(c=>['c'+c.id,c.name])].map(([v,t])=>h('option',{value:v,text:t})));

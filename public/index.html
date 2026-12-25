@@ -2693,6 +2693,82 @@ body.app #side .sb-head{height:auto;min-height:0;align-items:flex-start;padding-
 :root[data-theme="dark"] .ft3-logo .logo-img,:root[data-theme="dark"] .lbrand.static .logo-img,body.landing:not([data-theme="light"]) .lbrand.static .logo-img{background-image:url(assets/brand/dk-logo-white.png)}
 :root[data-theme="light"] .ft3-logo .logo-img,:root[data-theme="light"] body.landing .lbrand.static .logo-img{background-image:url(assets/brand/dk-logo-full.png)}
 
+/* ===== Wortschatz page (reference layout) ===== */
+body.app #dbc.wz-page{display:grid;gap:18px}
+body.app .wz-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0B1E3D 0%,#13305A 100%);color:#fff;border-radius:24px;padding:34px 38px;min-height:220px;display:flex;align-items:center}
+body.app .wz-hero-t{position:relative;z-index:1;max-width:560px;display:grid;gap:10px;justify-items:start}
+body.app .wz-hero h1{color:#fff;font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:6px 0 0}
+body.app .wz-accent{color:#D72631}
+body.app .wz-pill{display:inline-flex;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600}
+body.app .wz-lead{margin:0;color:rgba(255,255,255,.82);font-size:16px;line-height:1.5;max-width:52ch}
+body.app .wz-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+body.app .wz-cta{background:#D72631;color:#fff;border-color:#D72631}
+body.app .wz-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+body.app .wz-hero .wz-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+body.app .wz-hint{margin:4px 0 0;color:rgba(255,255,255,.8);font-size:14px;max-width:56ch}
+/* red and yellow stripes on the right (reference) */
+body.app .wz-stripes{position:absolute;right:-60px;bottom:-40px;width:58%;height:150%;pointer-events:none;
+  background:linear-gradient(-22deg,transparent 0 46%,#D72631 46% 58%,#FFC107 58% 72%,transparent 72%);transform:skewY(-12deg);opacity:.95}
+body.app .wz-hero[hidden]{display:none}
+/* four real stats */
+body.app .wz-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body.app .wz-stat{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh-1)}
+body.app .wz-stat b{display:block;font-size:24px;color:var(--ink);line-height:1.1}
+body.app .wz-stat small{color:var(--muted);font-size:13px}
+body.app .wz-stat-ic{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center}
+body.app .wz-stat-ic .ic{width:22px;height:22px;display:grid}
+body.app .wz-stat-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.app .wz-stat.tone-red .wz-stat-ic{background:#FDE8EA;color:#D72631}
+body.app .wz-stat.tone-violet .wz-stat-ic{background:#EDE9FE;color:#7C3AED}
+body.app .wz-stat.tone-amber .wz-stat-ic{background:#FFF4CC;color:#B45309}
+body.app .wz-stat.tone-green .wz-stat-ic{background:#DCFCE7;color:#15803D}
+:root[data-theme="dark"] body.app .wz-stat.tone-red .wz-stat-ic{background:rgba(255,107,112,.16);color:#FF6B70}
+:root[data-theme="dark"] body.app .wz-stat.tone-violet .wz-stat-ic{background:rgba(167,139,250,.18);color:#C4B5FD}
+:root[data-theme="dark"] body.app .wz-stat.tone-amber .wz-stat-ic{background:rgba(255,193,7,.16);color:#FFC107}
+:root[data-theme="dark"] body.app .wz-stat.tone-green .wz-stat-ic{background:rgba(74,222,128,.16);color:#4ADE80}
+/* tabs */
+body.app .wz-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--sh-1)}
+body.app .wz-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:12px;background:transparent;color:var(--ink-2);font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:0 10px}
+body.app .wz-tab .ic{width:18px;height:18px;display:grid}
+body.app .wz-tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.app .wz-tab.on{background:#D72631;color:#fff}
+body.app .wz-tab:not(.on):hover{background:var(--bg-2)}
+body.app .wz-tab:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+/* section header + search */
+body.app .wz-body{display:grid;gap:14px}
+body.app .wz-sec-h{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+body.app .wz-sec-h h2{margin:0;font-size:24px}
+body.app .wz-sec-h p{margin:4px 0 0}
+body.app .wz-search{min-width:260px;flex:0 1 320px}
+/* topic cards: three columns */
+body.app .wz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body.app .wz-topic{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px 14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh-1);cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
+body.app .wz-topic:hover{border-color:var(--navy);box-shadow:var(--sh-2)}
+body.app .wz-topic-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#FDE8EA;color:#D72631}
+body.app .wz-topic-ic .ic{width:24px;height:24px;display:grid}
+body.app .wz-topic-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.app .wz-topic:nth-child(3n+2) .wz-topic-ic{background:#EDE9FE;color:#7C3AED}
+body.app .wz-topic:nth-child(3n) .wz-topic-ic{background:#FFF4CC;color:#B45309}
+:root[data-theme="dark"] body.app .wz-topic:nth-child(3n+1) .wz-topic-ic{background:rgba(255,107,112,.16);color:#FF6B70}
+:root[data-theme="dark"] body.app .wz-topic:nth-child(3n+2) .wz-topic-ic{background:rgba(167,139,250,.18);color:#C4B5FD}
+:root[data-theme="dark"] body.app .wz-topic:nth-child(3n) .wz-topic-ic{background:rgba(255,193,7,.16);color:#FFC107}
+body.app .wz-topic-t{min-width:0;display:grid;gap:4px}
+body.app .wz-topic-t b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.app .wz-topic-t small{color:var(--muted);font-size:13px}
+body.app .wz-bar{grid-column:1 / -1;height:8px;border-radius:999px;background:var(--bg-2);overflow:hidden}
+body.app .wz-bar i{display:block;height:100%;background:var(--gold);border-radius:999px}
+body.app .wz-chev{font-size:22px;color:var(--muted)}
+body.app .wz-empty{grid-column:1 / -1;display:grid;gap:10px;justify-items:start;padding:24px}
+/* responsive */
+@media (max-width:1100px){body.app .wz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}body.app .wz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){body.app .wz-hero{padding:24px 22px;min-height:0}body.app .wz-stripes{width:70%;opacity:.5}body.app .wz-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}body.app .wz-search{min-width:0;flex:1 1 100%}body.app .wz-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){body.app .wz-stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}body.app .wz-stat{padding:14px;gap:10px}body.app .wz-stat b{font-size:20px}body.app .wz-stat-ic{flex-basis:40px;height:40px}}
+/* Stripes sit on the right side only, clear of the text (reference: decorative band) */
+body.app .wz-stripes{right:-40px;bottom:-60px;width:44%;height:170%}
+@media (max-width:760px){body.app .wz-stripes{width:55%;right:-60px;opacity:.35}}
+/* Mobile: decorative stripes are removed so the title and copy stay readable */
+@media (max-width:760px){body.app .wz-stripes{display:none}}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -11812,12 +11888,12 @@ D.overview=(u,box)=>{
   box.append(h('h3',{class:'sect sm',text:'Your progress'}),h('div',{class:'tiles'},tl(p.level,'Current level'),tl(S.total,'Saved words'),tl(lessonsDone(),'Completed lessons'),tl(answers,'Exercises today')));
 };
 
-D.vocab=(u,box)=>{
+function vocabWords(box){
   const q=h('input',{type:'text','aria-label':'Search',placeholder:'Search by word or translation…',autocomplete:'off'});
   const st=h('select',{'aria-label':'Status'},...[['all','All statuses'],['new','New'],['learning','Learning'],['learned','Learned'],['difficult','Difficult'],['fav','Favourites']].map(([v,t])=>h('option',{value:v,text:t})));
   const cat=h('select',{'aria-label':'Collection'},h('option',{value:'',text:'All collections'}),...fd.cols.map(c=>h('option',{value:c.id,text:c.name})));
   const list=h('div'),weakN=toCards().filter(x=>isWeak(x.k)).length;
-  box.append(h('h3',{text:'My Vocabulary'}),h('div',{class:'card'},q,h('div',{class:'row'},st,cat),
+  box.append(h('div',{class:'card wz-filter'},q,h('div',{class:'row'},st,cat),
     h('div',{class:'row'},h('button',{class:'b',text:'Add words',onclick:()=>nav('collections')}),h('button',{class:'b alt',text:'Collections',onclick:()=>nav('collections')}),weakN?h('button',{class:'b alt',text:'Review difficult words ('+weakN+')',onclick:weakSession}):null)),list);
   function fill(){
     list.innerHTML='';const all=toCards();
@@ -11841,6 +11917,73 @@ D.vocab=(u,box)=>{
   }
   q.oninput=fill;st.onchange=fill;cat.onchange=fill;fill();
 };
+
+/* Wortschatz page (reference layout): hero, four real stats, tabs, topic cards.
+   Everything comes from the learner's own collections (fd.cols) and card status; nothing is invented. */
+let wzTab='topics';
+const wzCount=()=>{const cs=toCards();return {cols:fd.cols.length,words:cs.length,learned:cs.filter(x=>x.k.mk==='learned').length}};
+function wzStats(box){
+  const n=wzCount(),pct=n.words?Math.round(n.learned/n.words*100):0;
+  const card=(icon,big,label,tone)=>h('div',{class:'wz-stat tone-'+tone},h('span',{class:'wz-stat-ic','aria-hidden':'true'},ic(icon)),h('div',{},h('b',{text:big}),h('small',{text:label})));
+  box.append(h('div',{class:'wz-stats'},
+    card('vocab',String(n.cols),'Mavzu (to‘plam)','red'),
+    card('flash',String(n.words),'Lug‘at va iboralar','violet'),
+    card('stats',String(n.learned),'O‘zlashtirilgan so‘z','amber'),
+    card('stats',pct+' %','O‘zlashtirish darajasi','green')));
+}
+function wzHero(box){
+  const more=h('p',{class:'wz-hint',hidden:''},'Mavzu tanlang, so‘zlarni qo‘shing, so‘ng kartochkalar va mashqlar bilan takrorlang. Natijalaringiz shu qurilmada saqlanadi.');
+  const how=h('button',{class:'b alt wz-ghost',type:'button',onclick:()=>{more.hidden=!more.hidden}},ic('play'),'Qanday ishlaydi?');
+  box.append(h('section',{class:'wz-hero'},
+    h('div',{class:'wz-hero-t'},
+      h('span',{class:'wz-pill',text:'Deutsch Kompass'}),
+      h('h1',{},'Mein ',h('span',{class:'wz-accent',text:'Wortschatz'})),
+      h('p',{class:'wz-lead',text:'Mavzular bo‘yicha nemischa lug‘atlarni o‘rganing, ma’nosini anglang va amalda qo‘llang.'}),
+      h('div',{class:'wz-actions'},
+        h('button',{class:'b wz-cta',type:'button',onclick:()=>{wzTab='topics';renderWz()}},'Mavzularni ko‘rish →'),
+        how),
+      more),
+    h('span',{class:'wz-stripes','aria-hidden':'true'})));
+}
+function wzTopicCard(c){
+  const total=c.cards.length,learned=c.cards.filter(k=>k.mk==='learned').length,pct=total?Math.round(learned/total*100):0;
+  return h('button',{class:'wz-topic',type:'button',onclick:()=>vCol(c.id)},
+    h('span',{class:'wz-topic-ic','aria-hidden':'true'},ic('vocab')),
+    h('div',{class:'wz-topic-t'},h('b',{text:c.name}),h('small',{text:total+' ta lug‘at · '+learned+' ta o‘zlashtirilgan'})),
+    h('div',{class:'wz-bar'},h('i',{style:'width:'+pct+'%'})),
+    h('span',{class:'wz-chev','aria-hidden':'true',text:'›'}));
+}
+function wzTopics(box){
+  const q=h('input',{type:'search',class:'wz-search','aria-label':'Mavzu ichidan qidirish',placeholder:'Mavzu ichidan qidirish…',autocomplete:'off'});
+  const grid=h('div',{class:'wz-grid'});
+  function fill(){
+    grid.innerHTML='';const ql=q.value.trim().toLowerCase();
+    const cols=fd.cols.filter(c=>!ql||String(c.name||'').toLowerCase().includes(ql));
+    if(!fd.cols.length){grid.append(h('div',{class:'wz-empty card'},h('h3',{text:'Hali mavzu yo‘q'}),h('p',{class:'tr',text:'Birinchi to‘plamni yarating, so‘ng unga lug‘atlarni qo‘shing.'}),h('button',{class:'b wz-cta',type:'button',onclick:()=>nav('collections')},'+ Yangi to‘plam')));return}
+    if(!cols.length){grid.append(h('p',{class:'tr',text:'Qidiruv bo‘yicha mavzu topilmadi.'}));return}
+    cols.forEach(c=>grid.append(wzTopicCard(c)));
+  }
+  q.oninput=fill;
+  box.append(h('div',{class:'wz-sec-h'},h('div',{},h('h2',{text:'Mavzular bo‘yicha lug‘atlar'}),h('p',{class:'tr',text:'Mavzuni tanlang va yangi so‘zlarni o‘rganing.'})),q));
+  box.append(grid);fill();
+}
+function wzTabs(box){
+  const tabs=[['topics','Mavzular','vocab'],['words','Meine Wörter','vocab'],['flash','Lernmodus','flash'],['progress','Fortschritt','stats']];
+  box.append(h('div',{class:'wz-tabs',role:'tablist'},...tabs.map(([k,t,i])=>h('button',{class:'wz-tab'+(wzTab===k?' on':''),role:'tab','aria-selected':String(wzTab===k),type:'button',onclick:()=>{wzTab=k;renderWz()}},ic(i),t))));
+}
+function renderWz(){
+  const box=$('dbc');if(!box)return;
+  const bar=document.querySelector('#appbar h2');if(bar)bar.textContent='Wortschatz';
+  box.innerHTML='';box.classList.add('wz-page');
+  wzHero(box);wzStats(box);wzTabs(box);
+  const body=h('div',{class:'wz-body'});box.append(body);
+  if(wzTab==='topics')wzTopics(body);
+  else if(wzTab==='words')vocabWords(body);
+  else if(wzTab==='flash')D.flash(curUser(),body);
+  else D.stats(curUser(),body);
+}
+D.vocab=(u,box)=>{wzTab=wzTab||'topics';const host=h('div',{class:'wz-host'});box.append(host);
+  const dbc=box;dbc.id=dbc.id||'dbc';renderWz();};
 
 D.flash=(u,box)=>{
   const src=h('select',{'aria-label':'Source',id:'flsrc'},...[['all','All words'],['fav','Favourites'],['hard','Difficult words'],...fd.cols.map(c=>['c'+c.id,c.name])].map(([v,t])=>h('option',{value:v,text:t})));
@@ -12162,7 +12305,7 @@ const MVP_ONLY=true;
 window.MVP_ONLY=MVP_ONLY; // shared flag for other modules (e.g. exam.js hides Speaking in MVP)
 const MVP_NAV=[['home','Bosh sahifa','home'],['lessons','Deutsch lernen','learn'],['vocab','Wortschatz','vocab'],['stats','Mening progressim','stats'],['profile','Profil','profile']];
 const MVP_BAR=[['home','Bosh sahifa'],['lessons','Lernen'],['vocab','So‘zlar'],['stats','Progress'],['profile','Profil']];
-const TITLE={workbook:'Arbeitsbuch',mvp:'Bosh sahifa',admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+const TITLE={vocab:'Wortschatz',workbook:'Arbeitsbuch',mvp:'Bosh sahifa',admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
 const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
 const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
 const PK={'p-mvp':'home','p-admlive':'admlive','p-notif':'mitteilungen','p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
