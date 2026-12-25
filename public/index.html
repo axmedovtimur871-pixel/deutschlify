@@ -2416,6 +2416,11 @@ body.app #side .sb-user small{color:var(--muted)}
 #au button.b.lg,#au .b.lg,body.app .b.lg{background:var(--cta);color:#fff;border-color:var(--cta)}
 #au button.b.lg:hover,#au .b.lg:hover,body.app .b.lg:hover{background:var(--cta-d);border-color:var(--cta-d)}
 body.app #side .sb-foot .b:not(.lg){color:var(--ink);border-color:var(--line-2);background:transparent}
+/* Primary actions red (green is reserved for progress) */
+body.app #topnav .b:not(.ghost):not(.lang){background:var(--cta);color:#fff;border-color:var(--cta)}
+body.app #side .sb-foot .b:not(:last-child){background:var(--cta);color:#fff;border-color:var(--cta)}
+body.app .wb-cta{background:var(--cta);color:#fff;border-color:var(--cta)}
+body.app .wb-cta:hover{background:var(--cta-d)}
 
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
