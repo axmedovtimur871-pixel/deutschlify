@@ -2403,6 +2403,19 @@ body.app #side{background:var(--card);border-color:var(--line)}
 body.app #side{color:var(--ink)}
 body.app #side a,body.app #side button{color:var(--ink-2)}
 body.app #side a:hover,body.app #side button:hover{color:var(--ink)}
+/* Sidebar: readable in both themes; active item red (brief: active page in red) */
+body.app #side .sb-i{color:var(--ink-2)}
+body.app #side .sb-i svg,body.app #side .sb-i .ic{color:currentColor}
+body.app #side .sb-i:hover{color:var(--ink);background:var(--bg-2)}
+body.app #side .sb-i.on,body.app #side .sb-i[aria-current="page"]{background:var(--cta);color:#fff}
+body.app #side .sb-label{color:var(--muted)}
+body.app #side .brand b,body.app #side .sb-user b{color:var(--ink)}
+body.app #side .brand i{color:var(--gold)}
+body.app #side .sb-user small{color:var(--muted)}
+/* Primary submit buttons are red in both themes (login, register) */
+#au button.b.lg,#au .b.lg,body.app .b.lg{background:var(--cta);color:#fff;border-color:var(--cta)}
+#au button.b.lg:hover,#au .b.lg:hover,body.app .b.lg:hover{background:var(--cta-d);border-color:var(--cta-d)}
+body.app #side .sb-foot .b:not(.lg){color:var(--ink);border-color:var(--line-2);background:transparent}
 
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
