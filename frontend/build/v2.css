@@ -319,3 +319,31 @@ body.app .mk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 body.app .mk-grid>article:only-child{grid-column:1 / -1}
 @media (max-width:900px){body.app .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){body.app .mk-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Official Deutsch Kompass logo (provided artwork, transparent background) =====
+   Full colour on light surfaces; white variant (blue parts recoloured, red/yellow kept) on navy/dark.
+   The artwork already contains the wordmark, so the HTML text beside it is hidden. */
+.brand b,.lbrand b{display:none}
+.brand .logo-img,.lbrand .logo-img,.ab-brand .logo-img{background:url(assets/brand/dk-logo-full.png) left center/contain no-repeat;display:block}
+body.app #side .brand .logo-img{background-image:url(assets/brand/dk-logo-white.png);width:206px;height:87px}
+:root[data-theme="dark"] .ab-brand .logo-img,:root[data-theme="dark"] body.app .brand .logo-img{background-image:url(assets/brand/dk-logo-white.png)}
+body.landing .lbrand .logo-img{width:150px;height:63px}
+body.landing:not([data-theme="light"]) .lbrand .logo-img,:root[data-theme="dark"] body.landing .lbrand .logo-img{background-image:url(assets/brand/dk-logo-white.png)}
+:root[data-theme="light"] body.landing .lbrand .logo-img{background-image:url(assets/brand/dk-logo-full.png)}
+body.app .ab-brand .logo-img{width:104px;height:44px}
+/* Landing header logo (the top-level brand in .lnav) */
+.lnav .logo-img{background:url(assets/brand/dk-logo-full.png) left center/contain no-repeat;display:block;width:150px;height:63px}
+body.landing:not([data-theme="light"]) .lnav .logo-img,:root[data-theme="dark"] body.landing .lnav .logo-img{background-image:url(assets/brand/dk-logo-white.png)}
+:root[data-theme="light"] body.landing .lnav .logo-img{background-image:url(assets/brand/dk-logo-full.png)}
+/* Sidebar brand: full artwork with breathing room (not clipped at the top, not touching the first item) */
+body.app #side .brand{height:auto;min-height:0;padding:18px 16px 12px;display:flex;align-items:center;justify-content:flex-start}
+body.app #side .brand .logo-img{width:200px;height:84px}
+body.app #side .sb-nav,body.app #side #sb-nav{margin-top:6px}
+/* Sidebar column: content starts at the top, brand never shrinks (fixes the clipped artwork) */
+body.app #side{justify-content:flex-start}
+body.app #side .brand{flex:0 0 auto}
+/* Sidebar header row grows with the artwork instead of clipping it */
+body.app #side .sb-head{height:auto;min-height:0;align-items:flex-start;padding-top:0}
+/* Mobile header brand: official artwork in place of the old compass mark */
+.ab-brand .logo,.ab-brand .logo-img{background-image:url(assets/brand/dk-logo-full.png)!important;background-size:contain;background-repeat:no-repeat;background-position:left center;width:112px!important;height:48px!important;display:block}
+:root[data-theme="dark"] .ab-brand .logo,:root[data-theme="dark"] .ab-brand .logo-img{background-image:url(assets/brand/dk-logo-white.png)!important}
