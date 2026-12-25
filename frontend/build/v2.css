@@ -84,3 +84,28 @@ body.app .wb-cta:hover{background:var(--cta-d)}
 /* Top-bar sign-in is the primary action: red in both themes */
 .ab-login{background:var(--cta)!important;color:#fff!important;border-color:var(--cta)!important}
 .ab-login:hover{background:var(--cta-d)!important;border-color:var(--cta-d)!important}
+
+/* ---- Shared auth-required state (logged-out empty state) ----
+   Used by the dashboard (#sd-root), teacher (#lt-root) and the admin gate (.authframe).
+   Replaces the bare red error line with a calm, designed empty state. */
+#sd-root>.lms-err:only-child,#lt-root>.lms-err:only-child{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  min-height:320px;margin:24px auto;max-width:520px;padding:40px 28px;text-align:center;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-2);
+  color:var(--ink);font-size:17px;font-weight:600;line-height:1.5}
+#sd-root>.lms-err:only-child::before,#lt-root>.lms-err:only-child::before{
+  content:"";width:56px;height:56px;border-radius:16px;background:var(--navy);
+  -webkit-mask:none;mask:none;display:block;margin-bottom:4px;
+  box-shadow:inset 0 0 0 10px var(--cta)}
+#sd-root>.lms-err:only-child::after,#lt-root>.lms-err:only-child::after{
+  content:"Hisobga kirib, o‘z kurslaringiz va natijalaringizni ko‘ring.";display:block;
+  color:var(--muted);font-size:14px;font-weight:500}
+:root[data-theme="dark"] #sd-root>.lms-err:only-child::before,:root[data-theme="dark"] #lt-root>.lms-err:only-child::before{background:var(--line-2)}
+/* Admin gate: same card language, red primary action */
+#adm .card .authframe.big{margin-top:16px}
+#adm .card .authframe .ab.pri{background:var(--cta);color:#fff;border-color:var(--cta)}
+#adm .card .authframe .ab.pri:hover{background:var(--cta-d)}
+
+/* Lock icon (Lucide-style) on the logged-out empty state */
+#sd-root>.lms-err:only-child::before,#lt-root>.lms-err:only-child::before{
+  background:var(--navy) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M8%2011V7a4%204%200%200%201%208%200v4%22/%3E%3C/svg%3E") center/28px 28px no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
