@@ -14,7 +14,7 @@ function mvpMain(){
   const doneNo=new Set(sum.perChapter.filter(c=>c.complete).map(c=>c.no));
   const nextLes=WB_LESSONS.find(l=>{const ch=WB_CHAPTERS.find(w=>w.id===l.id);return !(ch&&doneNo.has(ch.no))})||null;
   const nextChap=nextLes?WB_CHAPTERS.find(w=>w.id===nextLes.id):null;
-  const tile=(ico,t,sub)=>h('div',{class:'mv-tile'},h('span',{class:'mv-tile-ic','aria-hidden':'true',text:ico}),h('div',{},h('b',{text:t}),h('small',{text:sub})));
+  const tile=(ico,t,sub,tone)=>h('div',{class:'mv-tile tone-'+tone},h('span',{class:'mv-tile-ic','aria-hidden':'true',text:ico}),h('div',{},h('b',{text:t}),h('small',{text:sub})));
 
   // Hero: greeting (real name when signed in), primary action = continue learning
   root.append(h('section',{class:'mv-hero'},
@@ -29,10 +29,10 @@ function mvpMain(){
 
   // Four module tiles (descriptions of existing modules)
   root.append(h('div',{class:'mv-tiles'},
-    tile('▤','Tizimli darslar','A1 · Hallo, ich bin …'),
-    tile('✎','Amaliy mashqlar','Lug‘at va grammatika'),
-    tile('✓','Mock testlar','Test imtihoni'),
-    tile('▥','Progress nazorati','O‘z natijalaringiz')));
+    tile('▤','Tizimli darslar','A1 · Hallo, ich bin …','red'),
+    tile('✎','Amaliy mashqlar','Lug‘at va grammatika','amber'),
+    tile('✓','Mock testlar','Test imtihoni','pink'),
+    tile('▥','Progress nazorati','O‘z natijalaringiz','green')));
 
   // Two-column body
   const left=h('div',{class:'mv-col'});
@@ -54,7 +54,7 @@ function mvpMain(){
     h('div',{class:'mv-card-h'},h('h3',{text:'Kurs darajalari'})),
     h('div',{class:'mv-levels'},['A1','A2','B1','B2','C1'].map(lv=>{
       const on=lv==='A1';
-      return h('button',{class:'mv-level'+(on?' on':''),disabled:!on,onclick:()=>{if(on)nav('lessons')}},
+      return h('button',{class:'mv-level lv-'+lv.toLowerCase()+(on?' on':''),disabled:!on,onclick:()=>{if(on)nav('lessons')}},
         h('b',{text:lv}),h('small',{text:on?'Mavjud':'Tez orada'}));}))));
   right.append(h('section',{class:'mv-card mv-prem'},
     h('div',{class:'mv-card-h'},h('h3',{text:'Premium'})),

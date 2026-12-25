@@ -2606,6 +2606,38 @@ body.app button.b:not(.alt):not(.ghost):disabled{background:var(--line);color:va
 /* Disabled app buttons always read as disabled (overrides every primary rule) */
 body.app button.b:disabled{background:var(--line)!important;color:var(--muted)!important;border-color:var(--line)!important;box-shadow:none!important;cursor:not-allowed}
 
+/* ===== Home: 1:1 colour and button pass against the reference ===== */
+/* Hero actions: solid red primary, white outline secondary (reference) */
+body.app .mv-hero .mv-cta{background:var(--cta)!important;color:#fff!important;border-color:var(--cta)!important}
+body.app .mv-hero .mv-ghost{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+/* Module tiles: tinted icon chips per module (reference) */
+body.app .mv-tile.tone-red .mv-tile-ic{background:#FDE8EA;color:#D72631}
+body.app .mv-tile.tone-amber .mv-tile-ic{background:#FFF4CC;color:#B45309}
+body.app .mv-tile.tone-pink .mv-tile-ic{background:#FCE7F3;color:#BE185D}
+body.app .mv-tile.tone-green .mv-tile-ic{background:#DCFCE7;color:#15803D}
+:root[data-theme="dark"] body.app .mv-tile.tone-red .mv-tile-ic{background:rgba(255,107,112,.16);color:#FF6B70}
+:root[data-theme="dark"] body.app .mv-tile.tone-amber .mv-tile-ic{background:rgba(255,193,7,.16);color:#FFC107}
+:root[data-theme="dark"] body.app .mv-tile.tone-pink .mv-tile-ic{background:rgba(244,114,182,.16);color:#F9A8D4}
+:root[data-theme="dark"] body.app .mv-tile.tone-green .mv-tile-ic{background:rgba(74,222,128,.16);color:#4ADE80}
+/* Mock test card: rose tint (reference) */
+body.app .mv-mock{background:linear-gradient(160deg,#FFF1F2 0%,#FFFFFF 70%);border-color:#FBCFE8}
+:root[data-theme="dark"] body.app .mv-mock{background:linear-gradient(160deg,#3B1A2E 0%,#132B52 70%);border-color:#7E2D52}
+/* Course levels: each level has its reference colour; only A1 is open */
+body.app .mv-level.lv-a1{background:#FDE8EA;border-color:#F5B7BD}
+body.app .mv-level.lv-a2{background:#FFF8DB;border-color:#FDE68A}
+body.app .mv-level.lv-b1{background:#E0EDFF;border-color:#BFDBFE}
+body.app .mv-level.lv-b2{background:#EFE7FF;border-color:#DDD6FE}
+body.app .mv-level.lv-c1{background:#DCFCE7;border-color:#BBF7D0}
+:root[data-theme="dark"] body.app .mv-level.lv-a1{background:rgba(215,38,49,.14);border-color:#7F1D1D}
+:root[data-theme="dark"] body.app .mv-level.lv-a2{background:rgba(255,193,7,.12);border-color:#78591C}
+:root[data-theme="dark"] body.app .mv-level.lv-b1{background:rgba(37,99,235,.16);border-color:#1E3A8A}
+:root[data-theme="dark"] body.app .mv-level.lv-b2{background:rgba(124,58,237,.16);border-color:#4C1D95}
+:root[data-theme="dark"] body.app .mv-level.lv-c1{background:rgba(22,163,74,.14);border-color:#14532D}
+body.app .mv-level:disabled{opacity:.7}
+/* Premium card: violet tint (reference) */
+body.app .mv-prem{background:linear-gradient(160deg,#F5F3FF 0%,#FFFFFF 75%);border-color:#DDD6FE}
+:root[data-theme="dark"] body.app .mv-prem{background:linear-gradient(160deg,#2E1F55 0%,#132B52 75%);border-color:#4C1D95}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -8819,7 +8851,7 @@ function mvpMain(){
   const doneNo=new Set(sum.perChapter.filter(c=>c.complete).map(c=>c.no));
   const nextLes=WB_LESSONS.find(l=>{const ch=WB_CHAPTERS.find(w=>w.id===l.id);return !(ch&&doneNo.has(ch.no))})||null;
   const nextChap=nextLes?WB_CHAPTERS.find(w=>w.id===nextLes.id):null;
-  const tile=(ico,t,sub)=>h('div',{class:'mv-tile'},h('span',{class:'mv-tile-ic','aria-hidden':'true',text:ico}),h('div',{},h('b',{text:t}),h('small',{text:sub})));
+  const tile=(ico,t,sub,tone)=>h('div',{class:'mv-tile tone-'+tone},h('span',{class:'mv-tile-ic','aria-hidden':'true',text:ico}),h('div',{},h('b',{text:t}),h('small',{text:sub})));
 
   // Hero: greeting (real name when signed in), primary action = continue learning
   root.append(h('section',{class:'mv-hero'},
@@ -8834,10 +8866,10 @@ function mvpMain(){
 
   // Four module tiles (descriptions of existing modules)
   root.append(h('div',{class:'mv-tiles'},
-    tile('▤','Tizimli darslar','A1 · Hallo, ich bin …'),
-    tile('✎','Amaliy mashqlar','Lug‘at va grammatika'),
-    tile('✓','Mock testlar','Test imtihoni'),
-    tile('▥','Progress nazorati','O‘z natijalaringiz')));
+    tile('▤','Tizimli darslar','A1 · Hallo, ich bin …','red'),
+    tile('✎','Amaliy mashqlar','Lug‘at va grammatika','amber'),
+    tile('✓','Mock testlar','Test imtihoni','pink'),
+    tile('▥','Progress nazorati','O‘z natijalaringiz','green')));
 
   // Two-column body
   const left=h('div',{class:'mv-col'});
@@ -8859,7 +8891,7 @@ function mvpMain(){
     h('div',{class:'mv-card-h'},h('h3',{text:'Kurs darajalari'})),
     h('div',{class:'mv-levels'},['A1','A2','B1','B2','C1'].map(lv=>{
       const on=lv==='A1';
-      return h('button',{class:'mv-level'+(on?' on':''),disabled:!on,onclick:()=>{if(on)nav('lessons')}},
+      return h('button',{class:'mv-level lv-'+lv.toLowerCase()+(on?' on':''),disabled:!on,onclick:()=>{if(on)nav('lessons')}},
         h('b',{text:lv}),h('small',{text:on?'Mavjud':'Tez orada'}));}))));
   right.append(h('section',{class:'mv-card mv-prem'},
     h('div',{class:'mv-card-h'},h('h3',{text:'Premium'})),

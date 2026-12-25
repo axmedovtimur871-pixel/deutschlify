@@ -265,3 +265,35 @@ body.app #fc>button.b{justify-self:start;width:auto}
 body.app button.b:not(.alt):not(.ghost):disabled{background:var(--line);color:var(--muted);border-color:var(--line)}
 /* Disabled app buttons always read as disabled (overrides every primary rule) */
 body.app button.b:disabled{background:var(--line)!important;color:var(--muted)!important;border-color:var(--line)!important;box-shadow:none!important;cursor:not-allowed}
+
+/* ===== Home: 1:1 colour and button pass against the reference ===== */
+/* Hero actions: solid red primary, white outline secondary (reference) */
+body.app .mv-hero .mv-cta{background:var(--cta)!important;color:#fff!important;border-color:var(--cta)!important}
+body.app .mv-hero .mv-ghost{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+/* Module tiles: tinted icon chips per module (reference) */
+body.app .mv-tile.tone-red .mv-tile-ic{background:#FDE8EA;color:#D72631}
+body.app .mv-tile.tone-amber .mv-tile-ic{background:#FFF4CC;color:#B45309}
+body.app .mv-tile.tone-pink .mv-tile-ic{background:#FCE7F3;color:#BE185D}
+body.app .mv-tile.tone-green .mv-tile-ic{background:#DCFCE7;color:#15803D}
+:root[data-theme="dark"] body.app .mv-tile.tone-red .mv-tile-ic{background:rgba(255,107,112,.16);color:#FF6B70}
+:root[data-theme="dark"] body.app .mv-tile.tone-amber .mv-tile-ic{background:rgba(255,193,7,.16);color:#FFC107}
+:root[data-theme="dark"] body.app .mv-tile.tone-pink .mv-tile-ic{background:rgba(244,114,182,.16);color:#F9A8D4}
+:root[data-theme="dark"] body.app .mv-tile.tone-green .mv-tile-ic{background:rgba(74,222,128,.16);color:#4ADE80}
+/* Mock test card: rose tint (reference) */
+body.app .mv-mock{background:linear-gradient(160deg,#FFF1F2 0%,#FFFFFF 70%);border-color:#FBCFE8}
+:root[data-theme="dark"] body.app .mv-mock{background:linear-gradient(160deg,#3B1A2E 0%,#132B52 70%);border-color:#7E2D52}
+/* Course levels: each level has its reference colour; only A1 is open */
+body.app .mv-level.lv-a1{background:#FDE8EA;border-color:#F5B7BD}
+body.app .mv-level.lv-a2{background:#FFF8DB;border-color:#FDE68A}
+body.app .mv-level.lv-b1{background:#E0EDFF;border-color:#BFDBFE}
+body.app .mv-level.lv-b2{background:#EFE7FF;border-color:#DDD6FE}
+body.app .mv-level.lv-c1{background:#DCFCE7;border-color:#BBF7D0}
+:root[data-theme="dark"] body.app .mv-level.lv-a1{background:rgba(215,38,49,.14);border-color:#7F1D1D}
+:root[data-theme="dark"] body.app .mv-level.lv-a2{background:rgba(255,193,7,.12);border-color:#78591C}
+:root[data-theme="dark"] body.app .mv-level.lv-b1{background:rgba(37,99,235,.16);border-color:#1E3A8A}
+:root[data-theme="dark"] body.app .mv-level.lv-b2{background:rgba(124,58,237,.16);border-color:#4C1D95}
+:root[data-theme="dark"] body.app .mv-level.lv-c1{background:rgba(22,163,74,.14);border-color:#14532D}
+body.app .mv-level:disabled{opacity:.7}
+/* Premium card: violet tint (reference) */
+body.app .mv-prem{background:linear-gradient(160deg,#F5F3FF 0%,#FFFFFF 75%);border-color:#DDD6FE}
+:root[data-theme="dark"] body.app .mv-prem{background:linear-gradient(160deg,#2E1F55 0%,#132B52 75%);border-color:#4C1D95}
