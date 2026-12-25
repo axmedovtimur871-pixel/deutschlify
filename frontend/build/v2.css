@@ -26,3 +26,40 @@
 body.app .btn.pri,body.app button.pri{background:var(--cta);color:#fff;border-color:var(--cta)}
 body.app .btn.pri:hover,body.app button.pri:hover{background:var(--cta-d);border-color:var(--cta-d)}
 body.app .btn.pri:focus-visible,body.app button.pri:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+
+/* ---- Phase 3: dark theme (own palette, deep navy) ---- */
+:root[data-theme="dark"]{
+  --bg:#0A1830; --bg-2:#0F2142; --card:#132B52; --card-2:#0E2144;
+  --ink:#F8FAFC; --ink-2:#DCE4F0; --muted:#A9B8CE;
+  --line:#23406C; --line-2:#34578A;
+  --navy:#0B1E3D; --navy-2:#1E3A5F;
+  --cta:#E5333F; --cta-d:#F04B56; --cta-soft:rgba(229,51,63,.18);
+  --hl:#FFC107; --hl-soft:rgba(255,193,7,.16);
+  --red:#FF6B70; --red-soft:rgba(255,107,112,.16);
+  --gold:#4ADE80; --gold-ink:#86EFAC; --gold-soft:rgba(74,222,128,.16);
+  --ok:#4ADE80; --ok-soft:rgba(74,222,128,.16); --grn:#86EFAC;
+  --vio:#A78BFA; --vio-soft:rgba(167,139,250,.18);
+  --blu:#60A5FA; --blue-soft:rgba(96,165,250,.16);
+  --warn:#FBBF24; --err:#F87171;
+  --sh-2:0 1px 2px rgba(0,0,0,.35),0 14px 32px -16px rgba(0,0,0,.7);
+  --sh-3:0 28px 60px -20px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+/* Landing: light and dark follow the same theme switch */
+body.landing{--bg:#0A1830; --card:#132B52; --card-2:#0E2144; --line:rgba(96,165,250,.18); --line-2:rgba(96,165,250,.30);
+  --ink:#F8FAFC; --ink-2:#DCE4F0; --muted:#A9B8CE; --blu:#60A5FA; --vio:#A78BFA;
+  --grad:linear-gradient(120deg,#E5333F 0%,#B51F28 100%)}
+:root[data-theme="light"] body.landing{--bg:#F8FAFC; --card:#FFFFFF; --card-2:#F1F5F9; --line:#E2E8F0; --line-2:#CBD5E1;
+  --ink:#0B1E3D; --ink-2:#1E3352; --muted:#5B6B82; --blu:#2563EB; --vio:#7C3AED;
+  --grad:linear-gradient(120deg,#D72631 0%,#B51F28 100%)}
+body.landing .landing-page{background:var(--bg)}
+/* Landing header follows the theme (was a fixed dark background) */
+body.landing .lnav{background:rgba(10,24,48,.86)}
+:root[data-theme="light"] body.landing .lnav{background:rgba(248,250,252,.92)}
+body.landing .lnav-links a:hover,body.landing .lnav-links button:hover{background:rgba(37,99,235,.10)}
+:root[data-theme="light"] body.landing .lnav-links a:hover,:root[data-theme="light"] body.landing .lnav-links button:hover{background:rgba(11,30,61,.06)}
+/* Sidebar follows the theme (sd.css forced white) */
+body.app #side{background:var(--card);border-color:var(--line)}
+body.app #side{color:var(--ink)}
+body.app #side a,body.app #side button{color:var(--ink-2)}
+body.app #side a:hover,body.app #side button:hover{color:var(--ink)}
