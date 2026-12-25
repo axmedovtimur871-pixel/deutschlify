@@ -59,7 +59,7 @@ function mvpMain(){
   right.append(h('section',{class:'mv-card mv-prem'},
     h('div',{class:'mv-card-h'},h('h3',{text:'Premium'})),
     h('p',{class:'tr',text:'Qo‘shimcha imkoniyatlar. Narxlar hali e’lon qilinmagan.'}),
-    h('button',{class:'b mv-ghost',onclick:()=>nav('premium')},'Premium haqida →')));
+    (function(){const b=h('button',{class:'b mv-ghost'},'Tez orada');b.disabled=true;return b})()));
 
   root.append(h('div',{class:'mv-body'},left,right));
 

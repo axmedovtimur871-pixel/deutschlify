@@ -297,3 +297,25 @@ body.app .mv-level:disabled{opacity:.7}
 /* Premium card: violet tint (reference) */
 body.app .mv-prem{background:linear-gradient(160deg,#F5F3FF 0%,#FFFFFF 75%);border-color:#DDD6FE}
 :root[data-theme="dark"] body.app .mv-prem{background:linear-gradient(160deg,#2E1F55 0%,#132B52 75%);border-color:#4C1D95}
+
+/* ===== Reference chrome: sidebar Premium card, top-bar search and bell (visual only) ===== */
+body.app .sb-prem{margin:18px 4px 10px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#2E1F55 0%,#0B1E3D 80%);color:#fff;display:grid;gap:6px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.10)}
+body.app .sb-prem-ic{width:34px;height:34px;border-radius:12px;background:rgba(255,193,7,.16);color:#FFC107;display:grid;place-items:center}
+body.app .sb-prem-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.app .sb-prem b{font-size:16px;color:#fff}
+body.app .sb-prem p{margin:0;font-size:13px;line-height:1.45;color:rgba(255,255,255,.75)}
+body.app .sb-prem-b{margin-top:6px;min-height:38px;background:var(--line)!important;color:var(--muted)!important;border-color:transparent!important;cursor:not-allowed}
+body.app .ab-vsearch{display:flex;align-items:center;gap:8px;min-width:260px;max-width:340px;height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--muted);font-size:14px;margin-right:6px;pointer-events:none;user-select:none}
+body.app .ab-vsearch .ic{width:18px;height:18px;flex:0 0 18px;color:var(--muted)}
+body.app .ab-vsearch .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.app .ab-vs-t{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body.app .ab-vbell{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink);border:1px solid var(--line);background:var(--card);pointer-events:none;margin-right:4px}
+body.app .ab-vbell .ic{width:18px;height:18px;display:grid}
+body.app .ab-vbell .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.app .ab-vbell::after{content:"";position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--cta);box-shadow:0 0 0 2px var(--card)}
+@media (max-width:900px){body.app .ab-vsearch{display:none}}
+/* Mock hub with one skill left: cards keep a tidy grid */
+body.app .mk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.app .mk-grid>article:only-child{grid-column:1 / -1}
+@media (max-width:900px){body.app .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){body.app .mk-grid{grid-template-columns:minmax(0,1fr)}}
