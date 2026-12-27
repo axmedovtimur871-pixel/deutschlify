@@ -65,8 +65,9 @@ korrekt deutsch ausgesprochen. Die deutschen Untertitel geben den Inhalt wieder.
 **`assets/wortschatz/tutorial-part1.mp4` – Teil 1, Szenen 1–4 (0–55 s), MIT TON.**
 
 - 1920×1080, 16:9, H.264 **+ AAC-Tonspur** (nicht stumm). Dauer ~55 s.
-- **Deutsche Sprecher-Narration** per echter Sprachsynthese (espeak-ng + mbrola `mb-de7`),
-  Wort-für-Wort nach dem Skript oben; erzeugt mit `docs/wortschatz/make-voiceover.sh`.
+- **Deutsche Sprecher-Narration** per natürlicher Sprachsynthese (gTTS / Google TTS, `de`),
+  Wort-für-Wort nach dem Skript oben; erzeugt mit `docs/wortschatz/make-voiceover.sh`
+  (benötigt Netzzugang zu `translate.google.com`).
 - **Synchrone Untertitel** (echte Dateien): `assets/wortschatz/tutorial-part1-de.vtt/.srt`
   und `tutorial-part1-uz.vtt/.srt`; im Player per CC-Menü ein-/ausschaltbar (DE/UZ/Aus).
 - **Bild:** echte Aufnahme der Live-UI mit den projekteigenen Seed-Daten
@@ -80,11 +81,11 @@ korrekt deutsch ausgesprochen. Die deutschen Untertitel geben den Inhalt wieder.
 
 - **Testkonto-Zugang** für die Szenen 5–7 (Speichern, Lernmodus, Fortschritt) – ohne
   dokumentiertes Testkonto werden diese Szenen **nicht** als funktionierend dargestellt.
-- **Höhere Stimmqualität:** Studio- oder Cloud-TTS (OpenAI/NeuronAI/Google). Die
-  Projekt-Edge-Functions `/functions/v1/tts` (NeuronAI) und `/functions/v1/voice` (OpenAI)
-  waren zum Produktionszeitpunkt nicht nutzbar (NeuronAI-Key nicht konfiguriert → 503;
-  OpenAI → dauerhaft HTTP 429/Quota). Deshalb die offline-TTS-Stimme als echte,
-  hörbare Zwischenlösung.
+- **Höhere Stimmqualität (optional):** Studio- oder Cloud-TTS. Die Projekt-Edge-Functions
+  `/functions/v1/tts` (NeuronAI) und `/functions/v1/voice` (OpenAI) waren zum
+  Produktionszeitpunkt nicht nutzbar (NeuronAI-Key nicht konfiguriert → 503; OpenAI →
+  dauerhaft HTTP 429/Quota). Die aktuelle Stimme ist daher gTTS (Google TTS) – natürlich
+  und hörbar; für Studio-Qualität dieselbe Pipeline mit einem Cloud-Key/Secret.
 - **Redaktionelle Freigabe** der Wortinhalte (Seed-Status „EDITORIAL_REVIEW_REQUIRED").
 - **Lizenzierte Hintergrundmusik** (optional).
 

@@ -22,9 +22,10 @@ ehrlichen „in Produktion"-Zustand – kein stummer/falscher Platzhalter. Quell
 
 - **Auflösung/Format:** 1920×1080, 16:9, H.264 + AAC-Audio.
 - **Dauer:** ~55 s.
-- **Tonspur:** deutsche Sprachsynthese (espeak-ng + mbrola-Stimme `mb-de7`), reale,
+- **Tonspur:** natürliche deutsche Stimme über **gTTS (Google TTS, `de`)** – reale,
   hörbare Narration – siehe `docs/wortschatz/make-voiceover.sh`. Für Studio-Qualität
-  dieselbe Pipeline mit Cloud-TTS (OpenAI/NeuronAI/Google), sobald ein Key/Secret vorliegt.
+  dieselbe Pipeline mit Cloud-TTS (OpenAI/NeuronAI/Google Cloud), sobald ein Key/Secret
+  vorliegt. (Offline-Fallback ohne Netz: espeak-ng + mbrola, klingt robotisch.)
 - **Bild:** echte Aufnahme der Live-UI mit den projekteigenen Seed-Daten
   (`supabase/seed/data/wortschatz_700.json`) – keine DB-Änderung, keine Veröffentlichung.
 - **Szenengrenzen (s):** 0 · 14,6 · 28,2 · 44,1 · 55,1 (passend zu den Untertiteln).
