@@ -60,11 +60,20 @@ korrekt deutsch ausgesprochen. Die deutschen Untertitel geben den Inhalt wieder.
 - Text siehe `assets/wortschatz/tutorial-uz.vtt` (Timing) bzw. die Tabelle oben.
 - Musik dezent, ohne Gesang, unter die Stimme gemischt; am Ende sanft ausblenden.
 
+## Bereits produziert
+
+- **Szenen 1–4 als echte Browseraufnahme:** `docs/wortschatz/out/tutorial-raw-scenes1-4.mp4`
+  (1920×1080, ~52 s, stumm). Erzeugt mit `docs/wortschatz/capture-scenes-1-4.mjs`.
+- Da die Produktions-Tabelle `vocabulary` aktuell **leer** ist (0 Wörter; die 20 Themen
+  existieren, sind aber für Gäste per RLS verborgen), wurden die **projekteigenen
+  Seed-Daten** (`supabase/seed/data/wortschatz_700.json`) per Request-Interception in die
+  echte App gespeist – ohne jede Datenbank-Änderung und ohne Veröffentlichung.
+
 ## Offene Punkte (echter Zugriff erforderlich)
 
-- **Testkonto-Zugang** zur Live-Seite für die Szenen 5–7 (Speichern, Lernmodus,
-  Fortschritt). Szenen 1–4 sind als Gast aufnehmbar (veröffentlichte, schreibgeschützte
-  Daten).
+- **Testkonto-Zugang** für die Szenen 5–7 (Speichern, Lernmodus, Fortschritt).
+- **Redaktionelle Freigabe** der Wortinhalte (Seed-Status: „EDITORIAL_REVIEW_REQUIRED",
+  Beispieltexte noch templatiert) – für ein finales Video danach neu aufnehmen.
 - **Professionelle usbekische Sprecherstimme** (Studio-Aufnahme).
 - **Lizenzierte Hintergrundmusik**.
 
