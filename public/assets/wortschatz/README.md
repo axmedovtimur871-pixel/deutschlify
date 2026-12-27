@@ -5,55 +5,37 @@ Assets für den Dialog **„Mein Wortschatz – So funktioniert's"** (Schaltflä
 
 ## Dateien
 
-| Datei | Zweck | Status |
-|-------|-------|--------|
-| `tutorial-de.vtt` | Deutsche Untertitel (WebVTT), synchron zum Skript | ✅ fertig |
-| `tutorial-uz.vtt` | Usbekische Untertitel (WebVTT) | ✅ fertig |
-| `tutorial-v1.mp4` | Fertiges Tutorial (Bild + Stimme + Musik) | ⏳ in Produktion |
-| `tutorial-poster.*` | optionales Standbild/Thumbnail | optional (Player hat ein gebrandetes Poster) |
+| Datei | Inhalt | Ton | Status |
+|-------|--------|-----|--------|
+| `tutorial-part1.mp4` | **Teil 1, Szenen 1–4 (0–55 s)**: echte Browseraufnahme der Wortschatz-Seite | **Ja** – deutsche Sprecherstimme (TTS) | ✅ fertig, wird vom Player geladen |
+| `tutorial-part1-de.vtt` / `.srt` | deutsche Untertitel, synchron zu Teil 1 | – | ✅ |
+| `tutorial-part1-uz.vtt` / `.srt` | usbekische Untertitel, synchron zu Teil 1 | – | ✅ |
+| `tutorial-de.vtt`, `tutorial-uz.vtt` | vollständiges 8-Szenen-Skript (Referenz für das Gesamtvideo) | – | ✅ Skript |
+| `tutorial-v1.mp4` | **vollständiges** Tutorial (alle 8 Szenen) | Ja | ⏳ offen (Szenen 5–7 brauchen Testkonto) |
 
-Der Player (in `index.html`, Dialog `wzv-dialog`) lädt `tutorial-v1.mp4` automatisch,
-sobald die Datei hier liegt. Fehlt sie, zeigt er einen ehrlichen „in Produktion"-Zustand
-statt eines Platzhaltervideos. Quelle/Ziel lässt sich über `WZV_CFG.src` bzw.
-`window.WZV_SRC` überschreiben.
+Der Player (`index.html`, Dialog `wzv-dialog`) lädt aktuell `tutorial-part1.mp4` und
+zeigt gut sichtbar den Status **„Teil 1 · Szenen 1–4"**. Fehlt die Datei, zeigt er einen
+ehrlichen „in Produktion"-Zustand – kein stummer/falscher Platzhalter. Quelle per
+`WZV_CFG.src` / `window.WZV_SRC` überschreibbar.
 
-## Produktionsschritte
+## Fakten zu `tutorial-part1.mp4`
 
-1. **Rohaufnahme (Bild):** echte Browseraufnahme der live Seite erzeugen:
-   ```bash
-   BASE_URL=https://<live-url> TEST_EMAIL=… TEST_PASSWORD=… \
-     node docs/wortschatz/capture-tutorial.mjs
-   # → docs/wortschatz/out/tutorial-raw.webm (1920x1080)
-   ```
-   Nur Testkonto/Testdaten verwenden, keine Production-Datenbank ändern.
+- **Auflösung/Format:** 1920×1080, 16:9, H.264 + AAC-Audio.
+- **Dauer:** ~55 s.
+- **Tonspur:** deutsche Sprachsynthese (espeak-ng + mbrola-Stimme `mb-de7`), reale,
+  hörbare Narration – siehe `docs/wortschatz/make-voiceover.sh`. Für Studio-Qualität
+  dieselbe Pipeline mit Cloud-TTS (OpenAI/NeuronAI/Google), sobald ein Key/Secret vorliegt.
+- **Bild:** echte Aufnahme der Live-UI mit den projekteigenen Seed-Daten
+  (`supabase/seed/data/wortschatz_700.json`) – keine DB-Änderung, keine Veröffentlichung.
+- **Szenengrenzen (s):** 0 · 14,6 · 28,2 · 44,1 · 55,1 (passend zu den Untertiteln).
 
-2. **Stimme + Musik mischen:** professionelle usbekische Sprecheraufnahme (Timing siehe
-   `tutorial-uz.vtt`) und dezente Musik in einem Schnittprogramm zusammenführen, oder mit
-   ffmpeg, z. B.:
-   ```bash
-   # Bild (webm) → mp4, Stimme + Musik (voice lauter als Musik) dazu
-   ffmpeg -i out/tutorial-raw.webm -i voice-uz.wav -i music.mp3 \
-     -filter_complex "[2:a]volume=0.12[m];[1:a][m]amix=inputs=2:duration=first[a]" \
-     -map 0:v -map "[a]" -c:v libx264 -pix_fmt yuv420p -crf 20 -preset slow \
-     -c:a aac -b:a 160k -movflags +faststart -r 30 tutorial-v1.mp4
-   ```
+## Wie das Gesamtvideo (Szenen 5–8) ergänzt wird
 
-3. **Ablegen:** `tutorial-v1.mp4` in diesen Ordner (`assets/wortschatz/`) legen.
-   Der Player nutzt sie dann automatisch; die Untertitel sind bereits verknüpft.
+1. Mit **Testkonto** die Szenen 5–7 (Speichern, Lernmodus, Fortschritt) aufnehmen
+   (`docs/wortschatz/capture-tutorial.mjs`), Szene 8 Branding.
+2. Deutsche Sprecherclips für Szenen 5–8 erzeugen (`make-voiceover.sh` erweitern) oder
+   per Studio-/Cloud-Stimme.
+3. Alles zu `tutorial-v1.mp4` schneiden; dann `WZV_CFG.src` auf `tutorial-v1.mp4` setzen
+   und den Teil-1-Status entfernen.
 
-4. **Optional WebM** für kleinere Dateigröße zusätzlich erzeugen.
-
-## Untertitel-Timing (Übersicht)
-
-| Zeit | Szene |
-|------|-------|
-| 0–10 s | Einführung / Mein Wortschatz |
-| 10–22 s | Themen |
-| 22–42 s | Wortkarte |
-| 42–52 s | Suche & Niveau (CEFR) |
-| 52–63 s | Speichern / Meine Wörter |
-| 63–76 s | Lernmodus |
-| 76–85 s | Fortschritt |
-| 85–90 s | Deutsch-Kompass-Branding |
-
-Vollständiges Skript: `docs/wortschatz/TUTORIAL_STORYBOARD.md`.
+Vollständiges Skript/Storyboard: `docs/wortschatz/TUTORIAL_STORYBOARD.md`.

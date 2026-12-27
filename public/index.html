@@ -2820,6 +2820,16 @@ dialog.wzv-dialog.closing::backdrop{animation:fadeOut .18s ease both}
 .wzv-flag i{width:13px;height:9px;border-radius:2px;display:block;background:#111}
 .wzv-flag i:nth-child(1){background:#111}.wzv-flag i:nth-child(2){background:#D72631}.wzv-flag i:nth-child(3){background:#FFC107}
 .wzv-x{flex:0 0 auto}
+.wzv-status{flex:0 0 auto;align-self:center;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.01em;
+  background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line-2)}
+.wzv-status.partial{background:rgba(255,193,7,.16);color:#B45309;border-color:rgba(255,193,7,.5)}
+:root[data-theme="dark"] .wzv-status.partial{color:#FFE08A}
+@media (max-width:760px){.wzv-status{display:none}}
+.wzv-stage .wzv-ribbon{position:absolute;top:12px;left:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(5,7,15,.72);color:#FFE08A;
+  border:1px solid rgba(255,193,7,.45);pointer-events:none}
+.wzv-stage.hide-ui .wzv-ribbon{opacity:0;transition:opacity .25s}
 /* 16:9 dark stage */
 .wzv-stage{position:relative;background:#05070F;aspect-ratio:16/9;width:100%;overflow:hidden;display:grid}
 .wzv-stage.no-ratio{aspect-ratio:auto}
@@ -12108,28 +12118,30 @@ function wzStats(box){
 }
 /* ===== "Qanday ishlaydi?" tutorial video dialog =====================================
    A self-contained, dependency-free player for "Mein Wortschatz – So funktioniert's".
-   The visual track is a real browser screen-recording of the live site (produced from
-   docs/wortschatz/TUTORIAL_STORYBOARD.md). Subtitles are the real .vtt files in
-   assets/wortschatz/. Until the recorded file is dropped in, the dialog shows an honest
-   "in production" state instead of a fake video. Set WZV_CFG.src (or window.WZV_SRC) to
-   the produced MP4 to turn it into a full player. */
+   Current media: tutorial-part1.mp4 — a REAL browser screen-recording of the live site
+   (scenes 1–4, 0–55 s) with an actual German voice-over (TTS) and synced DE/UZ subtitles
+   (assets/wortschatz/tutorial-part1-*.vtt/.srt). It is clearly labelled as Teil 1; scenes
+   5–7 (save / learn / progress) still need a test account and are listed in the storyboard.
+   Set WZV_CFG.src (or window.WZV_SRC) to override. When the file is missing the dialog shows
+   an honest "in production" state instead of a fake/silent clip. */
 const WZV_CFG={
-  src:(typeof window!=='undefined'&&window.WZV_SRC)||'assets/wortschatz/tutorial-v1.mp4',
-  captionsDe:'assets/wortschatz/tutorial-de.vtt',
-  captionsUz:'assets/wortschatz/tutorial-uz.vtt',
-  duration:90
+  src:(typeof window!=='undefined'&&window.WZV_SRC)||'assets/wortschatz/tutorial-part1.mp4',
+  captionsDe:'assets/wortschatz/tutorial-part1-de.vtt',
+  captionsUz:'assets/wortschatz/tutorial-part1-uz.vtt',
+  duration:55,
+  /* honest production status shown in the player */
+  status:'Teil 1 · Szenen 1–4 mit Ton · Szenen 5–7 in Produktion',
+  partial:true
 };
-/* Chapters + subtitles mirror the script exactly (times in seconds). Only real features. */
+/* Chapters + subtitles for the produced part (times in seconds, synced to tutorial-part1.mp4). */
 const WZV_CUES=[
-  {t:0,  e:10, ch:'Einführung', de:'Willkommen bei Mein Wortschatz von Deutsch Kompass. Hier erweiterst du deinen deutschen Wortschatz systematisch.', uz:'Deutsch Kompass “Mening lug‘atim”ga xush kelibsiz. Bu yerda nemis so‘z boyligingizni tizimli kengaytirasiz.'},
-  {t:10, e:22, ch:'Themen', de:'Wähle zunächst ein Thema: Bildung, Beruf, Umwelt oder Gesellschaft – gezielt und thematisch.', uz:'Avval mavzu tanlang: Ta’lim, Kasb, Atrof-muhit yoki Jamiyat – maqsadli va mavzuli.'},
-  {t:22, e:42, ch:'Wortkarte', de:'Jeder Eintrag zeigt Artikel, Pluralform, Verwendung im Satz und verwandte Wörter – nicht nur die Übersetzung.', uz:'Har bir so‘z artikl, ko‘plik, gapdagi qo‘llanishi va o‘zak so‘zlarni ko‘rsatadi – faqat tarjima emas.'},
-  {t:42, e:52, ch:'Suche & Niveau', de:'Mit der Suche findest du Wörter schnell. Über die Niveaustufen wählst du passende Vokabeln.', uz:'Qidiruv bilan so‘zlarni tez topasiz. Daraja bo‘yicha o‘zingizga mos so‘zlarni tanlaysiz.'},
-  {t:52, e:63, ch:'Speichern', de:'Speichere wichtige Wörter in deiner persönlichen Sammlung – jederzeit griffbereit.', uz:'Muhim so‘zlarni shaxsiy to‘plamingizga saqlang – doim qo‘l ostida.'},
-  {t:63, e:76, ch:'Lernmodus', de:'Im Lernmodus wiederholst du deine gespeicherten Wörter und festigst dein Wissen aktiv.', uz:'Lernmodusda saqlangan so‘zlarni takrorlab, bilimingizni faol mustahkamlaysiz.'},
-  {t:76, e:85, ch:'Fortschritt', de:'Unter Fortschritt siehst du deine Lernentwicklung und wie dein Wortschatz wächst.', uz:'“Fortschritt”da o‘quv rivojlanishingizni va lug‘atingiz qanday o‘sayotganini ko‘rasiz.'},
-  {t:85, e:90, ch:'Deutsch Kompass', de:'Starte jetzt und erweitere deinen Wortschatz. Deutsch Kompass – Schritt für Schritt zum Erfolg.', uz:'Hoziroq boshlang va lug‘atingizni kengaytiring. Deutsch Kompass – qadam-baqadam muvaffaqiyat sari.'}
+  {t:0,    e:14.6, ch:'Einführung', de:'Willkommen bei Mein Wortschatz von Deutsch Kompass. Hier kannst du deinen deutschen Wortschatz systematisch erweitern, neue Wörter entdecken und deinen persönlichen Lernfortschritt verfolgen.', uz:'Deutsch Kompass “Mening lug‘atim”ga xush kelibsiz. Bu yerda nemis so‘z boyligingizni tizimli kengaytirasiz, yangi so‘zlarni kashf etasiz va shaxsiy o‘sishingizni kuzatasiz.'},
+  {t:14.6, e:28.2, ch:'Themen', de:'Wähle zunächst ein Thema aus, das dich interessiert. Ob Bildung, Beruf, Umwelt oder Gesellschaft: Du kannst deinen Wortschatz thematisch und gezielt erweitern.', uz:'Avval o‘zingizni qiziqtirgan mavzuni tanlang. Ta’lim, Kasb, Atrof-muhit yoki Jamiyat – so‘z boyligingizni mavzuli va maqsadli kengaytirasiz.'},
+  {t:28.2, e:44.1, ch:'Wortkarte', de:'Jeder Eintrag hilft dir, ein Wort richtig zu verstehen. Du lernst nicht nur die Übersetzung, sondern auch den Artikel, die Pluralform, die Verwendung im Satz und verwandte Wörter.', uz:'Har bir so‘z uni to‘g‘ri tushunishga yordam beradi. Nafaqat tarjimasini, balki artikl, ko‘plik shakli, gapdagi qo‘llanishi va o‘zak so‘zlarni ham o‘rganasiz.'},
+  {t:44.1, e:55.1, ch:'Suche & Niveau', de:'Mit der Suchfunktion findest du Wörter schnell. Über die Niveaustufen kannst du passende Vokabeln für dein Sprachniveau auswählen.', uz:'Qidiruv orqali so‘zlarni tez topasiz. Daraja (CEFR) bo‘yicha o‘z saviyangizga mos so‘zlarni tanlaysiz.'}
 ];
+/* The remaining scenes (5–7 save/learn/progress, 8 branding) are scripted in
+   docs/wortschatz/TUTORIAL_STORYBOARD.md and voiced once a test account is available. */
 let WZV={dlg:null,v:null,stage:null,capMode:'de',built:false,hideTimer:0,ready:false,lastFocus:null};
 try{window.WZV=WZV;window.wzOpenHow=wzOpenHow}catch(e){}
 function wzvFmt(s){s=Math.max(0,Math.floor(s||0));const m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x}
@@ -12189,7 +12201,7 @@ function wzvBuild(){
       (function(){const t=h('h3');t.append(document.createTextNode('Mein Wortschatz – '));t.append(h('span',{text:"So funktioniert's"}));return t})(),
       (function(){const p=h('p');p.textContent='Ein kurzer Rundgang: Themen, Wortkarten, Suche, Speichern, Lernmodus und Fortschritt.';return p})(),
       bigPlay,
-      h('span',{class:'wzv-dur',text:'ca. 90 Sekunden'}),
+      h('span',{class:'wzv-dur',text:'Teil 1 · ca. 55 Sekunden · mit Ton'}),
       pending));
   // -- captions overlay, flash, spinner --
   const cap=h('div',{class:'wzv-cap','aria-live':'off',hidden:''});
@@ -12216,15 +12228,18 @@ function wzvBuild(){
     seek,
     h('div',{class:'wzv-row2'},playBtn,vol,time,h('span',{class:'wzv-spacer'}),ccWrap,fsBtn));
   // -- stage --
-  const stage=h('div',{class:'wzv-stage'},v,poster,cap,flash,load,ctrl);
+  const ribbon=WZV_CFG.partial?h('span',{class:'wzv-ribbon',text:'Teil 1 · Szenen 1–4'}):null;
+  const stage=h('div',{class:'wzv-stage'},v,poster,cap,flash,load,ribbon,ctrl);
   // -- chapters strip --
   const chaps=WZV_CUES.map((c,i)=>{const b=h('button',{class:'wzv-chap',type:'button',text:(i+1)+'. '+c.ch,title:wzvFmt(c.t)});return b});
   const chapters=h('div',{class:'wzv-chapters','aria-label':'Kapitel'},...chaps);
   // -- head --
   const xBtn=h('button',{class:'iconb wzv-x','aria-label':'Schließen',type:'button'});xBtn.innerHTML=ico('x');
   const titleB=h('b');titleB.append(document.createTextNode("Mein Wortschatz – "),h('span',{text:"So funktioniert's"}));
+  const statusBadge=WZV_CFG.status?h('span',{class:'wzv-status'+(WZV_CFG.partial?' partial':''),title:WZV_CFG.status,text:WZV_CFG.status}):null;
   const head=h('div',{class:'wzv-head'},
     h('div',{class:'wzv-head-t'},titleB,h('small',{text:'Deutsch Kompass · kurzer Rundgang durch die Wortschatz-Seite'})),
+    statusBadge,
     xBtn);
   const wrap=h('div',{class:'wzv-wrap'},head,stage,chapters);
   dlg.append(wrap);

@@ -60,22 +60,33 @@ korrekt deutsch ausgesprochen. Die deutschen Untertitel geben den Inhalt wieder.
 - Text siehe `assets/wortschatz/tutorial-uz.vtt` (Timing) bzw. die Tabelle oben.
 - Musik dezent, ohne Gesang, unter die Stimme gemischt; am Ende sanft ausblenden.
 
-## Bereits produziert
+## Bereits produziert (Stand jetzt)
 
-- **Szenen 1–4 als echte Browseraufnahme:** `docs/wortschatz/out/tutorial-raw-scenes1-4.mp4`
-  (1920×1080, ~52 s, stumm). Erzeugt mit `docs/wortschatz/capture-scenes-1-4.mjs`.
-- Da die Produktions-Tabelle `vocabulary` aktuell **leer** ist (0 Wörter; die 20 Themen
-  existieren, sind aber für Gäste per RLS verborgen), wurden die **projekteigenen
-  Seed-Daten** (`supabase/seed/data/wortschatz_700.json`) per Request-Interception in die
-  echte App gespeist – ohne jede Datenbank-Änderung und ohne Veröffentlichung.
+**`assets/wortschatz/tutorial-part1.mp4` – Teil 1, Szenen 1–4 (0–55 s), MIT TON.**
+
+- 1920×1080, 16:9, H.264 **+ AAC-Tonspur** (nicht stumm). Dauer ~55 s.
+- **Deutsche Sprecher-Narration** per echter Sprachsynthese (espeak-ng + mbrola `mb-de7`),
+  Wort-für-Wort nach dem Skript oben; erzeugt mit `docs/wortschatz/make-voiceover.sh`.
+- **Synchrone Untertitel** (echte Dateien): `assets/wortschatz/tutorial-part1-de.vtt/.srt`
+  und `tutorial-part1-uz.vtt/.srt`; im Player per CC-Menü ein-/ausschaltbar (DE/UZ/Aus).
+- **Bild:** echte Aufnahme der Live-UI mit den projekteigenen Seed-Daten
+  (`supabase/seed/data/wortschatz_700.json`), da die Produktions-Tabelle `vocabulary`
+  leer ist und die 20 Themen für Gäste per RLS verborgen sind. **Keine** DB-Änderung,
+  **keine** Veröffentlichung.
+- Aufnahme: `docs/wortschatz/capture-scenes-1-4.mjs`.
+- Der Player zeigt gut sichtbar den Status **„Teil 1 · Szenen 1–4"**.
 
 ## Offene Punkte (echter Zugriff erforderlich)
 
-- **Testkonto-Zugang** für die Szenen 5–7 (Speichern, Lernmodus, Fortschritt).
-- **Redaktionelle Freigabe** der Wortinhalte (Seed-Status: „EDITORIAL_REVIEW_REQUIRED",
-  Beispieltexte noch templatiert) – für ein finales Video danach neu aufnehmen.
-- **Professionelle usbekische Sprecherstimme** (Studio-Aufnahme).
-- **Lizenzierte Hintergrundmusik**.
+- **Testkonto-Zugang** für die Szenen 5–7 (Speichern, Lernmodus, Fortschritt) – ohne
+  dokumentiertes Testkonto werden diese Szenen **nicht** als funktionierend dargestellt.
+- **Höhere Stimmqualität:** Studio- oder Cloud-TTS (OpenAI/NeuronAI/Google). Die
+  Projekt-Edge-Functions `/functions/v1/tts` (NeuronAI) und `/functions/v1/voice` (OpenAI)
+  waren zum Produktionszeitpunkt nicht nutzbar (NeuronAI-Key nicht konfiguriert → 503;
+  OpenAI → dauerhaft HTTP 429/Quota). Deshalb die offline-TTS-Stimme als echte,
+  hörbare Zwischenlösung.
+- **Redaktionelle Freigabe** der Wortinhalte (Seed-Status „EDITORIAL_REVIEW_REQUIRED").
+- **Lizenzierte Hintergrundmusik** (optional).
 
 Sobald diese vorliegen: mit `capture-tutorial.mjs` die Rohaufnahme erzeugen, Stimme +
 Musik + Untertitel in einem Schnittprogramm (oder per ffmpeg, siehe README) mischen und

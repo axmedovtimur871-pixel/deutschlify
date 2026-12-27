@@ -1,26 +1,23 @@
-# Rohaufnahmen (Produktions-Zwischenstände)
+# Produktions-Zwischenstände (out/)
 
-Dies ist **kein** fertiges Tutorial-Video, sondern Rohmaterial zur Weiterverarbeitung.
+Dieser Ordner ist der Arbeitsordner der Aufnahme-Pipeline. Rohdateien (`*.webm`,
+`vid_only.mp4`, `vo/`, `voice.wav`) werden hier erzeugt und sind **nicht** eingecheckt.
 
-## `tutorial-raw-scenes1-4.mp4`
+Das **fertige, vertonte** Ergebnis liegt bewusst nicht hier, sondern unter
+`assets/wortschatz/tutorial-part1.mp4` (Teil 1, Szenen 1–4, mit deutschem Ton),
+weil der Player es von dort lädt.
 
-- **Inhalt:** echte Browseraufnahme der Wortschatz-Seite, Szenen 1–4 (0–52 s):
-  Einführung · Themen · Wortkarte · Suche + CEFR-Filter.
-- **Format:** 1920×1080, ~52 s, **stumm** (ohne Sprecherstimme/Musik).
-- **Daten:** die projekteigenen Seed-Daten aus `supabase/seed/data/wortschatz_700.json`
-  (20 reale Themen, reale Wortkarten), per Request-Interception in die echte App
-  gespeist. **Nichts** wurde in die Datenbank geschrieben oder veröffentlicht.
-- **Erzeugt mit:** `docs/wortschatz/capture-scenes-1-4.mjs` + ffmpeg-Trim des Vorlaufs.
+## Pipeline (reproduzierbar)
 
-> Hinweis: Die Wortkarten-Texte (Erklärung/Beispiel) sind die aktuellen Seed-Inhalte
-> mit Status „redaktionelle Prüfung ausstehend". Für das finale Video sollten sie nach
-> der redaktionellen Freigabe neu aufgenommen werden.
+1. **Bild:** `node docs/wortschatz/capture-scenes-1-4.mjs` → `out/<raw>.webm`
+   (echte Browseraufnahme der Live-Seite, projekteigene Seed-Daten, keine DB-Änderung).
+2. **Vorlauf abschneiden:** `ffmpeg -ss <vorlauf> -i out/<raw>.webm -t 55.1 -an … out/vid_only.mp4`.
+3. **Ton + Mux:** `bash docs/wortschatz/make-voiceover.sh`
+   (deutsche TTS-Stimme espeak-ng/mbrola → `assets/wortschatz/tutorial-part1.mp4`).
 
-## Noch offen (für das fertige Video)
+## Noch offen fürs Gesamtvideo
 
 - **Szenen 5–7** (Speichern, Lernmodus, Fortschritt): brauchen ein **Testkonto**
-  (Login). Siehe `docs/wortschatz/capture-tutorial.mjs`.
-- **Usbekische Sprecherstimme** (Studio) und **lizenzierte Musik**.
-- Finaler Schnitt + Untertitel (`assets/wortschatz/tutorial-de.vtt`, `-uz.vtt`) und
-  Export als `assets/wortschatz/tutorial-v1.mp4` (der Player lädt diese Datei dann
-  automatisch). Mux-Befehl siehe `assets/wortschatz/README.md`.
+  (`docs/wortschatz/capture-tutorial.mjs`). Ohne Testzugang nicht als funktionierend
+  darstellbar – daher bewusst nicht enthalten.
+- Studio-/Cloud-Sprecherstimme und lizenzierte Musik (optional) für die Endfassung.
