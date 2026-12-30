@@ -59,7 +59,7 @@ rep("back('Orqaga',()=>openPage('home'))","back('Orqaga',()=>nav('learn'))")
 rep("else if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x])}k.flat().forEach(c=>c!=null&&e.append(c.nodeType?c:document.createTextNode(c)));return e}","else if(x==='text')e.textContent=T(a[x]);else e.setAttribute(x,x==='aria-label'||x==='placeholder'||x==='title'?T(a[x]):a[x])}k.flat().forEach(c=>c!=null&&e.append(c.nodeType?c:document.createTextNode(T(c))));return e}")
 rep("const note=(box,t,bad)=>{box.textContent=t;","const note=(box,t,bad)=>{box.textContent=T(t);")
 region("const getUsers=()=>store.get('users',[]);","function renderAuth(){",rd('accounts.js')+'\n',False)
-region("function renderLevels(){","function showLesson(code,i){",rd('courses.js')+'\n'+rd('course_a1.js')+'\n'+rd('course_ui.js')+'\n'+rd('admin_db.js')+'\n'+rd('lm.js')+'\n'+rd('stu.js')+'\n'+rd('placement.js')+'\n'+rd('pladmin.js')+'\n'+rd('lms.js')+'\n'+rd('studash.js')+'\n'+rd('notif.js')+'\n'+rd('admlive.js')+'\n'+rd('lvlcert_logic.js')+'\n'+rd('cert_pdf.js')+'\n'+rd('certs.js')+'\n'+rd('mvp.js')+'\n'+rd('syncmerge.js')+'\n'+rd('sync.js')+'\n'+rd('wb_l1.js')+'\n'+rd('wb_chapters.js')+'\n'+rd('wb_audio_manifest.js')+'\n'+rd('wb_player.js')+'\n'+rd('workbook.js')+'\n'+rd('mockadmin.js')+'\n'+rd('premium.js')+'\n'+rd('payadmin.js')+'\n',False)
+region("function renderLevels(){","function showLesson(code,i){",rd('courses.js')+'\n'+rd('course_a1.js')+'\n'+rd('course_ui.js')+'\n'+rd('admin_db.js')+'\n'+rd('lm.js')+'\n'+rd('stu.js')+'\n'+rd('placement.js')+'\n'+rd('pladmin.js')+'\n'+rd('lms.js')+'\n'+rd('studash.js')+'\n'+rd('notif.js')+'\n'+rd('admlive.js')+'\n'+rd('lvlcert_logic.js')+'\n'+rd('lvl_items.js')+'\n'+rd('cert_pdf.js')+'\n'+rd('certs.js')+'\n'+rd('mvp.js')+'\n'+rd('syncmerge.js')+'\n'+rd('sync.js')+'\n'+rd('wb_l1.js')+'\n'+rd('wb_chapters.js')+'\n'+rd('wb_audio_manifest.js')+'\n'+rd('wb_player.js')+'\n'+rd('workbook.js')+'\n'+rd('mockadmin.js')+'\n'+rd('premium.js')+'\n'+rd('payadmin.js')+'\n',False)
 region("function renderAuth(){","function aGate(){",rd('auth.js'),False)
 region("const DT=[","\napplyPrefs(true);",rd("dash.js").rstrip("\n"),True)
 for a,b in [("'Ismni kiriting (2–60 belgi).'","'Please enter your name (2 to 60 characters).'"),("'Email noto‘g‘ri.'","'That email address is not valid.'"),
@@ -103,5 +103,5 @@ _vsrc = os.path.join(B, 'vendor'); _vdst = os.path.join(os.path.dirname(os.path.
 if os.path.isdir(_vsrc):
     os.makedirs(_vdst, exist_ok=True)
     for _f in os.listdir(_vsrc):
-        if _f.endswith(('.js','.ttf','.md')): shutil.copy(os.path.join(_vsrc,_f), os.path.join(_vdst,_f))
+        shutil.copy(os.path.join(_vsrc,_f), os.path.join(_vdst,_f))
 print('ok',len(out))

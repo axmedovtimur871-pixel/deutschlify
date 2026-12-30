@@ -1,0 +1,495 @@
+{
+ "version": "dk-level-v1",
+ "items": [
+  {
+   "key": "A1-g1",
+   "level": "A1",
+   "skill": "grammar",
+   "question": "Ich ___ Student.",
+   "text": null,
+   "options": [
+    "bin",
+    "bist",
+    "ist",
+    "sind"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "A1-g2",
+   "level": "A1",
+   "skill": "grammar",
+   "question": "Er ___ aus Berlin.",
+   "text": null,
+   "options": [
+    "komme",
+    "kommt",
+    "kommen",
+    "komm"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A1-v1",
+   "level": "A1",
+   "skill": "vocabulary",
+   "question": "Wie sagt man „uy“ auf Deutsch?",
+   "text": null,
+   "options": [
+    "der Tisch",
+    "das Haus",
+    "die Tür",
+    "der Baum"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A1-v2",
+   "level": "A1",
+   "skill": "vocabulary",
+   "question": "Das Gegenteil von „groß“ ist …",
+   "text": null,
+   "options": [
+    "klein",
+    "lang",
+    "alt",
+    "neu"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "A1-r1",
+   "level": "A1",
+   "skill": "reading",
+   "question": "Wo arbeitet Anna?",
+   "text": "Anna wohnt in Berlin. Sie arbeitet in einem Café.",
+   "options": [
+    "in Berlin",
+    "in einem Café",
+    "in einer Schule",
+    "zu Hause"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A1-r2",
+   "level": "A1",
+   "skill": "reading",
+   "question": "Was macht Max?",
+   "text": "Max hat heute frei. Er geht mit seinem Hund in den Park.",
+   "options": [
+    "Er arbeitet.",
+    "Er geht mit dem Hund in den Park.",
+    "Er schläft.",
+    "Er kocht."
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A2-g1",
+   "level": "A2",
+   "skill": "grammar",
+   "question": "Gestern ___ ich ins Kino gegangen.",
+   "text": null,
+   "options": [
+    "habe",
+    "bin",
+    "hatte",
+    "war"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A2-g2",
+   "level": "A2",
+   "skill": "grammar",
+   "question": "Ich helfe ___ Freund.",
+   "text": null,
+   "options": [
+    "mein",
+    "meinem",
+    "meine",
+    "meinen"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A2-v1",
+   "level": "A2",
+   "skill": "vocabulary",
+   "question": "Man geht zum Arzt, wenn man ___ ist.",
+   "text": null,
+   "options": [
+    "müde",
+    "krank",
+    "fleißig",
+    "lustig"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A2-v2",
+   "level": "A2",
+   "skill": "vocabulary",
+   "question": "Ein anderes Wort für „anfangen“ ist …",
+   "text": null,
+   "options": [
+    "beginnen",
+    "enden",
+    "schließen",
+    "warten"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "A2-r1",
+   "level": "A2",
+   "skill": "reading",
+   "question": "Was kaufen sie?",
+   "text": "Am Samstag gehen wir auf den Markt. Wir kaufen Obst und Brot.",
+   "options": [
+    "Kleider",
+    "Obst und Brot",
+    "Bücher",
+    "Blumen"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A2-r2",
+   "level": "A2",
+   "skill": "reading",
+   "question": "Wann fährt der Zug?",
+   "text": "Der Zug nach Hamburg fährt heute um 9 Uhr. Er hat Verspätung von 15 Minuten.",
+   "options": [
+    "um 8 Uhr",
+    "um 9 Uhr",
+    "um 9.15 Uhr",
+    "um 10 Uhr"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "B1-g1",
+   "level": "B1",
+   "skill": "grammar",
+   "question": "Ich wüsste gern, ___ du heute kommst.",
+   "text": null,
+   "options": [
+    "ob",
+    "dass",
+    "wenn",
+    "weil"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "B1-g2",
+   "level": "B1",
+   "skill": "grammar",
+   "question": "Obwohl es regnete, ___ wir spazieren.",
+   "text": null,
+   "options": [
+    "gehen",
+    "gingen",
+    "gegangen",
+    "ging"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "B1-v1",
+   "level": "B1",
+   "skill": "vocabulary",
+   "question": "„sich bewerben“ bedeutet …",
+   "text": null,
+   "options": [
+    "sich um eine Stelle bemühen",
+    "sich ausruhen",
+    "sich streiten",
+    "sich verirren"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "B1-v2",
+   "level": "B1",
+   "skill": "vocabulary",
+   "question": "Die Firma ___ neue Mitarbeiter.",
+   "text": null,
+   "options": [
+    "sucht",
+    "singt",
+    "schläft",
+    "kocht"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "B1-r1",
+   "level": "B1",
+   "skill": "reading",
+   "question": "Was hat sich geändert?",
+   "text": "Die Bahn hat den Fahrplan geändert. Ab Montag fährt der Zug 10 Minuten früher.",
+   "options": [
+    "der Preis",
+    "der Fahrplan",
+    "das Ziel",
+    "die Strecke"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "B1-r2",
+   "level": "B1",
+   "skill": "reading",
+   "question": "Wie bezahlt man an der neuen Kasse?",
+   "text": "Im Supermarkt gibt es jetzt eine Kasse ohne Personal. Man bezahlt mit Karte.",
+   "options": [
+    "bar",
+    "mit Karte",
+    "mit Gutschein",
+    "gar nicht"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "B2-g1",
+   "level": "B2",
+   "skill": "grammar",
+   "question": "Die Arbeit, ___ ich begonnen habe, ist fast fertig.",
+   "text": null,
+   "options": [
+    "die",
+    "der",
+    "das",
+    "den"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "B2-g2",
+   "level": "B2",
+   "skill": "grammar",
+   "question": "Der Brief, ___ gestern geschrieben wurde, ist verloren gegangen.",
+   "text": null,
+   "options": [
+    "der",
+    "den",
+    "dem",
+    "dessen"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "B2-v1",
+   "level": "B2",
+   "skill": "vocabulary",
+   "question": "„nachhaltig“ bedeutet …",
+   "text": null,
+   "options": [
+    "kurzfristig",
+    "langfristig umweltverträglich",
+    "sehr schnell",
+    "besonders teuer"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "B2-v2",
+   "level": "B2",
+   "skill": "vocabulary",
+   "question": "Die Regierung will die Steuern ___.",
+   "text": null,
+   "options": [
+    "erhöhen",
+    "verlieren",
+    "vergessen",
+    "zerbrechen"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "B2-r1",
+   "level": "B2",
+   "skill": "reading",
+   "question": "Warum fördern Städte Radwege?",
+   "text": "Viele Städte fördern inzwischen Radwege, um den Autoverkehr zu verringern.",
+   "options": [
+    "weil Autos verboten sind",
+    "um den Autoverkehr zu verringern",
+    "für Touristen",
+    "aus Sport"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "B2-r2",
+   "level": "B2",
+   "skill": "reading",
+   "question": "Warum hat die Firma verlagert?",
+   "text": "Die Firma hat ihre Produktion verlagert, weil die Lohnkosten im Ausland niedriger sind.",
+   "options": [
+    "wegen niedriger Lohnkosten im Ausland",
+    "wegen Streiks",
+    "aus Langeweile",
+    "wegen eines neuen Gesetzes"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "C1-g1",
+   "level": "C1",
+   "skill": "grammar",
+   "question": "Hätte er früher reagiert, ___ es nicht so weit gekommen.",
+   "text": null,
+   "options": [
+    "wäre",
+    "würde",
+    "hätte",
+    "ist"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "C1-g2",
+   "level": "C1",
+   "skill": "grammar",
+   "question": "Die Entscheidung, ___ von allen akzeptiert wurde, überraschte viele.",
+   "text": null,
+   "options": [
+    "die",
+    "der",
+    "das",
+    "dessen"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "C1-v1",
+   "level": "C1",
+   "skill": "vocabulary",
+   "question": "„etwas beschönigen“ bedeutet …",
+   "text": null,
+   "options": [
+    "etwas schöner darstellen, als es ist",
+    "etwas reparieren",
+    "etwas verbessern",
+    "etwas verschieben"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "C1-v2",
+   "level": "C1",
+   "skill": "vocabulary",
+   "question": "Der Vorschlag wurde ___ abgelehnt.",
+   "text": null,
+   "options": [
+    "einstimmig",
+    "gestern",
+    "sehr",
+    "wieder"
+   ],
+   "answer": 0
+  },
+  {
+   "key": "C1-r1",
+   "level": "C1",
+   "skill": "reading",
+   "question": "Was verändert die Digitalisierung laut Text?",
+   "text": "Die Digitalisierung verändert nicht nur Arbeitsprozesse, sondern auch die Erwartungen an Bildung.",
+   "options": [
+    "nur das Wetter",
+    "Arbeitsprozesse und Erwartungen an Bildung",
+    "nichts",
+    "nur Produkte"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "C1-r2",
+   "level": "C1",
+   "skill": "reading",
+   "question": "Was ist die Folge für viele Betriebe?",
+   "text": "Trotz wirtschaftlicher Unsicherheit ist die Nachfrage nach Fachkräften gestiegen, was viele Betriebe vor neue Aufgaben stellt.",
+   "options": [
+    "Sie stellen keine Fachkräfte mehr ein.",
+    "Sie stehen vor neuen Aufgaben.",
+    "Sie schließen alle.",
+    "Nichts ändert sich."
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A1-h1",
+   "level": "A1",
+   "skill": "listening",
+   "question": "Wo wohnt Anna?",
+   "text": "Anna: Hallo, ich heiße Anna. Ich wohne in Hamburg und habe zwei Katzen.",
+   "options": [
+    "in Berlin",
+    "in Hamburg",
+    "in Wien",
+    "in Köln"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "A2-h1",
+   "level": "A2",
+   "skill": "listening",
+   "question": "Wann hat die Person den Termin?",
+   "text": "Am Montag habe ich einen Termin beim Zahnarzt um acht Uhr. Danach gehe ich einkaufen.",
+   "options": [
+    "am Dienstag",
+    "am Montag um acht Uhr",
+    "am Freitag",
+    "um neun Uhr"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "B1-h1",
+   "level": "B1",
+   "skill": "listening",
+   "question": "Was sollen die Kunden tun?",
+   "text": "Liebe Kundinnen und Kunden, der Zug nach München fällt heute aus. Bitte nehmen Sie den Bus um zehn Uhr.",
+   "options": [
+    "den Zug nehmen",
+    "den Bus um zehn Uhr nehmen",
+    "zu Hause bleiben",
+    "später kommen"
+   ],
+   "answer": 1
+  },
+  {
+   "key": "B2-h1",
+   "level": "B2",
+   "skill": "listening",
+   "question": "Was ist ein Argument der Arbeitgeber?",
+   "text": "Viele Arbeitnehmer wünschen sich flexible Arbeitszeiten, weil sie Beruf und Familie besser verbinden möchten. Arbeitgeber befürchten allerdings Probleme bei der Abstimmung im Team.",
+   "options": [
+    "Die Arbeitnehmer wollen mehr Geld.",
+    "Die Abstimmung im Team könnte schwierig werden.",
+    "Die Familien sind dagegen.",
+    "Es gibt zu wenig Büros."
+   ],
+   "answer": 1
+  },
+  {
+   "key": "C1-h1",
+   "level": "C1",
+   "skill": "listening",
+   "question": "Wie bewertet der Sprecher die Regelung?",
+   "text": "Ob die neue Regelung tatsächlich zu einer Entlastung führt, bleibt abzuwarten, zumal die Kontrollmechanismen bislang nur unzureichend erprobt sind.",
+   "options": [
+    "Er ist sicher, dass sie wirkt.",
+    "Der Erfolg ist noch ungewiss.",
+    "Er lehnt sie vollständig ab.",
+    "Er hat keine Meinung dazu."
+   ],
+   "answer": 1
+  }
+ ]
+}

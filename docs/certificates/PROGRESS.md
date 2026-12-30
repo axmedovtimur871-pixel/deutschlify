@@ -9,8 +9,9 @@
 - [x] Admin-Bereich für Ausstellung, Widerruf, Protokoll und Zahlen. Ohne Anmeldung nur Zugriffsmeldung geprüft.
 
 ## Nicht fertig
-- [ ] Sprechen: Mikrofon und Transkription nicht getestet. Ohne Freigabe bleibt die Einstufung unvollständig.
-- [ ] Hören: keine lizenzierten oder eigenen Audioinhalte. Ohne Audio kein vollständiges Ergebnis.
+- [x] Sprechen: Gerätespracherkennung und Bewertung über `exam_speak`, im Browser mit Stellvertreter geprüft. Auf echten Geräten offen.
+- [x] Hören: fünf Aufgaben, Vorlesen über die Gerätestimme, Hörtext nie angezeigt. Klang auf Geräten offen.
+- [x] Server-Entscheidung: Ergebnis, Punkte und Ausstellung nur auf dem Server (Befunde 1 bis 6 im SECURITY_REVIEW).
 - [ ] Angemeldeter Ablauf mit echten Daten: Schreiben mit der KI-Bewertung, Speichern, Meine Zertifikate, Admin-Ausstellung. Nur mit Testkonto möglich.
 - [ ] Kursabschluss- und Leistungszertifikate: Vorlagen liegen in der Datenbank, Auslösung fehlt.
 - [ ] Produktion: unverändert. Migration nicht angewendet.
@@ -22,3 +23,8 @@
 - Ablehnungen werden protokolliert und werfen keinen Fehler (sonst würde der Protokolleintrag zurückgerollt).
 - Lizenzfreie, eingebettete Bibliotheken statt externer CDN-Abhängigkeit.
 - Schreiben nutzt die bestehende KI-Funktion, keine neue.
+
+## Phase 2 (PR #56 überarbeitet)
+- Gestaltung geprüft, alle fünf Stufen und Kurs-/Leistungsnachweis gerendert (`design/screens`).
+- Selbstprüfung mit 17 Befunden: `SECURITY_REVIEW.md`.
+- Offen vor Produktion: `is_admin()` prüfen, serverseitige KI-Bewertung, Namensanzeige entscheiden, externe Prüfung.

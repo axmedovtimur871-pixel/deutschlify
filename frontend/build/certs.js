@@ -2,40 +2,11 @@
    Uses lvlcert_logic.js for every decision. Server-side rules live in the migration
    20261231000001_level_certificates.sql (admin-only issuance, duplicates refused, audit trail). */
 
-// ---------- item bank (objective items; writing is scored by the existing AI endpoint; listening and speaking are pending) ----------
-const LVL_BANK = [
- {id:'A1-g1',level:'A1',skill:'grammar',kind:'objective',q:'Ich ___ Student.',opts:['bin','bist','ist','sind'],a:0},
- {id:'A1-g2',level:'A1',skill:'grammar',kind:'objective',q:'Er ___ aus Berlin.',opts:['komme','kommt','kommen','komm'],a:1},
- {id:'A1-v1',level:'A1',skill:'vocabulary',kind:'objective',q:'Wie sagt man „uy“ auf Deutsch?',opts:['der Tisch','das Haus','die Tür','der Baum'],a:1},
- {id:'A1-v2',level:'A1',skill:'vocabulary',kind:'objective',q:'Das Gegenteil von „groß“ ist …',opts:['klein','lang','alt','neu'],a:0},
- {id:'A1-r1',level:'A1',skill:'reading',kind:'objective',text:'Anna wohnt in Berlin. Sie arbeitet in einem Café.',q:'Wo arbeitet Anna?',opts:['in Berlin','in einem Café','in einer Schule','zu Hause'],a:1},
- {id:'A1-r2',level:'A1',skill:'reading',kind:'objective',text:'Max hat heute frei. Er geht mit seinem Hund in den Park.',q:'Was macht Max?',opts:['Er arbeitet.','Er geht mit dem Hund in den Park.','Er schläft.','Er kocht.'],a:1},
- {id:'A2-g1',level:'A2',skill:'grammar',kind:'objective',q:'Gestern ___ ich ins Kino gegangen.',opts:['habe','bin','hatte','war'],a:1},
- {id:'A2-g2',level:'A2',skill:'grammar',kind:'objective',q:'Ich helfe ___ Freund.',opts:['mein','meinem','meine','meinen'],a:1},
- {id:'A2-v1',level:'A2',skill:'vocabulary',kind:'objective',q:'Man geht zum Arzt, wenn man ___ ist.',opts:['müde','krank','fleißig','lustig'],a:1},
- {id:'A2-v2',level:'A2',skill:'vocabulary',kind:'objective',q:'Ein anderes Wort für „anfangen“ ist …',opts:['beginnen','enden','schließen','warten'],a:0},
- {id:'A2-r1',level:'A2',skill:'reading',kind:'objective',text:'Am Samstag gehen wir auf den Markt. Wir kaufen Obst und Brot.',q:'Was kaufen sie?',opts:['Kleider','Obst und Brot','Bücher','Blumen'],a:1},
- {id:'A2-r2',level:'A2',skill:'reading',kind:'objective',text:'Der Zug nach Hamburg fährt heute um 9 Uhr. Er hat Verspätung von 15 Minuten.',q:'Wann fährt der Zug?',opts:['um 8 Uhr','um 9 Uhr','um 9.15 Uhr','um 10 Uhr'],a:1},
- {id:'B1-g1',level:'B1',skill:'grammar',kind:'objective',q:'Ich wüsste gern, ___ du heute kommst.',opts:['ob','dass','wenn','weil'],a:0},
- {id:'B1-g2',level:'B1',skill:'grammar',kind:'objective',q:'Obwohl es regnete, ___ wir spazieren.',opts:['gehen','gingen','gegangen','ging'],a:1},
- {id:'B1-v1',level:'B1',skill:'vocabulary',kind:'objective',q:'„sich bewerben“ bedeutet …',opts:['sich um eine Stelle bemühen','sich ausruhen','sich streiten','sich verirren'],a:0},
- {id:'B1-v2',level:'B1',skill:'vocabulary',kind:'objective',q:'Die Firma ___ neue Mitarbeiter.',opts:['sucht','singt','schläft','kocht'],a:0},
- {id:'B1-r1',level:'B1',skill:'reading',kind:'objective',text:'Die Bahn hat den Fahrplan geändert. Ab Montag fährt der Zug 10 Minuten früher.',q:'Was hat sich geändert?',opts:['der Preis','der Fahrplan','das Ziel','die Strecke'],a:1},
- {id:'B1-r2',level:'B1',skill:'reading',kind:'objective',text:'Im Supermarkt gibt es jetzt eine Kasse ohne Personal. Man bezahlt mit Karte.',q:'Wie bezahlt man an der neuen Kasse?',opts:['bar','mit Karte','mit Gutschein','gar nicht'],a:1},
- {id:'B2-g1',level:'B2',skill:'grammar',kind:'objective',q:'Die Arbeit, ___ ich begonnen habe, ist fast fertig.',opts:['die','der','das','den'],a:0},
- {id:'B2-g2',level:'B2',skill:'grammar',kind:'objective',q:'Der Brief, ___ gestern geschrieben wurde, ist verloren gegangen.',opts:['der','den','dem','dessen'],a:0},
- {id:'B2-v1',level:'B2',skill:'vocabulary',kind:'objective',q:'„nachhaltig“ bedeutet …',opts:['kurzfristig','langfristig umweltverträglich','sehr schnell','besonders teuer'],a:1},
- {id:'B2-v2',level:'B2',skill:'vocabulary',kind:'objective',q:'Die Regierung will die Steuern ___.',opts:['erhöhen','verlieren','vergessen','zerbrechen'],a:0},
- {id:'B2-r1',level:'B2',skill:'reading',kind:'objective',text:'Viele Städte fördern inzwischen Radwege, um den Autoverkehr zu verringern.',q:'Warum fördern Städte Radwege?',opts:['weil Autos verboten sind','um den Autoverkehr zu verringern','für Touristen','aus Sport'],a:1},
- {id:'B2-r2',level:'B2',skill:'reading',kind:'objective',text:'Die Firma hat ihre Produktion verlagert, weil die Lohnkosten im Ausland niedriger sind.',q:'Warum hat die Firma verlagert?',opts:['wegen niedriger Lohnkosten im Ausland','wegen Streiks','aus Langeweile','wegen eines neuen Gesetzes'],a:0},
- {id:'C1-g1',level:'C1',skill:'grammar',kind:'objective',q:'Hätte er früher reagiert, ___ es nicht so weit gekommen.',opts:['wäre','würde','hätte','ist'],a:0},
- {id:'C1-g2',level:'C1',skill:'grammar',kind:'objective',q:'Die Entscheidung, ___ von allen akzeptiert wurde, überraschte viele.',opts:['die','der','das','dessen'],a:0},
- {id:'C1-v1',level:'C1',skill:'vocabulary',kind:'objective',q:'„etwas beschönigen“ bedeutet …',opts:['etwas schöner darstellen, als es ist','etwas reparieren','etwas verbessern','etwas verschieben'],a:0},
- {id:'C1-v2',level:'C1',skill:'vocabulary',kind:'objective',q:'Der Vorschlag wurde ___ abgelehnt.',opts:['einstimmig','gestern','sehr','wieder'],a:0},
- {id:'C1-r1',level:'C1',skill:'reading',kind:'objective',text:'Die Digitalisierung verändert nicht nur Arbeitsprozesse, sondern auch die Erwartungen an Bildung.',q:'Was verändert die Digitalisierung laut Text?',opts:['nur das Wetter','Arbeitsprozesse und Erwartungen an Bildung','nichts','nur Produkte'],a:1},
- {id:'C1-r2',level:'C1',skill:'reading',kind:'objective',text:'Trotz wirtschaftlicher Unsicherheit ist die Nachfrage nach Fachkräften gestiegen, was viele Betriebe vor neue Aufgaben stellt.',q:'Was ist die Folge für viele Betriebe?',opts:['Sie stellen keine Fachkräfte mehr ein.','Sie stehen vor neuen Aufgaben.','Sie schließen alle.','Nichts ändert sich.'],a:1},
-];
-// one writing task per level (AI-scored through the existing exam endpoint), plus pending listening and speaking tasks
+// ---------- assessment (server-authoritative) ----------
+// Item bank: LVL_BANK (questions and options, NO answers) is generated into lvl_items.js.
+// Answers are checked on the server (level_submit_answer). Writing and speaking are scored by the AI endpoint and
+// stored by the server with the text, flagged unverified until an administrator reviews them (admin_confirm_ai_review).
+// Listening text is read aloud by the device voice and is never displayed.
 const LVL_WRITE = {
  A1:'Stell dich vor: Name, Herkunft und Wohnort. Schreib drei kurze Sätze.',
  A2:'Schreib eine kurze Nachricht an einen Freund: Was machst du am Wochenende?',
@@ -43,56 +14,85 @@ const LVL_WRITE = {
  B2:'Beschreibe Vor- und Nachteile von Homeoffice (etwa 120 Wörter).',
  C1:'Nimm Stellung: Sollten Sprachtests für Zuwanderer verpflichtend sein? Begründe deine Meinung (etwa 150 Wörter).',
 };
+const LVL_SPEAK = {
+ A1:'Stell dich vor: Wie heißt du, woher kommst du und was machst du gern?',
+ A2:'Erzähl, was du letztes Wochenende gemacht hast.',
+ B1:'Erklär, warum es gut ist, eine Fremdsprache zu lernen.',
+ B2:'Nimm Stellung: Sollten Städte mehr Radwege bauen? Begründe deine Meinung.',
+ C1:'Diskutiere: Hat die Digitalisierung das Lernen eher verbessert oder verschlechtert?',
+};
 const LVL_LEVELS = ['A1','A2','B1','B2','C1'];
 
-function lvlBuildItems() {
-  const items = LVL_BANK.map(b => ({ id: b.id, level: b.level, skill: b.skill, kind: b.kind, src: b, answered: false, correct: null }));
+function lvlSpeechSupported() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function lvlVoiceSupported() { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); }
+function lvlHasGermanVoice() {
+  if (!lvlVoiceSupported()) return false;
+  return speechSynthesis.getVoices().some(v => /^de[-_]/i.test(v.lang));
+}
+
+function lvlBuildItems(level) {
+  const items = [];
+  for (const b of LVL_BANK) items.push({ id: b.id, level: b.level, skill: b.skill, kind: 'objective', src: b, answered: false, correct: null });
   for (const L of LVL_LEVELS) {
     items.push({ id: L + '-w1', level: L, skill: 'writing', kind: 'ai', src: { task: LVL_WRITE[L] }, answered: false, ai: null });
-    items.push({ id: L + '-s1', level: L, skill: 'speaking', kind: 'ai', src: { task: 'Sprechaufgabe (Mikrofon erforderlich)' }, answered: false, ai: null, pendingReason: 'microphone-not-configured' });
-    items.push({ id: L + '-l1', level: L, skill: 'listening', kind: 'objective', src: { task: 'Hörverstehen (Audio erforderlich)' }, answered: false, correct: null, pendingReason: 'audio-not-configured' });
+    items.push({ id: L + '-s1', level: L, skill: 'speaking', kind: 'ai', src: { task: LVL_SPEAK[L] }, answered: false, ai: null,
+                 pendingReason: lvlSpeechSupported() ? null : 'speech-not-supported' });
   }
+  for (const it of items) if (it.skill === 'listening') it.pendingReason = null;
   return items;
 }
 
-// ---------- assessment UI ----------
 let LVL_STATE = null;
 function lvlIntro(root) {
   root.innerHTML = '';
+  if (!lmsUid()) {
+    root.append(h('section', { class: 'lvl-hero' },
+      h('span', { class: 'lvl-kicker', text: 'Deutsch Kompass · Einstufung' }),
+      h('h1', { text: 'Bitte anmelden' }),
+      h('p', { class: 'lvl-lead', text: 'Für die Einstufung brauchst du ein Konto. Nur so können deine Antworten gespeichert und bewertet werden.' })));
+    return;
+  }
   const picks = LVL_LEVELS.map(L => h('button', { class: 'lvl-pick', type: 'button', 'aria-pressed': String(LVL_STATE && LVL_STATE.declared === L), onclick: () => { LVL_STATE = LVL_STATE || {}; LVL_STATE.declared = L; lvlIntro(root); } }, h('b', { text: L })));
   root.append(h('section', { class: 'lvl-hero' },
     h('span', { class: 'lvl-kicker', text: 'Deutsch Kompass · Einstufung' }),
     h('h1', { text: 'Wo stehst du jetzt?' }),
     h('p', { class: 'lvl-lead', text: 'Wähle dein ungefähres Startniveau. Das ist nur der Ausgangspunkt, nicht das Ergebnis. Die Aufgaben passen sich deinen Antworten an.' })));
   root.append(h('div', { class: 'lvl-picks', role: 'group', 'aria-label': 'Startniveau' }, ...picks));
-  const start = h('button', { class: 'b wz-cta', type: 'button', disabled: !(LVL_STATE && LVL_STATE.declared), onclick: () => lvlStart(root) }, 'Einstufung starten →');
+  const ready = !!(LVL_STATE && LVL_STATE.declared);
+  const start = h('button', { class: 'b wz-cta', type: 'button', onclick: () => lvlStart(root) }, 'Einstufung starten →');
+  start.disabled = !ready; // property, not attribute: an attribute 'false' would still disable the button
   root.append(h('div', { class: 'lvl-actions' }, start));
-  root.append(h('p', { class: 'lvl-note', text: 'Dies ist eine KI-gestützte Diagnose von Deutsch Kompass. Sie ist keine offizielle Prüfung des Goethe-Instituts, von telc oder einer staatlichen Stelle. Ein Zertifikat gibt es nur bei ausreichend belegten Ergebnissen.' }));
-  start.disabled = !(LVL_STATE && LVL_STATE.declared);
+  root.append(h('p', { class: 'lvl-note', text: 'Dies ist eine KI-gestützte Diagnose von Deutsch Kompass. Sie ist keine offizielle Prüfung des Goethe-Instituts, von telc oder einer staatlichen Stelle. Ein Zertifikat gibt es nur bei ausreichend belegten Ergebnissen und nach Prüfung durch einen Administrator.' }));
 }
-function lvlStart(root) {
-  const items = lvlBuildItems();
-  // Listening and speaking need audio and a microphone that are not active yet: they are not attempted,
-  // so the assessment is marked incomplete instead of being scored as wrong answers.
-  for (const it of items) if (it.pendingReason) it.answered = false;
-  // Writing is scored by the AI endpoint, which needs a signed-in account. Without one it is not attempted.
-  if (!lmsUid()) for (const it of items) if (it.kind === 'ai' && it.skill === 'writing') it.pendingReason = 'signin-required';
-  LVL_STATE = { declared: LVL_STATE.declared, level: LVL_STATE.declared, items, index: 0, started: new Date().toISOString(), attemptId: null };
-  lvlStep(root);
+async function lvlStart(root) {
+  root.innerHTML = '';
+  root.append(h('p', { class: 'lvl-note', text: 'Die Einstufung wird vorbereitet …' }));
+  try {
+    const attemptId = await sbRest('POST', 'rpc/level_start_attempt', { p_declared: LVL_STATE.declared });
+    LVL_STATE = { declared: LVL_STATE.declared, level: LVL_STATE.declared, items: lvlBuildItems(), attemptId: String(attemptId), started: new Date().toISOString() };
+    lvlStep(root);
+  } catch (e) {
+    lvlError(root, e);
+  }
 }
-// The next item follows the staircase: the level moves with each answer; within a level the items are used in order.
+function lvlError(root, e) {
+  const msg = String(e && e.message || '');
+  root.innerHTML = '';
+  root.append(h('section', { class: 'lvl-hero' }, h('h1', { text: 'Die Einstufung ist gerade nicht verfügbar' }),
+    h('p', { class: 'lvl-lead', text: /signin|JWT|401|42501|sign in/i.test(msg) ? 'Bitte melde dich erneut an.' : 'Bitte versuche es später noch einmal. Deine bisherigen Antworten sind gespeichert.' })));
+}
+// Next item: the staircase order within the current level, writing and speaking after the objective items of that level.
 function lvlNextItem() {
   const S = LVL_STATE;
   const open = S.items.filter(it => !it.answered && !it.pendingReason);
-  if (!open.length) return null;
-  const atLevel = open.filter(it => it.level === S.level && it.kind !== 'ai' && !it.pendingReason);
+  const atLevel = open.filter(it => it.level === S.level && it.kind === 'objective');
   if (atLevel.length) return atLevel[0];
-  const writing = open.find(it => it.level === S.level && it.skill === 'writing');
-  if (writing) return writing;
-  return open.find(it => !it.pendingReason) || null;
+  const ai = open.find(it => it.level === S.level && it.kind === 'ai');
+  if (ai) return ai;
+  return open.find(it => it.kind === 'objective') || open.find(it => it.kind === 'ai') || null;
 }
 function lvlProgress() {
-  const S = LVL_STATE, total = S.items.length, done = S.items.filter(it => it.answered).length;
+  const S = LVL_STATE, total = S.items.length, done = S.items.filter(it => it.answered || it.pendingReason).length;
   return { total, done };
 }
 function lvlStep(root) {
@@ -100,81 +100,114 @@ function lvlStep(root) {
   root.innerHTML = '';
   const it = lvlNextItem();
   const pr = lvlProgress();
-  const notice = S.items.some(x => x.pendingReason) ? h('p', { class: 'lvl-note', text: 'Hören und Sprechen brauchen Audio und Mikrofon. Diese Teile sind noch nicht aktiv. Schreiben braucht ein angemeldetes Konto. Nicht bearbeitete Teile machen die Einstufung unvollständig, dann gibt es kein Zertifikat.' }) : '';
   root.append(h('div', { class: 'lvl-progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(pr.total), 'aria-valuenow': String(pr.done), 'aria-label': 'Fortschritt' },
     h('i', { style: 'width:' + Math.round(pr.done / pr.total * 100) + '%' }),
     h('span', { text: pr.done + ' von ' + pr.total + ' Aufgaben · Stufe ' + S.level })));
-  root.append(notice);
+  const pend = S.items.filter(x => x.pendingReason && !x.answered);
+  if (pend.length) root.append(h('p', { class: 'lvl-note', text: 'Nicht bewertet: ' + [...new Set(pend.map(x => lvlSkillLabel(x.skill)))].join(', ') + '. Dafür fehlt auf diesem Gerät die Voraussetzung (Sprachausgabe oder Spracherkennung). Ohne diese Teile bleibt die Einstufung unvollständig.' }));
   if (!it) return lvlFinish(root);
   const card = h('article', { class: 'lvl-card' }, h('span', { class: 'lvl-tag', text: it.level + ' · ' + lvlSkillLabel(it.skill) }));
-  if (it.kind === 'ai') {
-    const ta = h('textarea', { class: 'lvl-write', rows: '6', 'aria-label': 'Ihr Text', placeholder: 'Schreibe hier auf Deutsch …' });
-    const out = h('div', { class: 'lvl-feedback', role: 'status' });
-    const send = h('button', { class: 'b wz-cta', type: 'button', onclick: async () => {
-      if (ta.value.trim().length < 20) { out.textContent = 'Schreibe mindestens zwei kurze Sätze.'; return; }
-      send.disabled = true; out.textContent = 'Wird bewertet …';
-      try {
-        const fb = await examFeedback({ type: 'write', task: it.src.task, prompt: '' }, ta.value.trim(), S.level);
-        it.ai = { task: fb.scores.task, grammar: fb.scores.grammar, vocabulary: fb.scores.vocabulary, structure: fb.scores.structure, coherence: fb.scores.coherence };
-        it.answered = true; it.feedback = fb;
-        lvlStep(root);
-      } catch (e) {
-        send.disabled = false;
-        out.textContent = String(e.message) === 'signin' ? 'Für die KI-Bewertung bitte anmelden.' : 'Die KI-Bewertung ist gerade nicht verfügbar. Versuche es später erneut.';
-      }
-    } }, 'Text bewerten');
-    const later = h('button', { class: 'b alt', type: 'button', onclick: () => { it.answered = true; it.pendingReason = 'not-scored'; lvlStep(root); } }, 'Später bewerten');
-    card.append(h('h2', { text: it.src.task }), ta, h('div', { class: 'lvl-actions' }, send, later), out);
-  } else {
-    const s = it.src;
-    if (s.text) card.append(h('blockquote', { class: 'lvl-text', text: s.text }));
-    card.append(h('h2', { text: s.q }));
-    const answers = h('div', { class: 'lvl-answers', role: 'group', 'aria-label': 'Antworten' });
-    s.opts.forEach((o, i) => answers.append(h('button', { class: 'lvl-answer', type: 'button', onclick: () => lvlAnswer(root, it, i) }, h('span', { class: 'lvl-letter', text: 'ABCD'[i] }), h('span', { text: o }))));
-    card.append(answers);
-  }
+  if (it.kind === 'ai' && it.skill === 'speaking') lvlSpeakCard(root, card, it);
+  else if (it.kind === 'ai') lvlWriteCard(root, card, it);
+  else lvlObjectiveCard(root, card, it);
   root.append(card);
 }
 function lvlSkillLabel(s) {
   return { grammar: 'Grammatik', vocabulary: 'Wortschatz', reading: 'Lesen', listening: 'Hören', writing: 'Schreiben', speaking: 'Sprechen' }[s] || s;
 }
-function lvlAnswer(root, it, i) {
-  const S = LVL_STATE;
-  it.answered = true; it.correct = i === it.src.a; it.chosen = i;
-  // staircase: correct moves up, wrong moves down (lvlcert_logic.js)
-  S.level = lvlNextLevel(S.level, it.correct);
-  lvlStep(root);
+function lvlObjectiveCard(root, card, it) {
+  const s = it.src;
+  if (it.skill === 'listening') {
+    const play = h('button', { class: 'b alt', type: 'button', onclick: () => {
+      const u = new SpeechSynthesisUtterance(s.text); u.lang = 'de-DE'; u.rate = 0.9;
+      const v = speechSynthesis.getVoices().find(x => /^de[-_]/i.test(x.lang)); if (v) u.voice = v;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } }, 'Text anhören');
+    card.append(h('h2', { text: 'Hör gut zu und beantworte die Frage.' }), play);
+  } else if (s.text) card.append(h('blockquote', { class: 'lvl-text', text: s.text }));
+  card.append(h('h2', { text: s.question || s.q }));
+  const answers = h('div', { class: 'lvl-answers', role: 'group', 'aria-label': 'Antworten' });
+  (s.options || s.opts).forEach((o, i) => answers.append(h('button', { class: 'lvl-answer', type: 'button', onclick: () => lvlAnswer(root, it, i) }, h('span', { class: 'lvl-letter', text: 'ABCD'[i] }), h('span', { text: o }))));
+  card.append(answers);
 }
-function lvlFinish(root) {
+async function lvlAnswer(root, it, i) {
   const S = LVL_STATE;
-  const items = S.items.map(it => ({ id: it.id, level: it.level, skill: it.skill, kind: it.kind, answered: it.answered && !it.pendingReason, correct: it.correct, ai: it.ai }));
-  const result = lvlScore(items);
-  S.result = result;
+  if (S.busy) return; // ignore repeated taps while the server answers
+  S.busy = true;
+  try {
+    const r = await sbRest('POST', 'rpc/level_submit_answer', { p_attempt: S.attemptId, p_item: it.id, p_choice: i });
+    it.answered = true; it.correct = !!(r && r.correct); it.chosen = i;
+    S.level = lvlNextLevel(S.level, it.correct);
+    S.busy = false;
+    lvlStep(root);
+  } catch (e) { S.busy = false; lvlError(root, e); }
+}
+function lvlWriteCard(root, card, it) {
+  const S = LVL_STATE;
+  const ta = h('textarea', { class: 'lvl-write', rows: '6', 'aria-label': 'Ihr Text', placeholder: 'Schreibe hier auf Deutsch …' });
+  const out = h('div', { class: 'lvl-feedback', role: 'status' });
+  const send = h('button', { class: 'b wz-cta', type: 'button', onclick: async () => {
+    const text = ta.value.trim();
+    if (text.length < 20) { out.textContent = 'Schreibe mindestens zwei kurze Sätze.'; return; }
+    send.disabled = true; out.textContent = 'Wird bewertet …';
+    try {
+      const fb = await examFeedback({ type: 'write', task: it.src.task, prompt: '' }, text, S.level);
+      await sbRest('POST', 'rpc/level_submit_ai', { p_attempt: S.attemptId, p_item: it.id, p_text: text,
+        p_scores: { task: fb.scores.task, grammar: fb.scores.grammar, vocabulary: fb.scores.vocabulary, structure: fb.scores.structure, coherence: fb.scores.coherence } });
+      it.answered = true;
+      lvlStep(root);
+    } catch (e) {
+      send.disabled = false;
+      out.textContent = String(e.message) === 'signin' ? 'Bitte melde dich erneut an.' : 'Die KI-Bewertung ist gerade nicht verfügbar. Versuche es später erneut.';
+    }
+  } }, 'Text bewerten');
+  const later = h('button', { class: 'b alt', type: 'button', onclick: () => { it.pendingReason = 'not-scored'; lvlStep(root); } }, 'Später bewerten');
+  card.append(h('h2', { text: it.src.task }), ta, h('div', { class: 'lvl-actions' }, send, later), out);
+}
+function lvlSpeakCard(root, card, it) {
+  const S = LVL_STATE;
+  const out = h('div', { class: 'lvl-feedback', role: 'status' });
+  const rec = h('button', { class: 'b wz-cta', type: 'button', onclick: () => {
+    const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const r = new R(); r.lang = 'de-DE'; r.interimResults = false; r.maxAlternatives = 1;
+    rec.disabled = true; out.textContent = 'Sprich jetzt …';
+    r.onresult = async (ev) => {
+      const text = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript || '').trim();
+      if (text.length < 20) { rec.disabled = false; out.textContent = 'Das war zu kurz. Sprich mindestens einen vollständigen Satz.'; return; }
+      out.textContent = 'Wird bewertet …';
+      try {
+        const fb = await examFeedback({ type: 'speak', task: it.src.task, prompt: '' }, text, S.level);
+        await sbRest('POST', 'rpc/level_submit_ai', { p_attempt: S.attemptId, p_item: it.id, p_text: text,
+          p_scores: { task: fb.scores.task, grammar: fb.scores.grammar, vocabulary: fb.scores.vocabulary, structure: fb.scores.structure, coherence: fb.scores.coherence } });
+        it.answered = true; lvlStep(root);
+      } catch (e) { rec.disabled = false; out.textContent = 'Die Bewertung ist gerade nicht verfügbar. Versuche es später erneut.'; }
+    };
+    r.onerror = (ev) => { rec.disabled = false; out.textContent = ev.error === 'not-allowed' ? 'Mikrofon ist nicht freigegeben. Erlaube den Zugriff in den Browser-Einstellungen.' : 'Die Aufnahme hat nicht funktioniert. Versuche es noch einmal.'; };
+    try { r.start(); } catch (e) { rec.disabled = false; out.textContent = 'Die Aufnahme kann auf diesem Gerät nicht gestartet werden.'; }
+  } }, 'Aufnehmen');
+  const later = h('button', { class: 'b alt', type: 'button', onclick: () => { it.pendingReason = 'not-scored'; lvlStep(root); } }, 'Später sprechen');
+  card.append(h('h2', { text: it.src.task }), h('div', { class: 'lvl-actions' }, rec, later), out);
+}
+async function lvlFinish(root) {
+  root.innerHTML = '';
+  root.append(h('p', { class: 'lvl-note', text: 'Die Auswertung wird berechnet …' }));
+  let result;
+  try {
+    result = await sbRest('POST', 'rpc/level_finalize_attempt', { p_attempt: LVL_STATE.attemptId });
+  } catch (e) { return lvlError(root, e); }
+  LVL_STATE.result = result;
   root.innerHTML = '';
   const ok = result.status === 'completed';
   root.append(h('section', { class: 'lvl-hero' },
     h('span', { class: 'lvl-kicker', text: 'Ergebnis der Einstufung' }),
     h('h1', { text: ok ? 'Auswertung abgeschlossen' : 'Einstufung unvollständig' }),
-    h('p', { class: 'lvl-lead', text: 'Diagnose: geschätztes Niveau ' + (result.estimatedLevel || '—') + '. Ein Zertifikat wird nur ausgestellt, wenn alle Regeln erfüllt sind.' })));
+    h('p', { class: 'lvl-lead', text: 'Diagnose: geschätztes Niveau ' + (result.estimatedLevel || '—') + '. Ein Zertifikat wird nur ausgestellt, wenn alle Regeln erfüllt sind und ein Administrator die Schreib- und Sprechantworten geprüft hat.' })));
   root.append(h('div', { class: 'lvl-grid' },
     h('div', { class: 'lvl-card' }, h('h3', { text: 'Zertifizierbares Niveau' }), h('b', { class: 'lvl-big', text: result.certifiableLevel || 'noch keins' })),
     h('div', { class: 'lvl-card' }, h('h3', { text: 'Geschätztes Niveau (Diagnose)' }), h('b', { class: 'lvl-big', text: result.estimatedLevel || '—' }))));
-  if (result.missingSkills.length) root.append(h('div', { class: 'lvl-card lvl-warn' }, h('h3', { text: 'Fehlende Nachweise' }), h('p', { text: result.missingSkills.map(lvlSkillLabel).join(', ') })));
-  if (result.reasons.length) root.append(h('div', { class: 'lvl-card' }, h('h3', { text: 'Begründung' }), h('ul', {}, ...result.reasons.map(r => h('li', { text: r })))));
-  root.append(h('p', { class: 'lvl-note', text: 'Dies ist eine KI-gestützte Diagnose von Deutsch Kompass, kein offizielles Prüfungsergebnis. Konfiguration ' + result.version + '.' }));
-  lvlSave(S, result);
-}
-async function lvlSave(S, result) {
-  const uid = lmsUid();
-  if (!uid) return;
-  try {
-    const att = await sbRest('POST', 'level_assessment_attempts', { user_id: uid, declared_level: S.declared, status: result.status === 'completed' ? 'completed' : 'abandoned', config_version: result.version, result, completed_at: new Date().toISOString() });
-    const id = att && att[0] && att[0].id;
-    if (id) {
-      const rows = S.items.filter(it => it.answered && !it.pendingReason).map(it => ({ attempt_id: id, item_key: it.id, level: it.level, skill: it.skill, kind: it.kind === 'ai' ? 'ai' : 'objective', correct: it.kind === 'ai' ? null : !!it.correct, ai_scores: it.ai ? it.ai : null }));
-      if (rows.length) await sbRest('POST', 'level_assessment_answers', rows, { Prefer: 'return=minimal' });
-    }
-  } catch (e) { /* the result stays on screen; saving is retried on the next completion */ }
+  if ((result.missingSkills || []).length) root.append(h('div', { class: 'lvl-card lvl-warn' }, h('h3', { text: 'Fehlende Nachweise' }), h('p', { text: result.missingSkills.map(lvlSkillLabel).join(', ') })));
+  if ((result.reasons || []).length) root.append(h('div', { class: 'lvl-card' }, h('h3', { text: 'Begründung' }), h('ul', {}, ...result.reasons.map(r => h('li', { text: r })))));
+  root.append(h('p', { class: 'lvl-note', text: 'Dies ist eine KI-gestützte Diagnose von Deutsch Kompass, kein offizielles Prüfungsergebnis. Konfiguration ' + (result.version || '') + '.' }));
 }
 
 // ---------- verification (public) ----------
@@ -269,7 +302,12 @@ async function certAdminMain() {
       const cert = a.result && a.result.certifiableLevel ? 'zertifizierbar: ' + a.result.certifiableLevel : 'nicht zertifizierbar (' + ((a.result && a.result.status) || '?') + ')';
       root.append(h('article', { class: 'cert-row' },
         h('div', {}, h('b', { text: 'Einstufung ' + a.id.slice(0, 8) }), h('small', { text: 'Start: ' + a.declared_level + ' · ' + cert + ' · ' + new Date(a.completed_at).toLocaleDateString('de-DE') })),
-        h('div', { class: 'cert-actions' }, sel, h('button', { class: 'b', type: 'button', onclick: async () => {
+        h('div', { class: 'cert-actions' }, sel,
+          h('button', { class: 'b alt', type: 'button', onclick: async () => {
+            try { const r = await sbRest('POST', 'rpc/admin_confirm_ai_review', { p_attempt: a.id }); msg.textContent = 'Geprüft: ' + r.reviewed_items + ' Schreib- oder Sprechantworten.'; }
+            catch (e) { msg.textContent = 'Fehler: ' + e.message; }
+          } }, 'KI-Antworten geprüft'),
+          h('button', { class: 'b', type: 'button', onclick: async () => {
           try {
             const r = await sbRest('POST', 'rpc/admin_issue_level_certificate', { p_attempt: a.id, p_level: sel.value });
             msg.textContent = r && r.ok ? 'Ausgestellt.' : 'Nicht ausgestellt: ' + (r && r.reason);
