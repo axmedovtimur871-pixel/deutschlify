@@ -164,7 +164,7 @@ function crLesson(no){
         crEl('td',null,crEl('b',null,v[0]),v[3]?crEl('small','muted','Ko‘plik: '+v[3]):''),
         crEl('td',null,v[1]),
         crEl('td',null,crEl('span',null,v[4]),crEl('small','muted',v[5])),
-        crEl('td',null,crBtn('🔊',()=>crSpeak(v[0]),'b alt course-say'))))))));
+        crEl('td',null,crBtn(ic('speaker'),()=>crSpeak(v[0]),'b alt course-say'))))))));
 
   const gram=crSec('3. Grammatik',...L.grammar.map(g=>crEl('div','course-gram',
     crEl('h5',null,g.t),
@@ -178,7 +178,7 @@ function crLesson(no){
 
   const dlg=crSec('5. Dialog: '+L.dialog.title,...L.dialog.lines.map(l=>crEl('div','course-line',
     crEl('div',null,crEl('b',null,l[0]),crEl('div',null,l[1]),crEl('small','muted',l[2])),
-    crBtn('🔊',()=>crSpeak(l[1]),'b alt course-say'))));
+    crBtn(ic('speaker'),()=>crSpeak(l[1]),'b alt course-say'))));
 
   /* Exercises: immediate feedback, the lesson records them as done when all are right. */
   const exSt=L.exercises.map(()=>({}));

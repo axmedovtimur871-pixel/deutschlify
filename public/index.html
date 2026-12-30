@@ -2797,6 +2797,37 @@ body.app .wz-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:1100px){body.app .wz-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){body.app .wz-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* =====================================================================
+   DESIGN SYSTEM FOUNDATION (see docs/redesign/DESIGN_SYSTEM.md)
+   One scale for radius, elevation, type and spacing. Components use these names.
+   ===================================================================== */
+:root{
+  --ds-radius-sm:10px;   /* inputs, chips, small controls */
+  --ds-radius-md:14px;   /* buttons, list rows */
+  --ds-radius-lg:18px;   /* cards and panels */
+  --ds-radius-xl:24px;   /* hero and large surfaces */
+  --ds-shadow-1:0 1px 2px rgba(11,30,61,.05);
+  --ds-shadow-2:0 8px 24px -14px rgba(11,30,61,.22);
+  --ds-shadow-3:0 24px 48px -24px rgba(11,30,61,.34);
+  --ds-focus:0 0 0 3px #fff,0 0 0 5px #D72631;
+  --ds-ease:cubic-bezier(.2,.7,.2,1);
+  --ds-dur:180ms;
+}
+:root[data-theme="dark"]{
+  --ds-focus:0 0 0 3px #0A1830,0 0 0 5px #FFC107;
+}
+/* Visible keyboard focus everywhere (never remove the ring; use this one) */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:none;box-shadow:var(--ds-focus);border-radius:inherit}
+/* Touch targets: at least 44px on every interactive control in the app and landing */
+body.app :where(button.b,a.b,button.iconb,.sb-i,.wz-tab,.wz-chip,.star){min-height:44px}
+/* Reduced motion: no decorative animation or transition for people who ask for less motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* Icons: one size system, currentColor, never emoji */
+.ic{display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 20px}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -6784,7 +6815,7 @@ function crLesson(no){
         crEl('td',null,crEl('b',null,v[0]),v[3]?crEl('small','muted','Ko‘plik: '+v[3]):''),
         crEl('td',null,v[1]),
         crEl('td',null,crEl('span',null,v[4]),crEl('small','muted',v[5])),
-        crEl('td',null,crBtn('🔊',()=>crSpeak(v[0]),'b alt course-say'))))))));
+        crEl('td',null,crBtn(ic('speaker'),()=>crSpeak(v[0]),'b alt course-say'))))))));
 
   const gram=crSec('3. Grammatik',...L.grammar.map(g=>crEl('div','course-gram',
     crEl('h5',null,g.t),
@@ -6798,7 +6829,7 @@ function crLesson(no){
 
   const dlg=crSec('5. Dialog: '+L.dialog.title,...L.dialog.lines.map(l=>crEl('div','course-line',
     crEl('div',null,crEl('b',null,l[0]),crEl('div',null,l[1]),crEl('small','muted',l[2])),
-    crBtn('🔊',()=>crSpeak(l[1]),'b alt course-say'))));
+    crBtn(ic('speaker'),()=>crSpeak(l[1]),'b alt course-say'))));
 
   /* Exercises: immediate feedback, the lesson records them as done when all are right. */
   const exSt=L.exercises.map(()=>({}));
@@ -9014,7 +9045,7 @@ function mvpMain(){
   const doneNo=new Set(sum.perChapter.filter(c=>c.complete).map(c=>c.no));
   const nextLes=WB_LESSONS.find(l=>{const ch=WB_CHAPTERS.find(w=>w.id===l.id);return !(ch&&doneNo.has(ch.no))})||null;
   const nextChap=nextLes?WB_CHAPTERS.find(w=>w.id===nextLes.id):null;
-  const tile=(ico,t,sub,tone)=>h('div',{class:'mv-tile tone-'+tone},h('span',{class:'mv-tile-ic','aria-hidden':'true',text:ico}),h('div',{},h('b',{text:t}),h('small',{text:sub})));
+  const tile=(ico,t,sub,tone)=>h('div',{class:'mv-tile tone-'+tone},h('span',{class:'mv-tile-ic','aria-hidden':'true'},ic(ico)),h('div',{},h('b',{text:t}),h('small',{text:sub})));
 
   // Hero: greeting (real name when signed in), primary action = continue learning
   root.append(h('section',{class:'mv-hero'},
@@ -9029,10 +9060,10 @@ function mvpMain(){
 
   // Four module tiles (descriptions of existing modules)
   root.append(h('div',{class:'mv-tiles'},
-    tile('▤','Tizimli darslar','A1 · Hallo, ich bin …','red'),
-    tile('✎','Amaliy mashqlar','Lug‘at va grammatika','amber'),
-    tile('✓','Mock testlar','Test imtihoni','pink'),
-    tile('▥','Progress nazorati','O‘z natijalaringiz','green')));
+    tile('learn','Tizimli darslar','A1 · Hallo, ich bin …','red'),
+    tile('vocab','Amaliy mashqlar','Lug‘at va grammatika','amber'),
+    tile('mock','Mock testlar','Test imtihoni','pink'),
+    tile('stats','Progress nazorati','O‘z natijalaringiz','green')));
 
   // Two-column body
   const left=h('div',{class:'mv-col'});
@@ -9866,7 +9897,7 @@ async function pmPricing(){
       h('p',{class:'pm-sub',text:'Deutsch Kompass bilan nemis tilini tartibli o‘rganing, bilimlaringizni sinab ko‘ring va maqsadingiz sari individual reja asosida harakat qiling.'}),
       sub&&Date.parse(sub.ends_at)>Date.now()?h('p',{class:'pm-note',text:'Sizda faol obuna bor: '+pmDate(sub.ends_at)+' gacha.'}):'',
       pend?h('button',{class:'b alt',type:'button',text:'To‘lov holatini ko‘rish',onclick:()=>nav('paystatus')}):''));
-    root.append(h('div',{class:'pm-feats'},...PM_FEATURES.map(f=>h('div',{class:'pm-feat'},h('span',{class:'pm-ico',text:f[0]}),h('b',{text:f[1]}),h('small',{class:'tr',text:f[2]})))));
+    root.append(h('div',{class:'pm-feats'},...PM_FEATURES.map(f=>h('div',{class:'pm-feat'},h('span',{class:'pm-ico','aria-hidden':'true'},ic(f[0])),h('b',{text:f[1]}),h('small',{class:'tr',text:f[2]})))));
     const ref=pmMonthlyRef(PM.plans);
     root.append(h('h3',{text:'Tarif rejalari'}),h('div',{class:'pm-plans'},...PM.plans.map(p=>pmPlanCard(p,ref))));
     root.append(h('h3',{text:'Savollar'}),h('div',{class:'pm-faq'},...PM_FAQ.map(([q,a])=>h('details',{class:'card'},h('summary',{text:q}),h('p',{class:'tr',text:a})))));
@@ -9895,14 +9926,14 @@ function pmPlanCard(p,ref){
   return card;
 }
 const PM_FEATURES=[
-  ['🧭','Tartibli A1–C2 tizimi','Darajalar, kichik darajalar va 144 ta dars o‘rni'],
-  ['🎬','Video darslar','Har bir dars uchun video va skript'],
-  ['📄','Lug‘at PDF fayllari','Ko‘rish va (ruxsat etilsa) yuklab olish'],
-  ['✅','Interaktiv testlar','Darhol natija va tushuntirish'],
-  ['📝','Mock imtihonlar','Lesen, Hören, Schreiben, Sprechen mashqlari'],
-  ['🗺️','Shaxsiy o‘quv yo‘li','Natijalaringizga asoslangan reja va haftalik vazifalar'],
-  ['📈','Progress va tarix','O‘qish tarixi va imtihon natijalari'],
-  ['🔔','Bildirishnomalar','To‘lov va obuna holati haqida xabar'],
+  ['route','Tartibli A1–C2 tizimi','Darajalar, kichik darajalar va 144 ta dars o‘rni'],
+  ['video','Video darslar','Har bir dars uchun video va skript'],
+  ['file','Lug‘at PDF fayllari','Ko‘rish va (ruxsat etilsa) yuklab olish'],
+  ['check','Interaktiv testlar','Darhol natija va tushuntirish'],
+  ['target','Mock imtihonlar','Lesen, Hören, Schreiben, Sprechen mashqlari'],
+  ['map','Shaxsiy o‘quv yo‘li','Natijalaringizga asoslangan reja va haftalik vazifalar'],
+  ['trend','Progress va tarix','O‘qish tarixi va imtihon natijalari'],
+  ['bell','Bildirishnomalar','To‘lov va obuna holati haqida xabar'],
 ];
 const PM_FAQ=[
   ['Qanday to‘lov qilaman?','Tarifni tanlang, ko‘rsatilgan karta yoki hisob raqamiga aniq summani o‘tkazing, so‘ng to‘lov screenshot’ini yuklang.'],
@@ -11718,6 +11749,15 @@ function badges(c){
 /*DASH_END*/
 /* --- UI helpers: icons, toast, modal, count-up --- */
 const IC={
+  speaker:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+  video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  check:'<path d="M5 12.5 10 17l9-10"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
   crown:'<path d="M3 8l4.5 4L12 6l4.5 6L21 8l-2 11H5L3 8z"/>',
