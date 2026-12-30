@@ -10,7 +10,7 @@ const MVP_ONLY=true;
 window.MVP_ONLY=MVP_ONLY; // shared flag for other modules (e.g. exam.js hides Speaking in MVP)
 const MVP_NAV=[['home','Bosh sahifa','home'],['lessons','Deutsch lernen','learn'],['vocab','Wortschatz','vocab'],['stats','Mening progressim','stats'],['profile','Profil','profile']];
 const MVP_BAR=[['home','Bosh sahifa'],['lessons','Lernen'],['vocab','So‘zlar'],['stats','Progress'],['profile','Profil']];
-const TITLE={vocab:'Wortschatz',workbook:'Arbeitsbuch',mvp:'Bosh sahifa',admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+const TITLE={vocab:'Wortschatz',lvl:'Einstufung',certs:'Meine Zertifikate',verify:'Zertifikat prüfen',certadm:'Zertifikate verwalten',workbook:'Arbeitsbuch',mvp:'Bosh sahifa',admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
 const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
 const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
 const PK={'p-mvp':'home','p-admlive':'admlive','p-notif':'mitteilungen','p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
@@ -42,6 +42,10 @@ window.nav=function(key,arg){
   else if(key==='mitteilungen'){openPage('p-notif');notifMain()}
   else if(key==='admlive'){openPage('p-admlive');alMain()}
   else if(key==='workbook'){openPage('p-workbook');wbMain()}
+  else if(key==='lvl'){openPage('p-lvl');lvlIntro($('lvl-root'))}
+  else if(key==='verify'){openPage('p-cert');certVerifyMain(arg)}
+  else if(key==='certs'){openPage('p-cert');certMyMain()}
+  else if(key==='certadm'){openPage('p-cert');certAdminMain()}
   else if(PAGE[key])openPage(PAGE[key]);
   else if(key==='teacher'){openPage('p-teacher');vLehrer(arg)}
   else if(key==='speak'){openPage('p-sprechen');vSpeak()}
@@ -112,7 +116,7 @@ window.shellRender=function(){
     sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l,k==='assess'?'goals':null)));
   }
   if(u&&(u.role==='teacher'||u.role==='admin'||u.role==='super_admin')){sn.append(item('teach','Dars paneli','teacher'))}
-  if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(h('div',{class:'sb-label',text:'Verwaltung'}),item('admin','Dashboard','home'),item('groups','Gruppen','teacher'),item('admin','Benutzer','profile'),item('admlive','Live-Planung','mic'),h('div',{class:'sb-label',text:'Weitere'}),item('ladmin','Lesson management','admin'),item('pladmin','Placement exams','admin'),item('mockadm','Mock Test (telc)','admin'),item('payadmin','Payments & subscriptions','admin'))}
+  if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(h('div',{class:'sb-label',text:'Verwaltung'}),item('admin','Dashboard','home'),item('groups','Gruppen','teacher'),item('admin','Benutzer','profile'),item('admlive','Live-Planung','mic'),item('certadm','Zertifikate','admin'),h('div',{class:'sb-label',text:'Weitere'}),item('ladmin','Lesson management','admin'),item('pladmin','Placement exams','admin'),item('mockadm','Mock Test (telc)','admin'),item('payadmin','Payments & subscriptions','admin'))}
   // Premium promo card (reference). Visual only: the action is disabled until Premium opens.
   sn.append(h('div',{class:'sb-prem','aria-hidden':'false'},h('span',{class:'sb-prem-ic','aria-hidden':'true'},ic('crown')),h('b',{text:'Premium'}),h('p',{text:'Barcha kurslar va qo‘shimcha imkoniyatlar'}),(function(){const b=h('button',{class:'b sb-prem-b',text:'Tez orada'});b.disabled=true;return b})()));
   const sf=$('sb-foot');sf.innerHTML='';
@@ -186,5 +190,10 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
 
 shellRender();
 if(location.hash==='#admin')chkAdmin();
-else if(curUser())nav('home');
+else if(curUser()&&!/^#verify\//.test(location.hash))nav('home'); // a verification link must open the verification page, also when signed in
+})();
+;(()=>{const openVerify=()=>{const m=/^#verify\/([A-Za-z0-9]+)$/.exec(location.hash);if(m)nav('verify',m[1])};
+  openVerify();
+  // an open app receives a verification link as a hash change, not as a new page load
+  window.addEventListener('hashchange',openVerify);
 })();
