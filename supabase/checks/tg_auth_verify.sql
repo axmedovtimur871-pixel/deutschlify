@@ -1,5 +1,6 @@
 -- DEUTSCH KOMPASS · Telegram Mini App — read-only pre/post verification for profiles.telegram_id
--- Safe to run anytime: SELECT only, changes nothing. Run before and after the _drafts migration.
+-- Safe to run anytime: SELECT only, changes nothing. Used before/after the telegram_id migration
+-- (supabase/migrations/20261230153959_profiles_telegram_id.sql, applied 2026-12-30).
 
 -- 1) Does the column exist, and is it the right type / nullable?
 select 'profiles.telegram_id column' as check,

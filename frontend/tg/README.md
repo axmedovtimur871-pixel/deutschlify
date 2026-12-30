@@ -53,16 +53,20 @@ Boshqaruv (Dashboard), Darslar (Lessons — real `course_levels` locks + lesson 
 flashcards, real synced data), Imtihonlar (Prüfungen — real `exam_attempts` results + web hand-off), Profil
 (real `profiles` edit, sign out). Telegram Back Button, safe areas, loading/empty/error states are covered.
 
-## Production steps still required (NOT done from the dev session)
+## Go-live status
 
-These are external/production actions the owner performs:
+Done:
+- **`TELEGRAM_BOT_TOKEN`** set by owner as a Supabase function secret (confirmed name-only).
+- **`tg-auth` deployed** (`verify_jwt=false`, ACTIVE); live smoke test returns `401 invalid_init_data` for an
+  unsigned request, confirming the secret is wired and signatures are enforced.
+- **profiles migration applied** and verified (`20261230153959_profiles_telegram_id.sql`).
 
-1. Create the bot in @BotFather; set the Mini App URL to `https://deutschkompass.uz/tg`.
-2. Deploy the edge function: `supabase functions deploy tg-auth` and set the secret
-   `supabase secrets set TELEGRAM_BOT_TOKEN=…` (never commit it).
-3. Apply the profiles migration: move `supabase/migrations/_drafts/20261230000001_profiles_telegram_id.sql`
-   into `supabase/migrations/` and run the migration (verify first with `supabase/checks/tg_auth_verify.sql`).
-4. Deploy hosting so `public/tg/` is live (`firebase deploy --only hosting`).
+Remaining owner steps (external; not done from the dev session):
+1. Deploy hosting so `public/tg/` is live: `firebase deploy --only hosting` → `https://deutschkompass.uz/tg`
+   (needs Firebase credentials, which the Claude Cloud session does not have — run where you are logged in).
+2. In **@BotFather**, set the bot's Menu Button / Mini App URL to `https://deutschkompass.uz/tg`.
+
+See `docs/telegram-mini-app-deploy.md` for the detailed runbook.
 
 ## Known follow-ups
 

@@ -222,11 +222,12 @@ Dark tema ham to‘liq (`v2.css:31-48`, deep navy). Brend — Germaniya bayrog�
 
 Hammasi **qo‘shimcha fayl** — production manbalari (`public/index.html`, `index.html`, `frontend/t/`, `frontend/build/`) o‘zgarmagan (git bilan tasdiqlandi).
 
-### Server (draft — deploy/qo‘llanmaydi)
+### Server (deploy va migratsiya qo‘llandi)
+> Yangilanish (2026-12-30): `tg-auth` Supabase'ga deploy qilindi (`verify_jwt=false`, ACTIVE) va `TELEGRAM_BOT_TOKEN` sekreti ulandi (jonli smoke-test: imzosiz → 401); `profiles.telegram_id` migratsiyasi production'ga qo‘llandi va tasdiqlandi. Hosting deploy va BotFather URL hali egasida.
 - `supabase/functions/tg-auth/index.ts` — Telegram `initData` HMAC imzosini **faqat serverda** bot token bilan tekshiradi (`auth_date` muddati bilan), `profiles.telegram_id` bo‘yicha Supabase user topadi/yaratadi va **haqiqiy Supabase sessiya** chiqaradi (admin `generateLink` → `verifyOtp` naqshi). Mavjud edge funksiyalar (ai, send-email) uslubiga mos.
-- `supabase/migrations/_drafts/20261230000001_profiles_telegram_id.sql` — `profiles` ga `telegram_id bigint` (NULLable, partial unique) qo‘shuvchi additiv, idempotent migratsiya. `_drafts/` da — Supabase CLI uni avtomatik qo‘llamaydi.
+- `supabase/migrations/20261230153959_profiles_telegram_id.sql` — `profiles` ga `telegram_id bigint` (NULLable, partial unique) qo‘shuvchi additiv, idempotent migratsiya. **Production'ga qo‘llandi (2026-12-30)** va tasdiqlandi: ustun+indeks bor, 76 ta mavjud qator o‘zgarmagan, RLS/policy va `user_data` tegilmagan.
 - `supabase/checks/tg_auth_verify.sql` — faqat o‘qiydigan oldin/keyin tekshiruvi (ustun, indeks, RLS, `user_data` policy'lari joyida ekani).
-- `supabase/rollback/20261230000001_profiles_telegram_id_down.sql` — rollback draft.
+- `supabase/rollback/20261230153959_profiles_telegram_id_down.sql` — rollback (migratsiyani qaytaradi).
 
 ### Frontend (ishlaydigan, build qilingan)
 - `frontend/tg/` manbalari + `frontend/tg/build.py` → `public/tg/index.html` (reproduksiya tekshirildi).

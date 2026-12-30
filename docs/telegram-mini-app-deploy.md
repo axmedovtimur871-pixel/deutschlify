@@ -80,20 +80,18 @@ listed. (The dashboard Secrets page shows the same: name present, value hidden.)
 - [x] **`TELEGRAM_BOT_TOKEN` secret** — set by owner in the dashboard; confirmed name-only, value never read.
 - [x] **`tg-auth` deployed** (project `ajrblgdfumbjebdijrhj`, `verify_jwt=false`, ACTIVE). Live smoke test:
       unsigned request → `401 invalid_init_data` (secret is wired; a missing secret would return `503`).
-- [ ] **DB migration `profiles.telegram_id`** — validated locally, **held for owner review** (see below). Not applied.
+- [x] **DB migration `profiles.telegram_id`** — applied to `ajrblgdfumbjebdijrhj` (version `20261230153959`) and
+      verified: column + partial-unique index present, 76 existing rows unchanged, RLS/policies unchanged,
+      `user_data` untouched. Rollback: `supabase/rollback/20261230153959_profiles_telegram_id_down.sql`.
 - [ ] **Hosting deploy** of `public/tg/` — pending (needs Firebase credentials; see note).
 - [ ] **BotFather Mini App URL** — pending (manual owner step; see note).
 
 ## Remaining steps (still NOT done)
-1. **Apply the DB migration (after review):** verify first with `supabase/checks/tg_auth_verify.sql` (read-only),
-   then move `supabase/migrations/_drafts/20261230000001_profiles_telegram_id.sql` into `supabase/migrations/`
-   and run it. Rollback: `supabase/rollback/20261230000001_profiles_telegram_id_down.sql`. Apply this **before
-   go-live**: until then `tg-auth` matches users by their deterministic email instead of the telegram_id link.
-2. **Deploy hosting** so `public/tg/` is live. This repo deploys via Firebase Hosting (`firebase.json`, serves
+1. **Deploy hosting** so `public/tg/` is live. This repo deploys via Firebase Hosting (`firebase.json`, serves
    `public/`). It needs Firebase credentials, which are **not** available in the Claude Cloud session, so run it
    from a machine that is logged in: `firebase deploy --only hosting` → serves `https://deutschkompass.uz/tg`.
    (Do not paste a `FIREBASE_TOKEN` into chat; run the deploy where you are already authenticated.)
-3. **Point the bot** at the Mini App URL in **@BotFather** (manual, keeps the token off any machine here):
+2. **Point the bot** at the Mini App URL in **@BotFather** (manual, keeps the token off any machine here):
    `/mybots` → select the bot → **Bot Settings → Menu Button** (or **Configure Mini App**) → set URL to
    `https://deutschkompass.uz/tg`. Do this after step 2 so the URL resolves.
 
