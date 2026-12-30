@@ -64,6 +64,10 @@ function mvpMain(){
   root.append(h('div',{class:'mv-body'},left,right));
 
   // Bottom row: next lesson (real), flashcards, workbook
+  root.append(h('section',{class:'mv-card mv-cert'},
+    h('div',{class:'mv-card-h'},h('h3',{text:'Einstufung und Zertifikate'})),
+    h('p',{class:'tr',text:'Finde dein Niveau heraus und sieh deine Zertifikate.'}),
+    h('div',{class:'mv-actions'},h('button',{class:'b mv-cta sm',onclick:()=>nav('lvl')},'Einstufung starten →'),h('button',{class:'b mv-ghost sm',onclick:()=>nav('certs')},'Meine Zertifikate'))));
   root.append(h('div',{class:'mv-bottom'},
     h('section',{class:'mv-card'},
       h('div',{class:'mv-card-h'},h('h3',{text:'Keyingi dars'})),

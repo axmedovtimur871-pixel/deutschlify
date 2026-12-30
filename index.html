@@ -2828,6 +2828,62 @@ body.app :where(button.b,a.b,button.iconb,.sb-i,.wz-tab,.wz-chip,.star){min-heig
 .ic{display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 20px}
 .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+/* ===== Level assessment, certificates and verification (Deutsch Kompass design) ===== */
+body.app #lvl-root,body.app #cert-root{display:grid;gap:18px;padding-bottom:24px}
+body.app .lvl-hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 36px;color:#fff;background:linear-gradient(125deg,#0B1E3D 0%,#1E2A6B 62%,#3B2A8C 100%)}
+body.app .lvl-hero h1{color:#fff;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.1}
+body.app .lvl-kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,193,7,.16);color:#FFC107;font-size:12px;font-weight:700;letter-spacing:.02em}
+body.app .lvl-lead{margin:0;color:rgba(255,255,255,.86);font-size:16px;line-height:1.55;max-width:58ch}
+body.app .lvl-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+body.app .lvl-pick{min-height:84px;border-radius:18px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;display:grid;place-items:center;transition:transform .18s var(--ds-ease),border-color .18s,box-shadow .18s}
+body.app .lvl-pick b{font-size:26px;font-weight:800}
+body.app .lvl-pick:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+body.app .lvl-pick[aria-pressed="true"]{border-color:#7C3AED;background:#F5F3FF;box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+:root[data-theme="dark"] body.app .lvl-pick[aria-pressed="true"]{background:rgba(124,58,237,.18);border-color:#A78BFA}
+body.app .lvl-actions{display:flex;gap:10px;flex-wrap:wrap}
+body.app .lvl-note{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+body.app .lvl-progress{position:relative;height:40px;border-radius:14px;background:var(--bg-2);overflow:hidden;border:1px solid var(--line)}
+body.app .lvl-progress i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#7C3AED,#2563EB);transition:width .45s var(--ds-ease)}
+body.app .lvl-progress span{position:relative;display:flex;align-items:center;height:100%;padding:0 14px;font-size:13px;font-weight:600;color:var(--ink)}
+body.app .lvl-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--sh-2);display:grid;gap:14px;animation:lvlIn .35s var(--ds-ease) both}
+@keyframes lvlIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.app .lvl-tag{justify-self:start;padding:4px 10px;border-radius:999px;background:#EDE9FE;color:#6D28D9;font-size:12px;font-weight:700}
+:root[data-theme="dark"] body.app .lvl-tag{background:rgba(167,139,250,.18);color:#C4B5FD}
+body.app .lvl-card h2{margin:0;font-size:20px;line-height:1.35;color:var(--ink)}
+body.app .lvl-text{margin:0;padding:14px 16px;border-left:3px solid #FFC107;background:var(--bg);border-radius:12px;color:var(--ink-2);font-size:16px;line-height:1.6}
+body.app .lvl-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.app .lvl-answer{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;transition:border-color .18s,transform .18s var(--ds-ease),background .18s}
+body.app .lvl-answer:hover{border-color:#7C3AED;transform:translateY(-1px);background:#FAF8FF}
+:root[data-theme="dark"] body.app .lvl-answer:hover{background:rgba(124,58,237,.12)}
+body.app .lvl-letter{flex:0 0 30px;height:30px;border-radius:9px;background:var(--bg-2);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--ink-2)}
+body.app .lvl-write{width:100%;min-height:150px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink);padding:14px;font:inherit;font-size:16px;line-height:1.55;resize:vertical}
+body.app .lvl-feedback{min-height:20px;color:var(--ink-2);font-size:15px}
+body.app .lvl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.app .lvl-big{font-size:34px;color:#7C3AED;letter-spacing:-.02em}
+body.app .lvl-warn{border-color:#FDE68A;background:#FFFBEB}
+:root[data-theme="dark"] body.app .lvl-warn{background:rgba(255,193,7,.08);border-color:#78591C}
+body.app .cert-verdict{border-radius:18px;padding:22px;display:grid;gap:6px;border:1px solid var(--line)}
+body.app .cert-verdict b{font-size:20px}
+body.app .cert-verdict p{margin:0}
+body.app .cert-ok{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+body.app .cert-bad{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+:root[data-theme="dark"] body.app .cert-ok{background:rgba(22,163,74,.14);border-color:#14532D;color:#86EFAC}
+:root[data-theme="dark"] body.app .cert-bad{background:rgba(220,38,38,.14);border-color:#7F1D1D;color:#FCA5A5}
+body.app .cert-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0;box-shadow:var(--sh-1)}
+body.app .cert-facts dt{color:var(--muted);font-size:14px}
+body.app .cert-facts dd{margin:0;color:var(--ink);font-weight:600}
+body.app .cert-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh-1)}
+body.app .cert-row b{display:block;color:var(--ink)}
+body.app .cert-row small{color:var(--muted)}
+body.app .cert-status{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
+body.app .cert-status.ok{background:#DCFCE7;color:#15803D}
+body.app .cert-status.bad{background:#FEE2E2;color:#B91C1C}
+body.app .cert-actions{display:flex;gap:8px;flex-wrap:wrap;grid-column:1 / -1}
+body.app .mv-cert{background:linear-gradient(160deg,#F5F3FF 0%,#FFFFFF 70%);border-color:#DDD6FE}
+:root[data-theme="dark"] body.app .mv-cert{background:linear-gradient(160deg,#2E1F55 0%,#132B52 70%);border-color:#4C1D95}
+@media (max-width:760px){body.app .lvl-picks{grid-template-columns:repeat(3,minmax(0,1fr))}body.app .lvl-answers{grid-template-columns:minmax(0,1fr)}body.app .lvl-grid{grid-template-columns:minmax(0,1fr)}body.app .lvl-hero{padding:24px 20px}body.app .cert-row{grid-template-columns:minmax(0,1fr)}body.app .cert-facts{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){body.app .lvl-card{animation:none}}
+
 /* Brand mark (embedded so it never causes a layout shift) */
 /* Brand mark: Deutsch Kompass visual system (Lapis & Brass). The wordmark text is HTML, styled by the app. */
 .logo-img{background:url(assets/brand/dk-logo-mark-dark.svg) left center/contain no-repeat}
@@ -3279,6 +3335,8 @@ body.app :where(button.b,a.b,button.iconb,.sb-i,.wz-tab,.wz-chip,.star){min-heig
 <div class="page" id="p-exam"><div class="wrap narrow"><div id="exam"></div></div></div>
 
 <div class="page" id="p-profil"><div class="wrap"><div id="dash"></div></div></div>
+<div class="page" id="p-lvl"><div class="wrap narrow"><div id="lvl-root"></div></div></div>
+<div class="page" id="p-cert"><div class="wrap narrow"><div id="cert-root"></div></div></div>
 <div class="page" id="p-level"><div class="wrap narrow"><div id="lv"></div><div id="wb-block"></div></div></div>
 <div class="page" id="p-auth"><div id="au"></div></div>
 <div class="page" id="p-admin"><div class="wrap narrow"><div id="adm"></div></div></div>
@@ -9029,6 +9087,621 @@ async function alMain(){
   }catch(e){root.append(h('p',{class:'lms-err',text:lmsErr(e)}))}
 }
 
+/* DEUTSCH KOMPASS · Level assessment: scoring logic (pure, no DOM, no network).
+   This file is the single source of truth for how a result becomes a level, and for what an
+   incomplete assessment means. Every threshold lives in LVL_CONFIG and is versioned.
+
+   IMPORTANT: these are proposed, platform-internal thresholds. They are not an official examination
+   standard and are not recognised by Goethe-Institut, telc or any authority. Change LVL_CONFIG only with a
+   documented decision (see docs/certificates/THRESHOLDS.md). */
+
+const LVL_VERSION = 'dk-level-v1';
+const LVL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const LVL_SKILLS = ['grammar', 'vocabulary', 'reading', 'listening', 'writing', 'speaking'];
+
+const LVL_CONFIG = {
+  version: LVL_VERSION,
+  // Adaptive staircase
+  startLevelFromUser: true,     // the self-declared level is only the starting point
+  // Evidence: how many scored items per level are needed before a level can be certified
+  minItemsAtLevel: 6,
+  // Accuracy at the certified level (objective items) and minimum per skill
+  minAccuracyAtLevel: 0.70,
+  minAccuracyPerSkill: 0.60,
+  // Evidence per skill: at least this many scored items for every required skill
+  minItemsPerSkill: 2,
+  // Writing and speaking are scored 0..5 per criterion by the AI endpoint; average needed
+  minAiAverage: 3.0,
+  // Lower levels must also be passed, with this accuracy, before a higher level counts
+  minAccuracyBelow: 0.60,
+  // Skills that must be assessed before any certificate. Missing or pending skill = incomplete.
+  requiredSkills: ['grammar', 'vocabulary', 'reading', 'listening', 'writing', 'speaking'],
+};
+
+/* Item: { id, level, skill, kind: 'objective'|'ai', correct?: boolean, ai?: {task,grammar,vocabulary,structure,coherence} }
+   pending items are items the student has not answered yet; skills with pending items are not complete. */
+
+function lvlIndex(level) { return LVL_ORDER.indexOf(level); }
+
+// Staircase: correct answer moves up one level, wrong moves down one. Bounded A1..C1.
+function lvlNextLevel(current, correct) {
+  const i = lvlIndex(current);
+  if (i < 0) return null;
+  const j = correct ? Math.min(i + 1, LVL_ORDER.length - 1) : Math.max(i - 1, 0);
+  return LVL_ORDER[j];
+}
+
+// Item selection for the adaptive run: the level of the next item follows the staircase.
+function lvlPickNext(state) {
+  return lvlNextLevel(state.level, state.lastCorrect);
+}
+
+function lvlAiItemScore(ai) {
+  const c = ai || {};
+  const vals = ['task', 'grammar', 'vocabulary', 'structure', 'coherence'].map(k => Number(c[k]));
+  if (vals.some(v => !Number.isFinite(v))) return null;
+  return vals.reduce((a, b) => a + b, 0) / vals.length; // 0..5
+}
+
+/* Main scoring. Input: items with answers; cfg optional (defaults to LVL_CONFIG).
+   Output:
+   {
+     version, status: 'incomplete' | 'completed',
+     reasons: [string], missingSkills: [skill],
+     skills: { skill: { items, correct, accuracy, aiAverage, evidence: bool } },
+     levels: { A1: { items, correct, accuracy }, ... },
+     estimatedLevel: 'A1'..'C1' | null,    // diagnostic only, never a certificate by itself
+     certifiableLevel: 'A1'..'C1' | null,  // highest level that meets every rule below
+   }
+*/
+function lvlScore(items, cfg) {
+  const C = Object.assign({}, LVL_CONFIG, cfg || {});
+  const reasons = [];
+  const scored = (items || []).filter(it => it && it.answered !== false);
+  const skills = {};
+  for (const s of LVL_SKILLS) skills[s] = { items: 0, correct: 0, accuracy: null, aiAverage: null, pending: 0, evidence: false, _ai: [] };
+  const levels = {};
+  for (const L of LVL_ORDER) levels[L] = { items: 0, correct: 0, accuracy: null };
+
+  for (const it of items || []) {
+    const sk = skills[it.skill];
+    if (!sk) { reasons.push(`unknown skill ${it.skill}`); continue; }
+    if (it.answered === false) { sk.pending++; continue; }
+    if (it.kind === 'ai') {
+      const avg = lvlAiItemScore(it.ai);
+      if (avg === null) { sk.pending++; continue; }
+      sk._ai.push(avg); sk.items++;
+    } else {
+      sk.items++;
+      if (it.correct) sk.correct++;
+    }
+    if (levels[it.level]) {
+      levels[it.level].items++;
+      if (it.kind !== 'ai' && it.correct) levels[it.level].correct++;
+    }
+  }
+  for (const s of LVL_SKILLS) {
+    const sk = skills[s];
+    const objective = sk.items - sk._ai.length;
+    sk.accuracy = objective > 0 ? sk.correct / objective : null;
+    sk.aiAverage = sk._ai.length ? sk._ai.reduce((a, b) => a + b, 0) / sk._ai.length : null;
+    sk.evidence = (sk.items >= C.minItemsPerSkill);
+    delete sk._ai;
+  }
+  for (const L of LVL_ORDER) {
+    const lv = levels[L];
+    lv.accuracy = lv.items ? lv.correct / lv.items : null;
+  }
+
+  // Completeness: every required skill needs evidence and no pending items
+  const missingSkills = C.requiredSkills.filter(s => !skills[s].evidence || skills[s].pending > 0);
+  const status = missingSkills.length === 0 ? 'completed' : 'incomplete';
+  if (missingSkills.length) reasons.push('missing or pending evidence: ' + missingSkills.join(', '));
+
+  // Per-level, per-skill evidence. A level counts only if every required skill was assessed AT that level.
+  const perLevelSkill = {};
+  for (const L of LVL_ORDER) {
+    perLevelSkill[L] = {};
+    for (const s of LVL_SKILLS) perLevelSkill[L][s] = { items: 0, correct: 0, ai: [] };
+  }
+  for (const it of items || []) {
+    if (it.answered === false) continue;
+    const cell = perLevelSkill[it.level] && perLevelSkill[it.level][it.skill];
+    if (!cell) continue;
+    if (it.kind === 'ai') {
+      const avg = lvlAiItemScore(it.ai);
+      if (avg !== null) { cell.items++; cell.ai.push(avg); }
+    } else {
+      cell.items++;
+      if (it.correct) cell.correct++;
+    }
+  }
+
+  // Certifiable level: climb the levels in order; stop at the first level that fails any rule.
+  let certifiable = null;
+  if (status === 'completed') {
+    for (const L of LVL_ORDER) {
+      const lv = levels[L];
+      const failures = [];
+      if (lv.items < C.minItemsAtLevel) failures.push(`${L}: ${lv.items} items, need ${C.minItemsAtLevel}`);
+      if (lv.accuracy === null || lv.accuracy < C.minAccuracyAtLevel) failures.push(`${L}: accuracy below ${C.minAccuracyAtLevel}`);
+      for (const s of C.requiredSkills) {
+        const cell = perLevelSkill[L][s];
+        if (cell.items < 1) { failures.push(`${L}: no ${s} evidence`); continue; }
+        if (cell.ai.length) {
+          const avg = cell.ai.reduce((x, y) => x + y, 0) / cell.ai.length;
+          if (avg < C.minAiAverage) failures.push(`${L}: ${s} average ${avg.toFixed(2)} below ${C.minAiAverage}`);
+        }
+        const objective = cell.items - cell.ai.length;
+        if (objective > 0 && cell.correct / objective < C.minAccuracyPerSkill) failures.push(`${L}: ${s} accuracy below ${C.minAccuracyPerSkill}`);
+      }
+      if (failures.length) { reasons.push('stopped at ' + L + ': ' + failures.join('; ')); break; }
+      certifiable = L;
+    }
+    if (certifiable === null) reasons.push('no level meets every certification rule');
+  }
+
+  // Diagnostic estimate: the level with the best sample so far (never used for certification)
+  let estimated = null;
+  for (const L of LVL_ORDER) if (levels[L].items > 0 && levels[L].accuracy >= 0.5) estimated = L;
+
+  return { version: C.version, status, reasons, missingSkills, skills, levels, estimatedLevel: estimated, certifiableLevel: certifiable };
+}
+
+// Certificate eligibility for one requested level. A certificate is never issued from an estimate.
+function lvlCanIssue(result, level) {
+  if (!result || result.status !== 'completed') return { ok: false, reason: 'assessment incomplete' };
+  if (!result.certifiableLevel) return { ok: false, reason: 'no level meets the rules' };
+  if (lvlIndex(level) < 0) return { ok: false, reason: 'unknown level' };
+  if (lvlIndex(level) > lvlIndex(result.certifiableLevel)) return { ok: false, reason: `certifiable level is ${result.certifiableLevel}` };
+  return { ok: true, reason: 'eligible' };
+}
+
+/* DEUTSCH KOMPASS · Certificate PDF (browser). Vendored, MIT/free libraries, loaded only when a PDF is made:
+   pdf-lib (MIT), @pdf-lib/fontkit (MIT), qrcode-generator (MIT), DejaVu Sans (free licence, see vendor/).
+   Output: A4 landscape, navy ground, gold details, white logo, unique number, holder name, level or
+   achievement, issue date, issuer, a disclaimer, and a QR code that opens the public verification page. */
+
+const CERT_NAVY = [11 / 255, 30 / 255, 61 / 255];
+const CERT_GOLD = [212 / 255, 175 / 255, 55 / 255];
+const CERT_INK = [1, 1, 1];
+const CERT_MUTED = [0.80, 0.85, 0.92];
+
+function certLoadScript(src) {
+  return new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = () => fail(new Error('load ' + src));
+    document.head.appendChild(s);
+  });
+}
+async function certLoadLibs() {
+  if (window.PDFLib && window.fontkit && window.qrcode) return;
+  if (!window.PDFLib) await certLoadScript('vendor/pdf-lib.min.js');
+  if (!window.fontkit) await certLoadScript('vendor/fontkit.umd.min.js');
+  if (!window.qrcode) await certLoadScript('vendor/qrcode-generator.js');
+}
+function certFillTemplate(text, vars) {
+  return String(text || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? String(vars[k]) : ''));
+}
+function certWrap(font, text, size, maxWidth) {
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const lines = []; let cur = '';
+  for (const w of words) {
+    const next = cur ? cur + ' ' + w : w;
+    if (font.widthOfTextAtSize(next, size) <= maxWidth) cur = next;
+    else { if (cur) lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function certDate(iso) {
+  const d = new Date(iso);
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
+}
+
+/* opts: { certificate_no, holder_name, kind, level, course, achievement, title_de, body_de,
+           issued_at, verify_url, config_version, logoUrl, fontRegularUrl, fontBoldUrl } */
+async function certMakePdf(opts) {
+  await certLoadLibs();
+  const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
+  const pdf = await PDFDocument.create();
+  pdf.registerFontkit(window.fontkit);
+  const fetchBytes = async url => new Uint8Array(await (await fetch(url)).arrayBuffer());
+  const reg = await pdf.embedFont(await fetchBytes(opts.fontRegularUrl || 'vendor/DejaVuSans.ttf'), { subset: true });
+  const bold = await pdf.embedFont(await fetchBytes(opts.fontBoldUrl || 'vendor/DejaVuSans-Bold.ttf'), { subset: true });
+  const page = pdf.addPage([842, 595]);
+  const W = 842, H = 595;
+
+  // ground
+  page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: rgb(...CERT_NAVY) });
+  // gold frame (outer and fine inner rule)
+  page.drawRectangle({ x: 28, y: 28, width: W - 56, height: H - 56, borderColor: rgb(...CERT_GOLD), borderWidth: 2.2 });
+  page.drawRectangle({ x: 38, y: 38, width: W - 76, height: H - 76, borderColor: rgb(...CERT_GOLD), borderWidth: 0.6, borderOpacity: 0.7 });
+
+  // logo (white artwork, transparent background)
+  try {
+    const png = await pdf.embedPng(await fetchBytes(opts.logoUrl || 'assets/brand/dk-logo-white.png'));
+    const lw = 190, lh = lw * png.height / png.width;
+    page.drawImage(png, { x: 70, y: H - 70 - lh, width: lw, height: lh });
+  } catch (e) { /* the certificate still renders without the logo */ }
+
+  // title block
+  const title = 'ZERTIFIKAT';
+  const tw = bold.widthOfTextAtSize(title, 34);
+  page.drawText(title, { x: (W - tw) / 2, y: 430, size: 34, font: bold, color: rgb(...CERT_GOLD) });
+  const sub = opts.title_de || '';
+  const sw = reg.widthOfTextAtSize(sub, 14);
+  page.drawText(sub, { x: (W - sw) / 2, y: 404, size: 14, font: reg, color: rgb(...CERT_MUTED) });
+
+  const lead = 'Hiermit wird bestätigt, dass';
+  const lw2 = reg.widthOfTextAtSize(lead, 13);
+  page.drawText(lead, { x: (W - lw2) / 2, y: 362, size: 13, font: reg, color: rgb(...CERT_MUTED) });
+
+  // holder name, scaled to fit
+  let nameSize = 32; const name = opts.holder_name || '';
+  while (nameSize > 16 && bold.widthOfTextAtSize(name, nameSize) > 620) nameSize -= 2;
+  const nw = bold.widthOfTextAtSize(name, nameSize);
+  page.drawText(name, { x: (W - nw) / 2, y: 320, size: nameSize, font: bold, color: rgb(...CERT_INK) });
+  page.drawLine({ start: { x: 250, y: 306 }, end: { x: W - 250, y: 306 }, thickness: 0.8, color: rgb(...CERT_GOLD) });
+
+  // body text
+  const vars = { level: opts.level || '', course: opts.course || '', achievement: opts.achievement || '', config_version: opts.config_version || '' };
+  const body = certFillTemplate(opts.body_de, vars);
+  let y = 280;
+  for (const line of certWrap(reg, body, 12, 600).slice(0, 4)) {
+    const bw = reg.widthOfTextAtSize(line, 12);
+    page.drawText(line, { x: (W - bw) / 2, y, size: 12, font: reg, color: rgb(...CERT_MUTED) });
+    y -= 17;
+  }
+
+  // level badge for level certificates
+  if (opts.kind === 'level' && opts.level) {
+    const cx = W - 150, cy = 430, r = 44;
+    page.drawCircle({ x: cx, y: cy, size: r, color: rgb(...CERT_GOLD) });
+    page.drawCircle({ x: cx, y: cy, size: r - 6, borderColor: rgb(...CERT_NAVY), borderWidth: 1.2 });
+    const lt = opts.level;
+    const ltw = bold.widthOfTextAtSize(lt, 28);
+    page.drawText(lt, { x: cx - ltw / 2, y: cy - 10, size: 28, font: bold, color: rgb(...CERT_NAVY) });
+  }
+
+  // footer: number and date (left), issuer and disclaimer (middle), verification QR (right)
+  page.drawText('Nummer', { x: 70, y: 120, size: 8, font: reg, color: rgb(...CERT_MUTED) });
+  page.drawText(opts.certificate_no || '', { x: 70, y: 104, size: 11, font: bold, color: rgb(...CERT_INK) });
+  page.drawText('Ausgestellt am', { x: 70, y: 82, size: 8, font: reg, color: rgb(...CERT_MUTED) });
+  page.drawText(certDate(opts.issued_at || new Date().toISOString()), { x: 70, y: 66, size: 11, font: reg, color: rgb(...CERT_INK) });
+
+  const issuer = 'Ausgestellt von Deutsch Kompass';
+  const iw = bold.widthOfTextAtSize(issuer, 11);
+  page.drawText(issuer, { x: (W - iw) / 2 - 40, y: 104, size: 11, font: bold, color: rgb(...CERT_INK) });
+  const disc = 'Plattform-Zertifikat von Deutsch Kompass. Kein offizielles Prüfungszeugnis des Goethe-Instituts, von telc oder einer staatlichen Stelle.';
+  let dy = 86;
+  for (const line of certWrap(reg, disc, 8, 380)) {
+    page.drawText(line, { x: 300 - 40, y: dy, size: 8, font: reg, color: rgb(...CERT_MUTED) });
+    dy -= 11;
+  }
+
+  // QR code (white quiet zone, navy-free modules for scanners)
+  if (opts.verify_url) {
+    const qr = window.qrcode(0, 'M');
+    qr.addData(opts.verify_url); qr.make();
+    const n = qr.getModuleCount(), quiet = 2, qs = 96, cell = qs / (n + 2 * quiet);
+    const qx = W - 70 - qs - 10, qy = 70;
+    page.drawRectangle({ x: qx - 6, y: qy - 6, width: qs + 12, height: qs + 12, color: rgb(1, 1, 1) });
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) page.drawRectangle({ x: qx + (c + quiet) * cell, y: qy + (n - 1 - r + quiet) * cell, width: cell, height: cell, color: rgb(0, 0, 0) });
+    }
+    const cap = 'Prüfen unter:';
+    page.drawText(cap, { x: qx - 6, y: qy - 20, size: 7, font: reg, color: rgb(...CERT_MUTED) });
+    // the address has no spaces: break it into lines that fit inside the frame
+    const fit = (txt, maxW) => { const out = []; let cur = ''; for (const ch of txt) { if (reg.widthOfTextAtSize(cur + ch, 6.5) > maxW) { out.push(cur); cur = ch; } else cur += ch; } if (cur) out.push(cur); return out; };
+    let ay = qy - 30;
+    for (const line of fit(opts.verify_url, 128).slice(0, 4)) { page.drawText(line, { x: qx - 6, y: ay, size: 6.5, font: reg, color: rgb(...CERT_MUTED) }); ay -= 9; }
+  }
+
+  pdf.setTitle(`${opts.title_de || 'Zertifikat'} · ${opts.certificate_no || ''}`);
+  pdf.setAuthor('Deutsch Kompass');
+  pdf.setSubject('Plattform-Zertifikat von Deutsch Kompass');
+  pdf.setCreator('Deutsch Kompass');
+  return pdf.save();
+}
+
+/* DEUTSCH KOMPASS · Level assessment (interactive), certificates, verification and admin.
+   Uses lvlcert_logic.js for every decision. Server-side rules live in the migration
+   20261231000001_level_certificates.sql (admin-only issuance, duplicates refused, audit trail). */
+
+// ---------- item bank (objective items; writing is scored by the existing AI endpoint; listening and speaking are pending) ----------
+const LVL_BANK = [
+ {id:'A1-g1',level:'A1',skill:'grammar',kind:'objective',q:'Ich ___ Student.',opts:['bin','bist','ist','sind'],a:0},
+ {id:'A1-g2',level:'A1',skill:'grammar',kind:'objective',q:'Er ___ aus Berlin.',opts:['komme','kommt','kommen','komm'],a:1},
+ {id:'A1-v1',level:'A1',skill:'vocabulary',kind:'objective',q:'Wie sagt man „uy“ auf Deutsch?',opts:['der Tisch','das Haus','die Tür','der Baum'],a:1},
+ {id:'A1-v2',level:'A1',skill:'vocabulary',kind:'objective',q:'Das Gegenteil von „groß“ ist …',opts:['klein','lang','alt','neu'],a:0},
+ {id:'A1-r1',level:'A1',skill:'reading',kind:'objective',text:'Anna wohnt in Berlin. Sie arbeitet in einem Café.',q:'Wo arbeitet Anna?',opts:['in Berlin','in einem Café','in einer Schule','zu Hause'],a:1},
+ {id:'A1-r2',level:'A1',skill:'reading',kind:'objective',text:'Max hat heute frei. Er geht mit seinem Hund in den Park.',q:'Was macht Max?',opts:['Er arbeitet.','Er geht mit dem Hund in den Park.','Er schläft.','Er kocht.'],a:1},
+ {id:'A2-g1',level:'A2',skill:'grammar',kind:'objective',q:'Gestern ___ ich ins Kino gegangen.',opts:['habe','bin','hatte','war'],a:1},
+ {id:'A2-g2',level:'A2',skill:'grammar',kind:'objective',q:'Ich helfe ___ Freund.',opts:['mein','meinem','meine','meinen'],a:1},
+ {id:'A2-v1',level:'A2',skill:'vocabulary',kind:'objective',q:'Man geht zum Arzt, wenn man ___ ist.',opts:['müde','krank','fleißig','lustig'],a:1},
+ {id:'A2-v2',level:'A2',skill:'vocabulary',kind:'objective',q:'Ein anderes Wort für „anfangen“ ist …',opts:['beginnen','enden','schließen','warten'],a:0},
+ {id:'A2-r1',level:'A2',skill:'reading',kind:'objective',text:'Am Samstag gehen wir auf den Markt. Wir kaufen Obst und Brot.',q:'Was kaufen sie?',opts:['Kleider','Obst und Brot','Bücher','Blumen'],a:1},
+ {id:'A2-r2',level:'A2',skill:'reading',kind:'objective',text:'Der Zug nach Hamburg fährt heute um 9 Uhr. Er hat Verspätung von 15 Minuten.',q:'Wann fährt der Zug?',opts:['um 8 Uhr','um 9 Uhr','um 9.15 Uhr','um 10 Uhr'],a:1},
+ {id:'B1-g1',level:'B1',skill:'grammar',kind:'objective',q:'Ich wüsste gern, ___ du heute kommst.',opts:['ob','dass','wenn','weil'],a:0},
+ {id:'B1-g2',level:'B1',skill:'grammar',kind:'objective',q:'Obwohl es regnete, ___ wir spazieren.',opts:['gehen','gingen','gegangen','ging'],a:1},
+ {id:'B1-v1',level:'B1',skill:'vocabulary',kind:'objective',q:'„sich bewerben“ bedeutet …',opts:['sich um eine Stelle bemühen','sich ausruhen','sich streiten','sich verirren'],a:0},
+ {id:'B1-v2',level:'B1',skill:'vocabulary',kind:'objective',q:'Die Firma ___ neue Mitarbeiter.',opts:['sucht','singt','schläft','kocht'],a:0},
+ {id:'B1-r1',level:'B1',skill:'reading',kind:'objective',text:'Die Bahn hat den Fahrplan geändert. Ab Montag fährt der Zug 10 Minuten früher.',q:'Was hat sich geändert?',opts:['der Preis','der Fahrplan','das Ziel','die Strecke'],a:1},
+ {id:'B1-r2',level:'B1',skill:'reading',kind:'objective',text:'Im Supermarkt gibt es jetzt eine Kasse ohne Personal. Man bezahlt mit Karte.',q:'Wie bezahlt man an der neuen Kasse?',opts:['bar','mit Karte','mit Gutschein','gar nicht'],a:1},
+ {id:'B2-g1',level:'B2',skill:'grammar',kind:'objective',q:'Die Arbeit, ___ ich begonnen habe, ist fast fertig.',opts:['die','der','das','den'],a:0},
+ {id:'B2-g2',level:'B2',skill:'grammar',kind:'objective',q:'Der Brief, ___ gestern geschrieben wurde, ist verloren gegangen.',opts:['der','den','dem','dessen'],a:0},
+ {id:'B2-v1',level:'B2',skill:'vocabulary',kind:'objective',q:'„nachhaltig“ bedeutet …',opts:['kurzfristig','langfristig umweltverträglich','sehr schnell','besonders teuer'],a:1},
+ {id:'B2-v2',level:'B2',skill:'vocabulary',kind:'objective',q:'Die Regierung will die Steuern ___.',opts:['erhöhen','verlieren','vergessen','zerbrechen'],a:0},
+ {id:'B2-r1',level:'B2',skill:'reading',kind:'objective',text:'Viele Städte fördern inzwischen Radwege, um den Autoverkehr zu verringern.',q:'Warum fördern Städte Radwege?',opts:['weil Autos verboten sind','um den Autoverkehr zu verringern','für Touristen','aus Sport'],a:1},
+ {id:'B2-r2',level:'B2',skill:'reading',kind:'objective',text:'Die Firma hat ihre Produktion verlagert, weil die Lohnkosten im Ausland niedriger sind.',q:'Warum hat die Firma verlagert?',opts:['wegen niedriger Lohnkosten im Ausland','wegen Streiks','aus Langeweile','wegen eines neuen Gesetzes'],a:0},
+ {id:'C1-g1',level:'C1',skill:'grammar',kind:'objective',q:'Hätte er früher reagiert, ___ es nicht so weit gekommen.',opts:['wäre','würde','hätte','ist'],a:0},
+ {id:'C1-g2',level:'C1',skill:'grammar',kind:'objective',q:'Die Entscheidung, ___ von allen akzeptiert wurde, überraschte viele.',opts:['die','der','das','dessen'],a:0},
+ {id:'C1-v1',level:'C1',skill:'vocabulary',kind:'objective',q:'„etwas beschönigen“ bedeutet …',opts:['etwas schöner darstellen, als es ist','etwas reparieren','etwas verbessern','etwas verschieben'],a:0},
+ {id:'C1-v2',level:'C1',skill:'vocabulary',kind:'objective',q:'Der Vorschlag wurde ___ abgelehnt.',opts:['einstimmig','gestern','sehr','wieder'],a:0},
+ {id:'C1-r1',level:'C1',skill:'reading',kind:'objective',text:'Die Digitalisierung verändert nicht nur Arbeitsprozesse, sondern auch die Erwartungen an Bildung.',q:'Was verändert die Digitalisierung laut Text?',opts:['nur das Wetter','Arbeitsprozesse und Erwartungen an Bildung','nichts','nur Produkte'],a:1},
+ {id:'C1-r2',level:'C1',skill:'reading',kind:'objective',text:'Trotz wirtschaftlicher Unsicherheit ist die Nachfrage nach Fachkräften gestiegen, was viele Betriebe vor neue Aufgaben stellt.',q:'Was ist die Folge für viele Betriebe?',opts:['Sie stellen keine Fachkräfte mehr ein.','Sie stehen vor neuen Aufgaben.','Sie schließen alle.','Nichts ändert sich.'],a:1},
+];
+// one writing task per level (AI-scored through the existing exam endpoint), plus pending listening and speaking tasks
+const LVL_WRITE = {
+ A1:'Stell dich vor: Name, Herkunft und Wohnort. Schreib drei kurze Sätze.',
+ A2:'Schreib eine kurze Nachricht an einen Freund: Was machst du am Wochenende?',
+ B1:'Schreib eine E-Mail an einen Kollegen: Ein Meeting wurde verschoben. Erkläre kurz warum.',
+ B2:'Beschreibe Vor- und Nachteile von Homeoffice (etwa 120 Wörter).',
+ C1:'Nimm Stellung: Sollten Sprachtests für Zuwanderer verpflichtend sein? Begründe deine Meinung (etwa 150 Wörter).',
+};
+const LVL_LEVELS = ['A1','A2','B1','B2','C1'];
+
+function lvlBuildItems() {
+  const items = LVL_BANK.map(b => ({ id: b.id, level: b.level, skill: b.skill, kind: b.kind, src: b, answered: false, correct: null }));
+  for (const L of LVL_LEVELS) {
+    items.push({ id: L + '-w1', level: L, skill: 'writing', kind: 'ai', src: { task: LVL_WRITE[L] }, answered: false, ai: null });
+    items.push({ id: L + '-s1', level: L, skill: 'speaking', kind: 'ai', src: { task: 'Sprechaufgabe (Mikrofon erforderlich)' }, answered: false, ai: null, pendingReason: 'microphone-not-configured' });
+    items.push({ id: L + '-l1', level: L, skill: 'listening', kind: 'objective', src: { task: 'Hörverstehen (Audio erforderlich)' }, answered: false, correct: null, pendingReason: 'audio-not-configured' });
+  }
+  return items;
+}
+
+// ---------- assessment UI ----------
+let LVL_STATE = null;
+function lvlIntro(root) {
+  root.innerHTML = '';
+  const picks = LVL_LEVELS.map(L => h('button', { class: 'lvl-pick', type: 'button', 'aria-pressed': String(LVL_STATE && LVL_STATE.declared === L), onclick: () => { LVL_STATE = LVL_STATE || {}; LVL_STATE.declared = L; lvlIntro(root); } }, h('b', { text: L })));
+  root.append(h('section', { class: 'lvl-hero' },
+    h('span', { class: 'lvl-kicker', text: 'Deutsch Kompass · Einstufung' }),
+    h('h1', { text: 'Wo stehst du jetzt?' }),
+    h('p', { class: 'lvl-lead', text: 'Wähle dein ungefähres Startniveau. Das ist nur der Ausgangspunkt, nicht das Ergebnis. Die Aufgaben passen sich deinen Antworten an.' })));
+  root.append(h('div', { class: 'lvl-picks', role: 'group', 'aria-label': 'Startniveau' }, ...picks));
+  const start = h('button', { class: 'b wz-cta', type: 'button', disabled: !(LVL_STATE && LVL_STATE.declared), onclick: () => lvlStart(root) }, 'Einstufung starten →');
+  root.append(h('div', { class: 'lvl-actions' }, start));
+  root.append(h('p', { class: 'lvl-note', text: 'Dies ist eine KI-gestützte Diagnose von Deutsch Kompass. Sie ist keine offizielle Prüfung des Goethe-Instituts, von telc oder einer staatlichen Stelle. Ein Zertifikat gibt es nur bei ausreichend belegten Ergebnissen.' }));
+  start.disabled = !(LVL_STATE && LVL_STATE.declared);
+}
+function lvlStart(root) {
+  const items = lvlBuildItems();
+  // Listening and speaking need audio and a microphone that are not active yet: they are not attempted,
+  // so the assessment is marked incomplete instead of being scored as wrong answers.
+  for (const it of items) if (it.pendingReason) it.answered = false;
+  // Writing is scored by the AI endpoint, which needs a signed-in account. Without one it is not attempted.
+  if (!lmsUid()) for (const it of items) if (it.kind === 'ai' && it.skill === 'writing') it.pendingReason = 'signin-required';
+  LVL_STATE = { declared: LVL_STATE.declared, level: LVL_STATE.declared, items, index: 0, started: new Date().toISOString(), attemptId: null };
+  lvlStep(root);
+}
+// The next item follows the staircase: the level moves with each answer; within a level the items are used in order.
+function lvlNextItem() {
+  const S = LVL_STATE;
+  const open = S.items.filter(it => !it.answered && !it.pendingReason);
+  if (!open.length) return null;
+  const atLevel = open.filter(it => it.level === S.level && it.kind !== 'ai' && !it.pendingReason);
+  if (atLevel.length) return atLevel[0];
+  const writing = open.find(it => it.level === S.level && it.skill === 'writing');
+  if (writing) return writing;
+  return open.find(it => !it.pendingReason) || null;
+}
+function lvlProgress() {
+  const S = LVL_STATE, total = S.items.length, done = S.items.filter(it => it.answered).length;
+  return { total, done };
+}
+function lvlStep(root) {
+  const S = LVL_STATE;
+  root.innerHTML = '';
+  const it = lvlNextItem();
+  const pr = lvlProgress();
+  const notice = S.items.some(x => x.pendingReason) ? h('p', { class: 'lvl-note', text: 'Hören und Sprechen brauchen Audio und Mikrofon. Diese Teile sind noch nicht aktiv. Schreiben braucht ein angemeldetes Konto. Nicht bearbeitete Teile machen die Einstufung unvollständig, dann gibt es kein Zertifikat.' }) : '';
+  root.append(h('div', { class: 'lvl-progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(pr.total), 'aria-valuenow': String(pr.done), 'aria-label': 'Fortschritt' },
+    h('i', { style: 'width:' + Math.round(pr.done / pr.total * 100) + '%' }),
+    h('span', { text: pr.done + ' von ' + pr.total + ' Aufgaben · Stufe ' + S.level })));
+  root.append(notice);
+  if (!it) return lvlFinish(root);
+  const card = h('article', { class: 'lvl-card' }, h('span', { class: 'lvl-tag', text: it.level + ' · ' + lvlSkillLabel(it.skill) }));
+  if (it.kind === 'ai') {
+    const ta = h('textarea', { class: 'lvl-write', rows: '6', 'aria-label': 'Ihr Text', placeholder: 'Schreibe hier auf Deutsch …' });
+    const out = h('div', { class: 'lvl-feedback', role: 'status' });
+    const send = h('button', { class: 'b wz-cta', type: 'button', onclick: async () => {
+      if (ta.value.trim().length < 20) { out.textContent = 'Schreibe mindestens zwei kurze Sätze.'; return; }
+      send.disabled = true; out.textContent = 'Wird bewertet …';
+      try {
+        const fb = await examFeedback({ type: 'write', task: it.src.task, prompt: '' }, ta.value.trim(), S.level);
+        it.ai = { task: fb.scores.task, grammar: fb.scores.grammar, vocabulary: fb.scores.vocabulary, structure: fb.scores.structure, coherence: fb.scores.coherence };
+        it.answered = true; it.feedback = fb;
+        lvlStep(root);
+      } catch (e) {
+        send.disabled = false;
+        out.textContent = String(e.message) === 'signin' ? 'Für die KI-Bewertung bitte anmelden.' : 'Die KI-Bewertung ist gerade nicht verfügbar. Versuche es später erneut.';
+      }
+    } }, 'Text bewerten');
+    const later = h('button', { class: 'b alt', type: 'button', onclick: () => { it.answered = true; it.pendingReason = 'not-scored'; lvlStep(root); } }, 'Später bewerten');
+    card.append(h('h2', { text: it.src.task }), ta, h('div', { class: 'lvl-actions' }, send, later), out);
+  } else {
+    const s = it.src;
+    if (s.text) card.append(h('blockquote', { class: 'lvl-text', text: s.text }));
+    card.append(h('h2', { text: s.q }));
+    const answers = h('div', { class: 'lvl-answers', role: 'group', 'aria-label': 'Antworten' });
+    s.opts.forEach((o, i) => answers.append(h('button', { class: 'lvl-answer', type: 'button', onclick: () => lvlAnswer(root, it, i) }, h('span', { class: 'lvl-letter', text: 'ABCD'[i] }), h('span', { text: o }))));
+    card.append(answers);
+  }
+  root.append(card);
+}
+function lvlSkillLabel(s) {
+  return { grammar: 'Grammatik', vocabulary: 'Wortschatz', reading: 'Lesen', listening: 'Hören', writing: 'Schreiben', speaking: 'Sprechen' }[s] || s;
+}
+function lvlAnswer(root, it, i) {
+  const S = LVL_STATE;
+  it.answered = true; it.correct = i === it.src.a; it.chosen = i;
+  // staircase: correct moves up, wrong moves down (lvlcert_logic.js)
+  S.level = lvlNextLevel(S.level, it.correct);
+  lvlStep(root);
+}
+function lvlFinish(root) {
+  const S = LVL_STATE;
+  const items = S.items.map(it => ({ id: it.id, level: it.level, skill: it.skill, kind: it.kind, answered: it.answered && !it.pendingReason, correct: it.correct, ai: it.ai }));
+  const result = lvlScore(items);
+  S.result = result;
+  root.innerHTML = '';
+  const ok = result.status === 'completed';
+  root.append(h('section', { class: 'lvl-hero' },
+    h('span', { class: 'lvl-kicker', text: 'Ergebnis der Einstufung' }),
+    h('h1', { text: ok ? 'Auswertung abgeschlossen' : 'Einstufung unvollständig' }),
+    h('p', { class: 'lvl-lead', text: 'Diagnose: geschätztes Niveau ' + (result.estimatedLevel || '—') + '. Ein Zertifikat wird nur ausgestellt, wenn alle Regeln erfüllt sind.' })));
+  root.append(h('div', { class: 'lvl-grid' },
+    h('div', { class: 'lvl-card' }, h('h3', { text: 'Zertifizierbares Niveau' }), h('b', { class: 'lvl-big', text: result.certifiableLevel || 'noch keins' })),
+    h('div', { class: 'lvl-card' }, h('h3', { text: 'Geschätztes Niveau (Diagnose)' }), h('b', { class: 'lvl-big', text: result.estimatedLevel || '—' }))));
+  if (result.missingSkills.length) root.append(h('div', { class: 'lvl-card lvl-warn' }, h('h3', { text: 'Fehlende Nachweise' }), h('p', { text: result.missingSkills.map(lvlSkillLabel).join(', ') })));
+  if (result.reasons.length) root.append(h('div', { class: 'lvl-card' }, h('h3', { text: 'Begründung' }), h('ul', {}, ...result.reasons.map(r => h('li', { text: r })))));
+  root.append(h('p', { class: 'lvl-note', text: 'Dies ist eine KI-gestützte Diagnose von Deutsch Kompass, kein offizielles Prüfungsergebnis. Konfiguration ' + result.version + '.' }));
+  lvlSave(S, result);
+}
+async function lvlSave(S, result) {
+  const uid = lmsUid();
+  if (!uid) return;
+  try {
+    const att = await sbRest('POST', 'level_assessment_attempts', { user_id: uid, declared_level: S.declared, status: result.status === 'completed' ? 'completed' : 'abandoned', config_version: result.version, result, completed_at: new Date().toISOString() });
+    const id = att && att[0] && att[0].id;
+    if (id) {
+      const rows = S.items.filter(it => it.answered && !it.pendingReason).map(it => ({ attempt_id: id, item_key: it.id, level: it.level, skill: it.skill, kind: it.kind === 'ai' ? 'ai' : 'objective', correct: it.kind === 'ai' ? null : !!it.correct, ai_scores: it.ai ? it.ai : null }));
+      if (rows.length) await sbRest('POST', 'level_assessment_answers', rows, { Prefer: 'return=minimal' });
+    }
+  } catch (e) { /* the result stays on screen; saving is retried on the next completion */ }
+}
+
+// ---------- verification (public) ----------
+async function certVerifyRpc(code) {
+  const r = await fetch(SB_URL + '/rest/v1/rpc/verify_certificate', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify({ p_code: code }) });
+  if (!r.ok) throw new Error('db ' + r.status);
+  const rows = await r.json();
+  return rows && rows[0] ? rows[0] : null;
+}
+function certStatusLabel(s) { return s === 'valid' ? 'Gültig' : s === 'revoked' ? 'Widerrufen' : s; }
+async function certVerifyMain(code) {
+  const root = $('cert-root'); if (!root) return;
+  root.innerHTML = '';
+  root.append(h('h1', { text: 'Zertifikat prüfen' }), h('p', { class: 'tr', text: 'Prüfen Sie, ob ein Deutsch-Kompass-Zertifikat gültig ist. Name und persönliche Daten werden hier nicht angezeigt.' }));
+  if (!code) { root.append(h('p', { class: 'tr', text: 'Kein Code angegeben.' })); return; }
+  try {
+    const c = await certVerifyRpc(code);
+    if (!c) { root.append(h('section', { class: 'cert-verdict cert-bad' }, h('b', { text: 'Nicht gefunden' }), h('p', { text: 'Zu diesem Code gibt es kein Zertifikat von Deutsch Kompass.' }))); return; }
+    const ok = c.status === 'valid';
+    root.append(h('section', { class: 'cert-verdict ' + (ok ? 'cert-ok' : 'cert-bad') },
+      h('b', { text: ok ? 'Gültig' : 'Widerrufen' }),
+      h('p', { text: ok ? 'Dieses Zertifikat ist gültig.' : 'Dieses Zertifikat wurde widerrufen und ist nicht mehr gültig.' })));
+    root.append(h('dl', { class: 'cert-facts' },
+      h('dt', { text: 'Zertifikatsnummer' }), h('dd', { text: c.certificate_no }),
+      h('dt', { text: 'Art' }), h('dd', { text: c.title_de }),
+      h('dt', { text: 'Niveau' }), h('dd', { text: c.level || '—' }),
+      h('dt', { text: 'Ausgestellt am' }), h('dd', { text: new Date(c.issued_at).toLocaleDateString('de-DE') }),
+      h('dt', { text: 'Aussteller' }), h('dd', { text: c.issuer })));
+    root.append(h('p', { class: 'lvl-note', text: 'Plattform-Zertifikat von Deutsch Kompass. Kein offizielles Zertifikat des Goethe-Instituts, von telc oder einer staatlichen Stelle.' }));
+  } catch (e) {
+    root.append(h('p', { class: 'tr', text: 'Die Prüfung ist gerade nicht verfügbar. Versuchen Sie es später erneut.' }));
+  }
+}
+
+// ---------- student: my certificates ----------
+async function certMyMain() {
+  const root = $('cert-root'); if (!root) return;
+  root.innerHTML = '';
+  root.append(h('h1', { text: 'Meine Zertifikate' }));
+  if (!lmsUid()) { root.append(h('p', { class: 'tr', text: 'Melden Sie sich an, um Ihre Zertifikate zu sehen.' })); return; }
+  try {
+    const [certs, tmpls] = await Promise.all([
+      sbRest('GET', 'certificates?select=id,certificate_no,verification_code,kind,level,course_key,achievement_key,template_id,holder_name,status,issued_at,revoked_at,revoke_reason&order=issued_at.desc'),
+      sbRest('GET', 'certificate_templates?select=id,kind,title_de,title_uz,body_de,config')]);
+    if (!certs.length) { root.append(h('div', { class: 'card wz-empty' }, h('h3', { text: 'Noch keine Zertifikate' }), h('p', { class: 'tr', text: 'Zertifikate erscheinen hier, wenn eine Einstufung vollständig und ausreichend belegt ist.' }))); return; }
+    const tmpl = Object.fromEntries(tmpls.map(t => [t.id, t]));
+    for (const c of certs) {
+      const t = tmpl[c.template_id] || {};
+      const link = location.origin + location.pathname + '#verify/' + c.verification_code;
+      root.append(h('article', { class: 'cert-row' },
+        h('div', {}, h('b', { text: t.title_de || 'Zertifikat' }), h('small', { text: c.certificate_no + ' · ' + (c.level || '') + ' · ' + new Date(c.issued_at).toLocaleDateString('de-DE') })),
+        h('span', { class: 'cert-status ' + (c.status === 'valid' ? 'ok' : 'bad'), text: certStatusLabel(c.status) }),
+        h('div', { class: 'cert-actions' },
+          h('button', { class: 'b', type: 'button', onclick: () => certDownload(c, t) }, 'PDF herunterladen'),
+          h('button', { class: 'b alt', type: 'button', onclick: () => navigator.clipboard && navigator.clipboard.writeText(link) }, 'Prüflink kopieren')),
+        c.status === 'revoked' ? h('p', { class: 'tr', text: 'Widerrufen: ' + (c.revoke_reason || '') }) : ''));
+    }
+  } catch (e) {
+    root.append(h('p', { class: 'tr', text: 'Die Zertifikate konnten nicht geladen werden.' }));
+  }
+}
+async function certDownload(c, t) {
+  if (c.status !== 'valid') return;
+  const url = location.origin + location.pathname + '#verify/' + c.verification_code;
+  const bytes = await certMakePdf({ certificate_no: c.certificate_no, holder_name: c.holder_name, kind: c.kind, level: c.level, course: c.course_key, achievement: c.achievement_key, title_de: t.title_de, body_de: t.body_de, issued_at: c.issued_at, verify_url: url, config_version: LVL_CONFIG.version });
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = c.certificate_no + '.pdf';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+// ---------- admin: issuance, revocation, audit, statistics ----------
+async function certAdminMain() {
+  const root = $('cert-root'); if (!root) return;
+  root.innerHTML = '';
+  root.append(h('h1', { text: 'Zertifikate verwalten' }));
+  try {
+    const [attempts, certs, audit] = await Promise.all([
+      sbRest('GET', 'level_assessment_attempts?select=id,user_id,declared_level,result,completed_at&status=eq.completed&order=completed_at.desc&limit=100'),
+      sbRest('GET', 'certificates?select=id,certificate_no,holder_name,kind,level,status,issued_at,revoked_at,revoke_reason&order=issued_at.desc&limit=300'),
+      sbRest('GET', 'certificate_audit_logs?select=id,action,details,created_at&order=created_at.desc&limit=100')]);
+    const count = (arr, f) => arr.filter(f).length;
+    root.append(h('div', { class: 'wz-stats' },
+      h('div', { class: 'wz-stat tone-red' }, h('div', {}, h('b', { text: String(certs.length) }), h('small', { text: 'Zertifikate gesamt' }))),
+      h('div', { class: 'wz-stat tone-green' }, h('div', {}, h('b', { text: String(count(certs, c => c.status === 'valid')) }), h('small', { text: 'Gültig' }))),
+      h('div', { class: 'wz-stat tone-amber' }, h('div', {}, h('b', { text: String(count(certs, c => c.status === 'revoked')) }), h('small', { text: 'Widerrufen' }))),
+      h('div', { class: 'wz-stat tone-violet' }, h('div', {}, h('b', { text: String(attempts.length) }), h('small', { text: 'Abgeschlossene Einstufungen' })))));
+    root.append(h('h2', { text: 'Ausstellung' }));
+    if (!attempts.length) root.append(h('p', { class: 'tr', text: 'Keine abgeschlossenen Einstufungen.' }));
+    for (const a of attempts) {
+      const sel = h('select', { class: 'wz-sel', 'aria-label': 'Niveau' }, ...LVL_LEVELS.map(L => h('option', { value: L, text: L })));
+      const msg = h('p', { class: 'lvl-note', role: 'status' });
+      const cert = a.result && a.result.certifiableLevel ? 'zertifizierbar: ' + a.result.certifiableLevel : 'nicht zertifizierbar (' + ((a.result && a.result.status) || '?') + ')';
+      root.append(h('article', { class: 'cert-row' },
+        h('div', {}, h('b', { text: 'Einstufung ' + a.id.slice(0, 8) }), h('small', { text: 'Start: ' + a.declared_level + ' · ' + cert + ' · ' + new Date(a.completed_at).toLocaleDateString('de-DE') })),
+        h('div', { class: 'cert-actions' }, sel, h('button', { class: 'b', type: 'button', onclick: async () => {
+          try {
+            const r = await sbRest('POST', 'rpc/admin_issue_level_certificate', { p_attempt: a.id, p_level: sel.value });
+            msg.textContent = r && r.ok ? 'Ausgestellt.' : 'Nicht ausgestellt: ' + (r && r.reason);
+            if (r && r.ok) certAdminMain();
+          } catch (e) { msg.textContent = 'Fehler: ' + e.message; }
+        } }, 'Ausstellen')), msg));
+    }
+    root.append(h('h2', { text: 'Zertifikate und Widerruf' }));
+    for (const c of certs) {
+      const reason = h('input', { type: 'text', class: 'wz-search', 'aria-label': 'Widerrufsgrund', placeholder: 'Grund für den Widerruf' });
+      root.append(h('article', { class: 'cert-row' },
+        h('div', {}, h('b', { text: c.certificate_no + ' · ' + (c.level || c.kind) }), h('small', { text: c.holder_name + ' · ' + certStatusLabel(c.status) })),
+        c.status === 'valid' ? h('div', { class: 'cert-actions' }, reason, h('button', { class: 'b alt', type: 'button', onclick: async () => {
+          try { await sbRest('POST', 'rpc/admin_revoke_certificate', { p_id: c.id, p_reason: reason.value }); certAdminMain(); }
+          catch (e) { alert('Widerruf nicht möglich: ' + e.message); }
+        } }, 'Widerrufen')) : h('p', { class: 'tr', text: 'Widerrufen: ' + (c.revoke_reason || '') })));
+    }
+    root.append(h('h2', { text: 'Protokoll' }));
+    for (const l of audit) root.append(h('p', { class: 'tr', text: new Date(l.created_at).toLocaleString('de-DE') + ' · ' + l.action + ' · ' + JSON.stringify(l.details) }));
+  } catch (e) {
+    root.append(h('p', { class: 'tr', text: 'Kein Zugriff oder Daten nicht verfügbar. Dieser Bereich ist nur für Administratoren.' }));
+  }
+}
+
 /* ---------- MVP 1.0 home: the three modules only ---------- */
 const MVP_MODULES=[
   {key:'lessons',title:'Deutsch lernen',sub:'A1 darslari, grammatika va mashqlar',icon:'learn'},
@@ -9095,6 +9768,10 @@ function mvpMain(){
   root.append(h('div',{class:'mv-body'},left,right));
 
   // Bottom row: next lesson (real), flashcards, workbook
+  root.append(h('section',{class:'mv-card mv-cert'},
+    h('div',{class:'mv-card-h'},h('h3',{text:'Einstufung und Zertifikate'})),
+    h('p',{class:'tr',text:'Finde dein Niveau heraus und sieh deine Zertifikate.'}),
+    h('div',{class:'mv-actions'},h('button',{class:'b mv-cta sm',onclick:()=>nav('lvl')},'Einstufung starten →'),h('button',{class:'b mv-ghost sm',onclick:()=>nav('certs')},'Meine Zertifikate'))));
   root.append(h('div',{class:'mv-bottom'},
     h('section',{class:'mv-card'},
       h('div',{class:'mv-card-h'},h('h3',{text:'Keyingi dars'})),
@@ -12423,7 +13100,7 @@ const MVP_ONLY=true;
 window.MVP_ONLY=MVP_ONLY; // shared flag for other modules (e.g. exam.js hides Speaking in MVP)
 const MVP_NAV=[['home','Bosh sahifa','home'],['lessons','Deutsch lernen','learn'],['vocab','Wortschatz','vocab'],['stats','Mening progressim','stats'],['profile','Profil','profile']];
 const MVP_BAR=[['home','Bosh sahifa'],['lessons','Lernen'],['vocab','So‘zlar'],['stats','Progress'],['profile','Profil']];
-const TITLE={vocab:'Wortschatz',workbook:'Arbeitsbuch',mvp:'Bosh sahifa',admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
+const TITLE={vocab:'Wortschatz',lvl:'Einstufung',certs:'Meine Zertifikate',verify:'Zertifikat prüfen',certadm:'Zertifikate verwalten',workbook:'Arbeitsbuch',mvp:'Bosh sahifa',admlive:'Live-Planung',mitteilungen:'Mitteilungen',home:'Übersicht',dash:'Übersicht',groups:'Guruhlar',teach:'Dars paneli',mygroup:'Mening guruhim',live:'Jonli dars',mock:'Mock Test',exam:'Prüfung',privacy:'Privacy policy',home:'Home',teacher:'AI Lehrer',speak:'AI Sprecher',vocab:'My Vocabulary',lessons:'Lessons',learn:'Exercises',stats:'My results',profile:'Profile',flash:'Flashcards',translate:'Translator',settings:'Settings',admin:'Admin',ladmin:'Lesson management',pladmin:'Placement exams',mockadm:'Mock Test (telc)',placement:'Einstufung',roadmap:'My roadmap',myresults:'My placement results',auth:'Account'};
 const GROUP={exam:'learn',read:'learn',listen:'learn',mock:'mock',practice:'learn',smart:'learn',import:'learn',collections:'vocab'};
 const PAGE={privacy:'p-privacy',read:'p-read',listen:'p-listen',mock:'p-mock',translate:'p-translate',learn:'p-learn',lessons:'p-lessons'};
 const PK={'p-mvp':'home','p-admlive':'admlive','p-notif':'mitteilungen','p-dash':'home','p-groups':'groups','p-teach':'teach','p-mygroup':'mygroup','p-live':'mygroup','p-exam':'learn',home:'home','p-privacy':'home','p-translate':'translate','p-learn':'learn','p-read':'learn','p-listen':'learn','p-mock':'mock','p-teacher':'teacher','p-sprechen':'speak','p-lessons':'lessons','p-level':'lessons','p-auth':'auth','p-admin':'admin','p-ladmin':'ladmin','p-mockadm':'admin'};
@@ -12455,6 +13132,10 @@ window.nav=function(key,arg){
   else if(key==='mitteilungen'){openPage('p-notif');notifMain()}
   else if(key==='admlive'){openPage('p-admlive');alMain()}
   else if(key==='workbook'){openPage('p-workbook');wbMain()}
+  else if(key==='lvl'){openPage('p-lvl');lvlIntro($('lvl-root'))}
+  else if(key==='verify'){openPage('p-cert');certVerifyMain(arg)}
+  else if(key==='certs'){openPage('p-cert');certMyMain()}
+  else if(key==='certadm'){openPage('p-cert');certAdminMain()}
   else if(PAGE[key])openPage(PAGE[key]);
   else if(key==='teacher'){openPage('p-teacher');vLehrer(arg)}
   else if(key==='speak'){openPage('p-sprechen');vSpeak()}
@@ -12525,7 +13206,7 @@ window.shellRender=function(){
     sn.append(h('span',{class:'sb-ind'}),...MAIN.map(([k,l])=>item(k,l)),h('div',{class:'sb-label',text:'More'}),...MORE.map(([k,l])=>item(k,l,k==='assess'?'goals':null)));
   }
   if(u&&(u.role==='teacher'||u.role==='admin'||u.role==='super_admin')){sn.append(item('teach','Dars paneli','teacher'))}
-  if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(h('div',{class:'sb-label',text:'Verwaltung'}),item('admin','Dashboard','home'),item('groups','Gruppen','teacher'),item('admin','Benutzer','profile'),item('admlive','Live-Planung','mic'),h('div',{class:'sb-label',text:'Weitere'}),item('ladmin','Lesson management','admin'),item('pladmin','Placement exams','admin'),item('mockadm','Mock Test (telc)','admin'),item('payadmin','Payments & subscriptions','admin'))}
+  if(u&&(u.role==='admin'||u.role==='super_admin')){sn.append(h('div',{class:'sb-label',text:'Verwaltung'}),item('admin','Dashboard','home'),item('groups','Gruppen','teacher'),item('admin','Benutzer','profile'),item('admlive','Live-Planung','mic'),item('certadm','Zertifikate','admin'),h('div',{class:'sb-label',text:'Weitere'}),item('ladmin','Lesson management','admin'),item('pladmin','Placement exams','admin'),item('mockadm','Mock Test (telc)','admin'),item('payadmin','Payments & subscriptions','admin'))}
   // Premium promo card (reference). Visual only: the action is disabled until Premium opens.
   sn.append(h('div',{class:'sb-prem','aria-hidden':'false'},h('span',{class:'sb-prem-ic','aria-hidden':'true'},ic('crown')),h('b',{text:'Premium'}),h('p',{text:'Barcha kurslar va qo‘shimcha imkoniyatlar'}),(function(){const b=h('button',{class:'b sb-prem-b',text:'Tez orada'});b.disabled=true;return b})()));
   const sf=$('sb-foot');sf.innerHTML='';
@@ -12601,6 +13282,7 @@ shellRender();
 if(location.hash==='#admin')chkAdmin();
 else if(curUser())nav('home');
 })();
+;(()=>{const m=/^#verify\/([A-Za-z0-9]+)$/.exec(location.hash);if(m)setTimeout(()=>nav('verify',m[1]),0)})();
 </script>
 <script>
 /* =====================================================================
