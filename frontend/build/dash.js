@@ -223,7 +223,7 @@ async function wzRest(method,path,body,extra){
   if(!r.ok)throw new Error('db '+r.status);
   return txt?JSON.parse(txt):null;
 }
-const WZ_COLS='id,source_key,topic_id,sort_order,de_word,article,plural,pos,uz_meaning,explanation_de,example_de,example_uz,synonyms_de,word_family,level,audio_text';
+const WZ_COLS='id,source_key,topic_id,sort_order,de_word,article,plural,pos,uz_meaning,explanation_de,example_de,example_uz,synonyms_de,word_family,level,audio_text,forms';
 async function wzLoad(){
   if(WZ.loading)return;WZ.loading=true;WZ.error='';
   try{
@@ -306,7 +306,9 @@ function wzEntryRow(e){
       h('p',{},e.explanation_de),
       h('p',{class:'wz-ex'},e.example_de,h('br'),h('small',{text:e.example_uz||''})),
       e.synonyms_de?h('p',{},h('b',{text:'Sinonim: '}),e.synonyms_de):'',
-      e.word_family?h('p',{},h('b',{text:'So‘z oilasi: '}),e.word_family):''));
+      e.word_family?h('p',{},h('b',{text:'So‘z oilasi: '}),e.word_family):'',
+      e.forms?h('p',{class:'wz-forms'},h('b',{text:'Fe’l shakllari: '}),[e.forms.infinitiv,e.forms.praeteritum,e.forms.perfekt].filter(Boolean).join(' · ')):'',
+      e.forms&&e.forms.rektion?h('p',{},h('b',{text:'Boshqaruv: '}),e.forms.rektion):''));
   return det;
 }
 function wzWords(box){
