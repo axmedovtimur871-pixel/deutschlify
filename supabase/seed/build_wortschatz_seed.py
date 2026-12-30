@@ -25,6 +25,21 @@ def lit(v):
 def main():
     d = json.loads(SRC.read_text(encoding='utf8'))
     topics, entries = d['topics'], d['entries']
+    # Curated entries (linguistically reviewed) replace the starter rows with the same id.
+    curated = {}
+    for f in sorted((HERE / 'data' / 'curated').glob('*.json')):
+        for c in json.loads(f.read_text(encoding='utf8'))['entries']:
+            curated[c['id']] = c
+    for e in entries:
+        c = curated.get(e['id'])
+        if c:
+            e.update({'lemma': c['lemma'], 'article': c['article'], 'plural': c['plural'],
+                      'part_of_speech': c['part_of_speech'], 'translation_uz': c['translation_uz'],
+                      'explanation_de': c['explanation_de'], 'example_de': c['example_de'],
+                      'example_uz': c['example_uz'], 'synonyms_de': c['synonyms_de'], 'cefr': c['cefr'],
+                      'forms': c.get('forms'), 'review': c.get('review')})
+        else:
+            e['forms'] = None; e['review'] = 'starter-template'
     assert len(topics) == 20 and len(entries) == 700, 'dataset shape changed'
     keys = [e['id'] for e in entries]
     assert len(set(keys)) == len(keys), 'duplicate source_key in dataset'
@@ -43,7 +58,7 @@ def main():
     L.append('  sort_order = excluded.sort_order, target_entries = excluded.target_entries, updated_at = now();')
 
     cols = ('id, source_key, topic_id, sort_order, de_word, article, plural, pos, uz_meaning, '
-            'explanation_de, example_de, example_uz, synonyms_de, word_family, level, topic, audio_text, status, editorial_status')
+            'explanation_de, example_de, example_uz, synonyms_de, word_family, level, topic, audio_text, status, editorial_status, forms')
     L.append(f'insert into public.vocabulary ({cols}) values')
     rows = []
     for e in entries:
@@ -55,6 +70,7 @@ def main():
             lit(e['translation_uz']), lit(e['explanation_de']), lit(e['example_de']), lit(e['example_uz']),
             lit(e['synonyms_de']), lit(e['word_family']), lit(e['cefr']), lit(e['topic_de']),
             lit(e['audio_text']), "'draft'", lit(e['content_status']),
+            ("'" + json.dumps(e['forms'], ensure_ascii=False).replace("'", "''") + "'::jsonb") if e.get('forms') else 'NULL',
         ]) + ')')
     L.append(',\n'.join(rows))
     # Content columns are refreshed; status and editorial_status are deliberately NOT touched on conflict,
@@ -64,7 +80,7 @@ def main():
     L.append('  plural = excluded.plural, pos = excluded.pos, uz_meaning = excluded.uz_meaning,')
     L.append('  explanation_de = excluded.explanation_de, example_de = excluded.example_de, example_uz = excluded.example_uz,')
     L.append('  synonyms_de = excluded.synonyms_de, word_family = excluded.word_family, level = excluded.level,')
-    L.append('  topic = excluded.topic, audio_text = excluded.audio_text, updated_at = now();')
+    L.append('  topic = excluded.topic, audio_text = excluded.audio_text, forms = excluded.forms, updated_at = now();')
     L.append('commit;')
     OUT.write_text('\n'.join(L) + '\n', encoding='utf8')
     print(f'wrote {OUT.name}: {len(topics)} topics, {len(entries)} entries')

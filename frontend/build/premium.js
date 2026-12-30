@@ -38,7 +38,7 @@ async function pmPricing(){
       h('p',{class:'pm-sub',text:'Deutsch Kompass bilan nemis tilini tartibli o‘rganing, bilimlaringizni sinab ko‘ring va maqsadingiz sari individual reja asosida harakat qiling.'}),
       sub&&Date.parse(sub.ends_at)>Date.now()?h('p',{class:'pm-note',text:'Sizda faol obuna bor: '+pmDate(sub.ends_at)+' gacha.'}):'',
       pend?h('button',{class:'b alt',type:'button',text:'To‘lov holatini ko‘rish',onclick:()=>nav('paystatus')}):''));
-    root.append(h('div',{class:'pm-feats'},...PM_FEATURES.map(f=>h('div',{class:'pm-feat'},h('span',{class:'pm-ico',text:f[0]}),h('b',{text:f[1]}),h('small',{class:'tr',text:f[2]})))));
+    root.append(h('div',{class:'pm-feats'},...PM_FEATURES.map(f=>h('div',{class:'pm-feat'},h('span',{class:'pm-ico','aria-hidden':'true'},ic(f[0])),h('b',{text:f[1]}),h('small',{class:'tr',text:f[2]})))));
     const ref=pmMonthlyRef(PM.plans);
     root.append(h('h3',{text:'Tarif rejalari'}),h('div',{class:'pm-plans'},...PM.plans.map(p=>pmPlanCard(p,ref))));
     root.append(h('h3',{text:'Savollar'}),h('div',{class:'pm-faq'},...PM_FAQ.map(([q,a])=>h('details',{class:'card'},h('summary',{text:q}),h('p',{class:'tr',text:a})))));
@@ -67,14 +67,14 @@ function pmPlanCard(p,ref){
   return card;
 }
 const PM_FEATURES=[
-  ['🧭','Tartibli A1–C2 tizimi','Darajalar, kichik darajalar va 144 ta dars o‘rni'],
-  ['🎬','Video darslar','Har bir dars uchun video va skript'],
-  ['📄','Lug‘at PDF fayllari','Ko‘rish va (ruxsat etilsa) yuklab olish'],
-  ['✅','Interaktiv testlar','Darhol natija va tushuntirish'],
-  ['📝','Mock imtihonlar','Lesen, Hören, Schreiben, Sprechen mashqlari'],
-  ['🗺️','Shaxsiy o‘quv yo‘li','Natijalaringizga asoslangan reja va haftalik vazifalar'],
-  ['📈','Progress va tarix','O‘qish tarixi va imtihon natijalari'],
-  ['🔔','Bildirishnomalar','To‘lov va obuna holati haqida xabar'],
+  ['route','Tartibli A1–C2 tizimi','Darajalar, kichik darajalar va 144 ta dars o‘rni'],
+  ['video','Video darslar','Har bir dars uchun video va skript'],
+  ['file','Lug‘at PDF fayllari','Ko‘rish va (ruxsat etilsa) yuklab olish'],
+  ['check','Interaktiv testlar','Darhol natija va tushuntirish'],
+  ['target','Mock imtihonlar','Lesen, Hören, Schreiben, Sprechen mashqlari'],
+  ['map','Shaxsiy o‘quv yo‘li','Natijalaringizga asoslangan reja va haftalik vazifalar'],
+  ['trend','Progress va tarix','O‘qish tarixi va imtihon natijalari'],
+  ['bell','Bildirishnomalar','To‘lov va obuna holati haqida xabar'],
 ];
 const PM_FAQ=[
   ['Qanday to‘lov qilaman?','Tarifni tanlang, ko‘rsatilgan karta yoki hisob raqamiga aniq summani o‘tkazing, so‘ng to‘lov screenshot’ini yuklang.'],

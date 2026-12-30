@@ -14,7 +14,7 @@ function mvpMain(){
   const doneNo=new Set(sum.perChapter.filter(c=>c.complete).map(c=>c.no));
   const nextLes=WB_LESSONS.find(l=>{const ch=WB_CHAPTERS.find(w=>w.id===l.id);return !(ch&&doneNo.has(ch.no))})||null;
   const nextChap=nextLes?WB_CHAPTERS.find(w=>w.id===nextLes.id):null;
-  const tile=(ico,t,sub,tone)=>h('div',{class:'mv-tile tone-'+tone},h('span',{class:'mv-tile-ic','aria-hidden':'true',text:ico}),h('div',{},h('b',{text:t}),h('small',{text:sub})));
+  const tile=(ico,t,sub,tone)=>h('div',{class:'mv-tile tone-'+tone},h('span',{class:'mv-tile-ic','aria-hidden':'true'},ic(ico)),h('div',{},h('b',{text:t}),h('small',{text:sub})));
 
   // Hero: greeting (real name when signed in), primary action = continue learning
   root.append(h('section',{class:'mv-hero'},
@@ -29,10 +29,10 @@ function mvpMain(){
 
   // Four module tiles (descriptions of existing modules)
   root.append(h('div',{class:'mv-tiles'},
-    tile('▤','Tizimli darslar','A1 · Hallo, ich bin …','red'),
-    tile('✎','Amaliy mashqlar','Lug‘at va grammatika','amber'),
-    tile('✓','Mock testlar','Test imtihoni','pink'),
-    tile('▥','Progress nazorati','O‘z natijalaringiz','green')));
+    tile('learn','Tizimli darslar','A1 · Hallo, ich bin …','red'),
+    tile('vocab','Amaliy mashqlar','Lug‘at va grammatika','amber'),
+    tile('mock','Mock testlar','Test imtihoni','pink'),
+    tile('stats','Progress nazorati','O‘z natijalaringiz','green')));
 
   // Two-column body
   const left=h('div',{class:'mv-col'});

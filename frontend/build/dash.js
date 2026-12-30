@@ -1,5 +1,14 @@
 /* --- UI helpers: icons, toast, modal, count-up --- */
 const IC={
+  speaker:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+  video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  check:'<path d="M5 12.5 10 17l9-10"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
   crown:'<path d="M3 8l4.5 4L12 6l4.5 6L21 8l-2 11H5L3 8z"/>',
@@ -214,7 +223,7 @@ async function wzRest(method,path,body,extra){
   if(!r.ok)throw new Error('db '+r.status);
   return txt?JSON.parse(txt):null;
 }
-const WZ_COLS='id,source_key,topic_id,sort_order,de_word,article,plural,pos,uz_meaning,explanation_de,example_de,example_uz,synonyms_de,word_family,level,audio_text';
+const WZ_COLS='id,source_key,topic_id,sort_order,de_word,article,plural,pos,uz_meaning,explanation_de,example_de,example_uz,synonyms_de,word_family,level,audio_text,forms';
 async function wzLoad(){
   if(WZ.loading)return;WZ.loading=true;WZ.error='';
   try{
@@ -297,7 +306,9 @@ function wzEntryRow(e){
       h('p',{},e.explanation_de),
       h('p',{class:'wz-ex'},e.example_de,h('br'),h('small',{text:e.example_uz||''})),
       e.synonyms_de?h('p',{},h('b',{text:'Sinonim: '}),e.synonyms_de):'',
-      e.word_family?h('p',{},h('b',{text:'So‘z oilasi: '}),e.word_family):''));
+      e.word_family?h('p',{},h('b',{text:'So‘z oilasi: '}),e.word_family):'',
+      e.forms?h('p',{class:'wz-forms'},h('b',{text:'Fe’l shakllari: '}),[e.forms.infinitiv,e.forms.praeteritum,e.forms.perfekt].filter(Boolean).join(' · ')):'',
+      e.forms&&e.forms.rektion?h('p',{},h('b',{text:'Boshqaruv: '}),e.forms.rektion):''));
   return det;
 }
 function wzWords(box){
