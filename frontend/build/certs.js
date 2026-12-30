@@ -163,6 +163,8 @@ async function lvlFinish(root) {
   root.append(h('p', { class: 'lvl-note', text: 'Dies ist eine KI-gestützte Diagnose von Deutsch Kompass, kein offizielles Prüfungsergebnis. Konfiguration ' + (result.version || '') + '.' }));
 }
 
+function certStatusLabel(s) { return s === 'valid' ? 'Gültig' : s === 'revoked' ? 'Widerrufen' : s; }
+
 // ---------- admin: issuance, revocation, audit, statistics ----------
 async function certAdminMain() {
   const root = $('cert-root'); if (!root) return;
@@ -213,6 +215,7 @@ async function certAdminMain() {
     root.append(h('h2', { text: 'Protokoll' }));
     for (const l of audit) root.append(h('p', { class: 'tr', text: new Date(l.created_at).toLocaleString('de-DE') + ' · ' + l.action + ' · ' + JSON.stringify(l.details) }));
   } catch (e) {
+    console.error('admin certificates view failed:', e && e.message, e && e.stack);
     root.append(h('p', { class: 'tr', text: 'Kein Zugriff oder Daten nicht verfügbar. Dieser Bereich ist nur für Administratoren.' }));
   }
 }

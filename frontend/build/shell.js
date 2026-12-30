@@ -190,6 +190,10 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
 
 shellRender();
 if(location.hash==='#admin')chkAdmin();
-else if(curUser())nav('home');
+else if(curUser()&&!/^#verify\//.test(location.hash))nav('home'); // a verification link must open the verification page, also when signed in
 })();
-;(()=>{const m=/^#verify\/([A-Za-z0-9]+)$/.exec(location.hash);if(m)setTimeout(()=>nav('verify',m[1]),0)})();
+;(()=>{const openVerify=()=>{const m=/^#verify\/([A-Za-z0-9]+)$/.exec(location.hash);if(m)nav('verify',m[1])};
+  openVerify();
+  // an open app receives a verification link as a hash change, not as a new page load
+  window.addEventListener('hashchange',openVerify);
+})();

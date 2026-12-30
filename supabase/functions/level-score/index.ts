@@ -16,6 +16,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { checkText, parseScores, feedbackFrom, CRITERIA } from "./rubric.ts";
 
 const MODEL = Deno.env.get("AI_MODEL") ?? "claude-haiku-5-5";
+const AI_TIMEOUT_MS = Number(Deno.env.get("AI_TIMEOUT_MS") ?? "25000");
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -88,14 +89,24 @@ Deno.serve(async (req) => {
   }
 
   if (!apiKey) return json({ error: "not_configured" }, 503);
-  const client = new Anthropic({ apiKey });
-  const response = await client.messages.create({
-    model: MODEL,
-    max_tokens: 2000,
-    system: prompt(task.level, task.skill, task.task ?? ""),
-    output_config: { effort: "medium", format: { type: "json_schema", schema: SCORE_SCHEMA } },
-    messages: [{ role: "user", content: text.slice(0, 4000) }],
-  });
+  // Bounded wait and one retry. Provider error texts are logged server-side only, never returned to the browser.
+  const client = new Anthropic({ apiKey, baseURL: Deno.env.get("ANTHROPIC_BASE_URL") ?? undefined, timeout: AI_TIMEOUT_MS, maxRetries: 1 });
+  let response: any;
+  try {
+    response = await client.messages.create({
+      model: MODEL,
+      max_tokens: 2000,
+      system: prompt(task.level, task.skill, task.task ?? ""),
+      output_config: { effort: "medium", format: { type: "json_schema", schema: SCORE_SCHEMA } },
+      messages: [{ role: "user", content: text.slice(0, 4000) }],
+    });
+  } catch (err: any) {
+    console.error("level-score provider error", err?.name, err?.status);
+    const timedOut = err instanceof Anthropic.APIConnectionTimeoutError;
+    if (timedOut) return json({ error: "ai_timeout" }, 504);
+    if (err?.status === 429) return json({ error: "ai_busy" }, 429);
+    return json({ error: "ai_unavailable" }, 502);
+  }
   if (response.stop_reason === "refusal") return json({ error: "refused" }, 422);
 
   let raw: any = null;
@@ -108,7 +119,11 @@ Deno.serve(async (req) => {
   const { error: storeErr } = await service.rpc("level_store_ai_scores", {
     p_user: who.user.id, p_attempt: attempt, p_item: item, p_text: text, p_scores: scores, p_model: MODEL,
   });
-  if (storeErr) return json({ error: "not_stored" }, 409);
+  if (storeErr) {
+    // Server log only: the database reason is never returned to the browser.
+    console.error("level-score store refused", storeErr.code ?? "", storeErr.message ?? "");
+    return json({ error: "not_stored" }, 409);
+  }
 
   return json({ ok: true, ...feedbackFrom(raw, scores) });
 });

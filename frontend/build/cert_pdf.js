@@ -134,9 +134,20 @@ async function certMakePdf(opts) {
     y -= 26;
   }
   const body = certFillTemplate(opts.body_de, { level: opts.level || '', course: opts.course || '', achievement: opts.achievement || '', config_version: opts.config_version || '' });
-  for (const line of certWrap(sans, body, 9.5, 560).slice(0, 3)) {
-    page.drawText(line, { x: cx - sans.widthOfTextAtSize(line, 9.5) / 2, y, size: 9.5, font: sans, color: muted });
-    y -= 13;
+  // Course and achievement have no level statement: the body is set a little larger and a divider of three gold
+  // diamonds closes the open area above the footer, so their composition is as deliberate as the level certificates.
+  const bodySize = isLevel ? 9.5 : 11;
+  for (const line of certWrap(sans, body, bodySize, 560).slice(0, 3)) {
+    page.drawText(line, { x: cx - sans.widthOfTextAtSize(line, bodySize) / 2, y, size: bodySize, font: sans, color: muted });
+    y -= bodySize + 3.5;
+  }
+  if (!isLevel) {
+    const dy = 172;
+    page.drawLine({ start: { x: cx - 150, y: dy }, end: { x: cx - 22, y: dy }, thickness: 0.6, color: gold, opacity: 0.7 });
+    page.drawLine({ start: { x: cx + 22, y: dy }, end: { x: cx + 150, y: dy }, thickness: 0.6, color: gold, opacity: 0.7 });
+    for (const dx of [-12, 0, 12]) {
+      page.drawRectangle({ x: cx + dx - 2.6, y: dy - 2.6, width: 5.2, height: 5.2, color: gold, rotate: degrees(45) });
+    }
   }
 
   // 7) medallion, top right: level tier for level certificates; a check mark (course) or a star (achievement)

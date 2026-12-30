@@ -1,0 +1,3 @@
+{ "name": "dk-staging-tests", "private": true, "type": "module", "description": "Local staging tests (never run against production)",
+  "scripts": { "test:edge": "node run-edge.mjs", "test:e2e": "node run-e2e.mjs" },
+  "dependencies": { "pg": "^8.13.0", "jsqr": "^1.4.0", "playwright": "*" } }
