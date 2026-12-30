@@ -47,9 +47,25 @@ const BAR_ICON = {
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
 };
 
+// Which tab to open first: ?s= query (set by the bot's inline buttons) or Telegram start_param.
+// Accepts both English tab ids and the bot's section names.
+function startTab() {
+  let s = '';
+  try { s = new URLSearchParams(location.search).get('s') || ''; } catch (e) {}
+  if (!s && TG.initDataUnsafe && TG.initDataUnsafe.start_param) s = TG.initDataUnsafe.start_param;
+  const map = {
+    home: 'home', dashboard: 'home', progress: 'home',
+    lessons: 'lessons', kurslar: 'lessons', lernen: 'lessons',
+    vocab: 'vocab', wortschatz: 'vocab', words: 'vocab',
+    exams: 'exams', imtihonlar: 'exams', pruefungen: 'exams',
+    profile: 'profile', profil: 'profile',
+  };
+  return map[String(s).toLowerCase()] || 'home';
+}
+
 function afterAuth() {
   renderBar();
-  go('home');
+  go(startTab());
   // initial sync (pull remote progress, merge, refresh the dashboard once done)
   if (typeof syncNow === 'function') {
     try {
