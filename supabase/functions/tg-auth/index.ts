@@ -1,4 +1,6 @@
-// DEUTSCH KOMPASS · Telegram Mini App auth bridge (Supabase Edge Function)  [DRAFT — not deployed]
+// DEUTSCH KOMPASS · Telegram Mini App auth bridge (Supabase Edge Function)
+// Deployed with verify_jwt=false — this is the sign-in endpoint, called with the anon apikey and no user JWT;
+// it authenticates the caller itself by verifying the Telegram initData signature below.
 //
 // POST /functions/v1/tg-auth   { initData: "<Telegram.WebApp.initData query string>" }
 //   -> { access_token, refresh_token, expires_in, token_type, user: { id, telegram_id, ... } }
@@ -23,8 +25,10 @@
 //   TG_AUTH_MAX_AGE_SECONDS     how old initData may be (default 86400 = 24h)
 //   TG_EMAIL_DOMAIN             deterministic email domain for Telegram users (default "telegram.deutschkompass.uz")
 //
-// NOTE: this is a DRAFT. It is not deployed and no secrets are set in this session. Deploying the function,
-// setting TELEGRAM_BOT_TOKEN and applying the profiles.telegram_id migration are production steps left to the owner.
+// NOTE: the owner sets TELEGRAM_BOT_TOKEN as a function secret. Until the profiles.telegram_id migration is
+// applied, the telegram_id lookup/upsert degrades gracefully (users are matched by their deterministic email
+// instead) — but apply the migration before go-live so the telegram_id link is stored. The signature check
+// (step 1) runs before any user creation, so an unsigned request never creates an account.
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
