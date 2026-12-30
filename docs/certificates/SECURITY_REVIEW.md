@@ -45,3 +45,20 @@ Geprüft: Migration `20261231000001_level_certificates.sql`, `frontend/build/cer
 2. Serverfunktion für Schreib- und Sprechbewertung (ersetzt Client-Punkte, Befund 5).
 3. Entscheidung zu Namensanzeige auf der Prüfseite (Befund 13).
 4. Externe Prüfung der Migration und der Funktionen.
+
+## Stand nach Priorität 1 (Finalisierung)
+| Befund | Status |
+|---|---|
+| Schreib- und Sprechpunkte vom Client (5) | **Behoben.** Bewertung über die Edge Function `supabase/functions/level-score` (nicht deployt). Sie liest den Nutzer aus dem JWT, lässt die Aufgabe vom Server bestätigen (`level_describe_ai_task`) und speichert nur über `level_store_ai_scores`, das ausschließlich der Service-Role offensteht. Der Client sendet nur Versuch, Aufgabe und Text. Test: Browser-Prüfung „sends only attempt, item and text“, Datenbank-Prüfung „student cannot call the service-only score store“. |
+| Antwortschlüssel durch wiederholte Versuche oder API-Antworten (12) | **Behoben.** Der Server wählt jede Aufgabe; der Browser erhält nur die aktuelle Aufgabe ohne Lösung. `level_submit_answer` liefert nur `{ok}`. Die Staircase läuft auf dem Server. Der Hörtext erscheint nur bei der aktuellen Hörstufe. Die Antwortoptionen sind 0 bis 3. Versuchsgrenzen: 24 Stunden Abstand nach einer Einstufung, höchstens drei Einstufungen in 30 Tagen. Tageslimit für KI-Bewertungen: 60. Tests: Cooldown, Versuchsgrenze, Quota, „payload never carries an answer key“. |
+| Kursübung A1-g2 im Kursmaterial mit Lösung | **Neu gefunden und behoben.** Die Aufgabe „Er ___ aus Berlin“ mit denselben Optionen stand im bestehenden Kurs. Ersetzt durch „Wir ___ aus Deutschland“. Prüfung: keine Überschneidung zwischen Bank und ausgeliefertem Code. |
+| `is_admin()` (10) | **Geprüft, lesend.** Produktionsdefinition dokumentiert in `IS_ADMIN_REVIEW.md`. Kompatibel. Keine Namenskollisionen. Keine Produktionsänderung. |
+| `ai_unverified` Standard „true“ (neu) | **Behoben.** Die Bestätigung hätte alle 45 Antworten erfasst. Standard ist jetzt „false“, nur Schreib- und Sprechantworten werden markiert. |
+| Namenskonflikt `status` in der Auswertung (neu) | **Behoben** (Datenbank-Prüfung). |
+
+## Offen nach Priorität 1
+- Edge Function ist nicht ausgeführt: Deno ist hier nicht verfügbar. Nur die reinen Regeln (`rubric.ts`) sind geprüft. Ein Lauf mit echtem Anthropic-Schlüssel und Deployment braucht Ihre Freigabe.
+- Die Datenbank-Migration ist nicht in der Produktion angewendet.
+- Namensanzeige auf der Prüfseite (Befund 13): Auf der öffentlichen Seite stehen jetzt Initialen. Der vollständige Name bleibt auf dem PDF, und ein gefälschtes PDF kann weiterhin einen anderen Namen zeigen. Das ist eine Produktentscheidung.
+- Sprechen und Hören auf echten Geräten (iPhone, Android) sind nicht geprüft.
+- Ein Restrisiko bleibt: Ein Lernender kann sich mit vielen Versuchen über mehrere Tage an die Lösungen herantasten, auch wenn keine Antwort einzeln bestätigt wird. Die Grenzen bremsen das, beseitigen es aber nicht.

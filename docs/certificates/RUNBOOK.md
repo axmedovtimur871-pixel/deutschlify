@@ -39,3 +39,8 @@ Erwartet: `level_v1`, `course_v1`, `achievement_v1`.
 ## Freigaben
 - Produktion erst nach Ihrer ausdrücklichen Freigabe.
 - Vor dem öffentlichen Start: Rechtsprüfung (LEGAL_AND_TRUST.md) und Festlegung der Schwellen (THRESHOLDS.md).
+
+## Edge Function `level-score` (nicht deployt, Freigabe nötig)
+- Secrets: `ANTHROPIC_API_KEY` (bestehend), `SUPABASE_SERVICE_ROLE_KEY` (Plattform-Standard). Nie im Browser.
+- Deployment erst nach ausdrücklicher Freigabe. Vorher: Migration in der Testkopie anwenden und die Funktion dort prüfen.
+- Reine Regeln: `cd supabase/functions/level-score && node --experimental-strip-types --test rubric.test.ts`

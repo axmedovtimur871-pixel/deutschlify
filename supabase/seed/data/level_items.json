@@ -19,15 +19,15 @@
    "key": "A1-g2",
    "level": "A1",
    "skill": "grammar",
-   "question": "Er ___ aus Berlin.",
+   "question": "Wir ___ aus Deutschland.",
    "text": null,
    "options": [
-    "komme",
-    "kommt",
     "kommen",
-    "komm"
+    "kommt",
+    "komme",
+    "kommst"
    ],
-   "answer": 1
+   "answer": 0
   },
   {
    "key": "A1-v1",
@@ -490,6 +490,76 @@
     "Er hat keine Meinung dazu."
    ],
    "answer": 1
+  },
+  {
+   "key": "A1-w1",
+   "level": "A1",
+   "skill": "writing",
+   "kind": "ai",
+   "prompt": "Stell dich vor: Name, Herkunft und Wohnort. Schreib drei kurze Sätze."
+  },
+  {
+   "key": "A1-s1",
+   "level": "A1",
+   "skill": "speaking",
+   "kind": "ai",
+   "prompt": "Stell dich vor: Wie heißt du, woher kommst du und was machst du gern?"
+  },
+  {
+   "key": "A2-w1",
+   "level": "A2",
+   "skill": "writing",
+   "kind": "ai",
+   "prompt": "Schreib eine kurze Nachricht an einen Freund: Was machst du am Wochenende?"
+  },
+  {
+   "key": "A2-s1",
+   "level": "A2",
+   "skill": "speaking",
+   "kind": "ai",
+   "prompt": "Erzähl, was du letztes Wochenende gemacht hast."
+  },
+  {
+   "key": "B1-w1",
+   "level": "B1",
+   "skill": "writing",
+   "kind": "ai",
+   "prompt": "Schreib eine E-Mail an einen Kollegen: Ein Meeting wurde verschoben. Erkläre kurz warum."
+  },
+  {
+   "key": "B1-s1",
+   "level": "B1",
+   "skill": "speaking",
+   "kind": "ai",
+   "prompt": "Erklär, warum es gut ist, eine Fremdsprache zu lernen."
+  },
+  {
+   "key": "B2-w1",
+   "level": "B2",
+   "skill": "writing",
+   "kind": "ai",
+   "prompt": "Beschreibe Vor- und Nachteile von Homeoffice (etwa 120 Wörter)."
+  },
+  {
+   "key": "B2-s1",
+   "level": "B2",
+   "skill": "speaking",
+   "kind": "ai",
+   "prompt": "Nimm Stellung: Sollten Städte mehr Radwege bauen? Begründe deine Meinung."
+  },
+  {
+   "key": "C1-w1",
+   "level": "C1",
+   "skill": "writing",
+   "kind": "ai",
+   "prompt": "Nimm Stellung: Sollten Sprachtests für Zuwanderer verpflichtend sein? Begründe deine Meinung (etwa 150 Wörter)."
+  },
+  {
+   "key": "C1-s1",
+   "level": "C1",
+   "skill": "speaking",
+   "kind": "ai",
+   "prompt": "Diskutiere: Hat die Digitalisierung das Lernen eher verbessert oder verschlechtert?"
   }
  ]
 }
