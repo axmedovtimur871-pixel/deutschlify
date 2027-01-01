@@ -25,7 +25,8 @@ shuning uchun u yerdan avtomatik kirish ishlamaydi.
 2. `tg-setup` ni `SETUP_KEY_SHA256` to'ldirilgan holda deploy qiling (kalitning o'zini saqlamang va commit qilmang).
 3. `status` → mavjud sozlamalar. Boshqa webhook bo'lsa, `webhook` uni almashtirmaydi.
 4. `texts`, `photo` (`assets/telegram/bot-photo.jpg`), `webhook`.
-5. `menu_button` — faqat egasi URL'ni tasdiqlagach.
+5. `menu_button` — faqat egasi URL'ni tasdiqlagach. 2027-01-02: API `true` qaytardi, lekin BotFather'da qo'lda
+   o'rnatilgan tugma o'zgarmadi. Bunday holda URL @BotFather → Bot Settings → Menu Button orqali almashtiriladi.
 6. `tg-setup` ni bo'sh kalit bilan qayta deploy qiling (o'chiriladi).
 
 ## Premium emoji
