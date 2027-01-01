@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Deutsch Kompass — Mini App</title>
+<meta name="description" content="Deutsch Kompass Telegram Mini App — nemis tilini o‘rganing. Bitta akkaunt, bitta progress.">
+<meta name="theme-color" content="#0B1E3D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0IiBmaWxsPSJub25lIiByb2xlPSJpbWciPjx0aXRsZT5EZXV0c2NoIEtvbXBhc3M8L3RpdGxlPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2LjAiIGZpbGw9IiMwRTE2MzAiLz48cG9seWdvbiBwb2ludHM9IjQ4LjI5LDQ4LjI5IDE1LjcxLDQ4LjI5IDE1LjcxLDE1LjcxIDQ4LjI5LDE1LjcxIiBzdHJva2U9IiM2RkRERDIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+PHBvbHlnb24gcG9pbnRzPSIzMi4wMCw1NS4wNCA4Ljk2LDMyLjAwIDMyLjAwLDguOTYgNTUuMDQsMzIuMDAiIHN0cm9rZT0iIzZGREREMiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiLz48cG9seWdvbiBwb2ludHM9IjQ3LjQ4LDE2LjUyIDM0LjcyLDM0LjcyIDMyLjAwLDMyLjAwIDI5LjI4LDI5LjI4IiBmaWxsPSIjRjJBOTNCIi8+PHBvbHlnb24gcG9pbnRzPSIxNi41Miw0Ny40OCAzNC43MiwzNC43MiAzMi4wMCwzMi4wMCAyOS4yOCwyOS4yOCIgZmlsbD0iI0Y0RjZGQiIvPjxjaXJjbGUgY3g9IjMyLjAiIGN5PSIzMi4wIiByPSIyLjkiIGZpbGw9IiMwRTE2MzAiIHN0cm9rZT0iI0YyQTkzQiIgc3Ryb2tlLXdpZHRoPSIxLjMiLz48L3N2Zz4K">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Telegram WebApp SDK: loads inside the Telegram client; a no-op elsewhere (dev). -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* ---------- Deutsch Kompass · Telegram Mini App styles ----------
+   Brand tokens taken from the web design system (frontend/build/v2.css): navy #0B1E3D, CTA red #D72631,
+   gold #FFC107, green #16A34A, Fira Sans. Mobile-first, safe-area aware, with a fixed bottom tab bar. */
+:root[data-theme="light"]{
+  --bg:#F8FAFC; --card:#FFFFFF; --card-2:#F1F5F9;
+  --ink:#0B1E3D; --ink-2:#1E3352; --muted:#5B6B82;
+  --line:#E2E8F0; --line-2:#CBD5E1;
+  --navy:#0B1E3D; --cta:#D72631; --cta-d:#B51F28; --cta-soft:#FDE8EA;
+  --hl:#FFC107; --ok:#16A34A; --ok-soft:#DCFCE7; --warn:#F59E0B; --err:#DC2626;
+  --sh-1:0 1px 2px rgba(11,30,61,.05);
+  --sh-2:0 1px 2px rgba(11,30,61,.04),0 10px 28px -14px rgba(11,30,61,.18);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0A1830; --card:#132B52; --card-2:#0E2144;
+  --ink:#F8FAFC; --ink-2:#DCE4F0; --muted:#A9B8CE;
+  --line:#23406C; --line-2:#34578A;
+  --navy:#0B1E3D; --cta:#E5333F; --cta-d:#F04B56; --cta-soft:rgba(229,51,63,.18);
+  --hl:#FFC107; --ok:#4ADE80; --ok-soft:rgba(74,222,128,.16); --warn:#FBBF24; --err:#F87171;
+  --sh-1:0 1px 2px rgba(0,0,0,.35);
+  --sh-2:0 1px 2px rgba(0,0,0,.35),0 14px 32px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Fira Sans',-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;
+  line-height:1.5;font-size:16px;
+  padding-top:env(safe-area-inset-top);
+  overscroll-behavior-y:none;
+}
+#view{
+  max-width:560px;margin:0 auto;
+  padding:14px 16px calc(84px + env(safe-area-inset-bottom));
+  min-height:100vh;
+}
+.wrap{max-width:560px;margin:0 auto;padding:40px 20px;text-align:center}
+h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:0}
+h3{font-size:1.1rem;font-weight:700;margin:0 0 6px}
+p{margin:6px 0}
+.tr{color:var(--muted)}
+small{font-size:.82rem}
+.k{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.ptitle{margin:4px 0 14px}
+.ptitle h1{margin-bottom:2px}
+.ptitle p{color:var(--muted);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row-between{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* cards & buttons */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--sh-1)}
+.b{appearance:none;border:0;background:var(--cta);color:#fff;font:inherit;font-weight:700;
+  border-radius:12px;padding:12px 18px;cursor:pointer;transition:transform .08s,background .15s;min-height:46px}
+.b:active{transform:scale(.97)}
+.b:hover{background:var(--cta-d)}
+.b.alt{background:transparent;border:2px solid var(--line-2);color:var(--ink)}
+.b.sm{padding:9px 14px;min-height:0;font-size:.9rem;border-radius:10px}
+.b:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+a.b{display:inline-block;text-decoration:none;text-align:center}
+
+/* forms */
+.fld{margin:0 0 12px;text-align:left}
+.fld label{display:block;font-weight:600;font-size:.85rem;margin-bottom:6px;color:var(--ink-2)}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line-2);border-radius:10px;padding:12px}
+textarea{resize:vertical}
+.res{min-height:1.2em;margin-top:8px;font-size:.9rem}
+.res.good{color:var(--ok)} .res.bad{color:var(--err)}
+
+/* hero / dashboard */
+.hero{background:linear-gradient(135deg,var(--navy),#16325c);color:#fff;border-radius:18px;padding:20px;margin-bottom:14px}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hero-eyebrow{opacity:.7;font-weight:700;letter-spacing:.08em;font-size:.72rem}
+.hero h1{color:#fff;margin-top:4px}
+.hero-sub{color:rgba(255,255,255,.82);font-size:.88rem;margin:10px 0 0}
+.level-badge{background:var(--hl);color:#0B1E3D;font-weight:800;border-radius:999px;padding:4px 12px;font-size:.9rem}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.tile b{display:block;font-size:1.5rem;font-weight:800;color:var(--navy)}
+:root[data-theme="dark"] .tile b{color:#fff}
+.tile small{color:var(--muted)}
+.spark{display:flex;align-items:flex-end;gap:6px;height:54px;margin-top:6px}
+.spark-bar{flex:1;background:var(--cta-soft);border-top:3px solid var(--cta);border-radius:4px 4px 0 0;min-height:6px}
+
+/* lists / rows */
+.lvl-list,.lrow-list,.wlist{display:flex;flex-direction:column;gap:10px}
+.lvl,.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;color:var(--ink);cursor:pointer}
+.lvl:active,.lrow:active{transform:scale(.99)}
+.lvl.locked{opacity:.55;cursor:not-allowed}
+.lvl-badge{width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border-radius:12px;
+  background:var(--navy);color:#fff;font-weight:800}
+.lvl-main,.lrow-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.lvl-main b,.lrow-main b{font-weight:700}
+.lvl-main small,.lrow-main small{color:var(--muted)}
+.lvl-end,.lrow-end{color:var(--muted);font-size:1.4rem;line-height:1}
+.lvl-end svg,.lrow-end svg{width:20px;height:20px}
+.lrow-no{width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;border-radius:8px;background:var(--card-2);font-weight:700;font-size:.9rem}
+.wrow{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.wrow b{font-weight:700}
+
+/* quiz */
+.quiz-q{font-weight:600;font-size:1.05rem;margin:4px 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line-2);border-radius:12px;padding:13px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--err);background:var(--cta-soft);text-decoration:line-through;opacity:.8}
+.quiz-done{text-align:center;padding:10px}
+.quiz-score{font-size:2.4rem;font-weight:800;color:var(--navy)}
+:root[data-theme="dark"] .quiz-score{color:#fff}
+
+/* flashcards */
+.fc-face{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;padding:18px;text-align:center}
+.fc-de{font-size:1.7rem;font-weight:800}
+.fc-uz{font-size:1.2rem;color:var(--cta);font-weight:600}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.b.grade{color:#fff}
+.b.grade.again{background:var(--err)}
+.b.grade.good{background:var(--ok)}
+.b.grade.easy{background:var(--navy)}
+
+/* empty / error / boot */
+.empty{text-align:center;padding:30px 16px}
+.empty-ic{width:56px;height:56px;margin:0 auto 10px;color:var(--muted)}
+.empty-ic svg{width:100%;height:100%}
+.boot{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.boot-logo{width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:var(--navy);color:#fff;font-weight:800;font-size:1.4rem}
+.spinner{width:30px;height:30px;border:3px solid var(--line-2);border-top-color:var(--cta);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skel{display:block;height:16px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,var(--card-2),var(--line),var(--card-2));background-size:200% 100%;animation:sk 1.3s infinite}
+.skel:nth-child(2){width:80%}.skel:nth-child(3){width:60%}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* profile */
+.prof-head{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.avatar{width:58px;height:58px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:1.4rem}
+.prof-head small{display:block;color:var(--muted)}
+
+/* bottom tab bar */
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;
+  background:var(--card);border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 20px -12px rgba(11,30,61,.3)}
+#bar button{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);
+  font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:10px}
+#bar button.on{color:var(--cta)}
+.bar-ic{width:24px;height:24px}
+.bar-ic svg{width:100%;height:100%}
+.bar-l{font-size:.68rem;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body class="app">
+<main id="view"><!-- views render here --></main>
+<nav id="bar" hidden></nav>
+<script>
+/* ===== core.js ===== */
+/* ---------- Deutsch Kompass · Telegram Mini App — shared core ----------
+   This mirrors the web app's data contract EXACTLY so the Mini App shares one account and one progress:
+   - same Supabase project (SB_URL / SB_KEY, identical to frontend/build/ai.js),
+   - same localStorage layout: every key is prefixed 'dl_' (store), the session lives in 'dl_cloud' (cloud),
+     and progress lives under the synced keys fc/goals/lprog/tests/ach/log/sync_tomb.
+   Because the contract is identical, the web's sync.js + syncmerge.js (reused verbatim by build.py) push the
+   same user_data row the website uses. The only new thing here is HOW we obtain the session (Telegram initData
+   -> tg-auth edge function -> real Supabase session), done in auth.js. */
+
+const SB_URL = 'https://ajrblgdfumbjebdijrhj.supabase.co';
+const SB_KEY = 'sb_publishable_qEnXQqrmRsCDU1Yv8O8hog_hTUKZSBH';
+const TG_AUTH_URL = SB_URL + '/functions/v1/tg-auth';
+
+/* Same store as frontend/t/index.html:383 — dl_ prefix, JSON values, never throws. */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('dl_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('dl_' + k, JSON.stringify(v)); } catch (e) {} },
+};
+
+/* Same session contract as frontend/build/ai.js: session in 'dl_cloud' as {at, rt, exp, email}. */
+const cloud = {
+  get() { return store.get('cloud', null); },
+  set(s) {
+    store.set('cloud', s && s.access_token
+      ? { at: s.access_token, rt: s.refresh_token, exp: Date.now() + (s.expires_in || 3600) * 1000, email: (s.user && s.user.email) || (s.email || '') }
+      : null);
+  },
+  async call(path, body) {
+    const r = await fetch(SB_URL + '/auth/v1/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error_code || d.msg || d.error_description || d.message || 'auth');
+    return d;
+  },
+  async signIn(email, password) { this.set(await this.call('token?grant_type=password', { email, password })); },
+  async token() {
+    const s = this.get(); if (!s) return null;
+    if (s.exp - 60000 > Date.now()) return s.at;
+    try { const d = await this.call('token?grant_type=refresh_token', { refresh_token: s.rt }); this.set(d); return d.access_token; }
+    catch (e) { this.set(null); return null; }
+  },
+  signOut() { this.set(null); store.set('me', null); },
+};
+
+/* Same 'me' cache + curUser as frontend/build/accounts.js. */
+const curUser = () => { if (!cloud.get()) return null; const m = store.get('me', null); return m && m.id ? m : null; };
+
+/* JWT 'sub' (user id), same helper the web calls examUid. */
+function jwtSub(tk) { try { return JSON.parse(atob((tk || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch (e) { return null; } }
+
+/* Same REST shape as frontend/build/dash.js:208 / exam_sim.js:60. Guests use the anon key (RLS returns
+   published rows); signed-in calls carry the user's access token so RLS gives their own rows. */
+async function sbRest(method, path, body, extra) {
+  const tk = await cloud.token();
+  const headers = Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + (tk || SB_KEY) }, body === undefined ? {} : { 'Content-Type': 'application/json' }, extra || {});
+  const r = await fetch(SB_URL + '/rest/v1/' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  if (r.status === 401) { cloud.set(null); throw new Error('signin'); }
+  if (r.status === 409) throw new Error('db 409');
+  if (!r.ok) throw new Error('db ' + r.status);
+  if (method === 'GET' || (extra && extra.Prefer && /return=representation/.test(extra.Prefer))) return r.json().catch(() => null);
+  return null;
+}
+
+/* Load the signed-in user into 'me' (same profiles + metadata shape as the web). */
+async function loadMe() {
+  if (!cloud.get()) { store.set('me', null); return null; }
+  try {
+    const tk = await cloud.token(); if (!tk) { store.set('me', null); return null; }
+    const uid = jwtSub(tk);
+    const [auRes, rows] = await Promise.all([
+      fetch(SB_URL + '/auth/v1/user', { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + tk } }).then((r) => r.json()),
+      sbRest('GET', 'profiles?id=eq.' + uid + '&select=*'),
+    ]);
+    let pr = (rows && rows[0]) || null;
+    if (!pr) { try { pr = (await sbRest('POST', 'profiles', { id: uid, email: auRes.email, full_name: '' }, { Prefer: 'return=representation' }))[0]; } catch (e) { pr = {}; } }
+    const md = auRes.user_metadata || {};
+    const full = (pr.full_name || '').trim().split(/\s+/);
+    const first = md.first !== undefined ? md.first : (full[0] || '');
+    const last = md.last !== undefined ? md.last : full.slice(1).join(' ');
+    const me = {
+      id: uid, email: auRes.email, telegram_id: md.telegram_id || pr.telegram_id || null,
+      name: (first + ' ' + last).trim() || (auRes.email || '').split('@')[0], role: pr.role || 'student',
+      profile: { first, last, username: md.username || '', level: md.level || pr.level || 'A1', goal: pr.goal || '', avatar: md.avatar || '' },
+    };
+    store.set('me', me);
+    return me;
+  } catch (e) { if (e.message === 'signin') store.set('me', null); return store.get('me', null); }
+}
+
+/* Write a profile change (metadata + profiles), same as the web's accountSync. */
+async function saveProfile(p) {
+  const tk = await cloud.token(); if (!tk) throw new Error('signin');
+  const uid = jwtSub(tk);
+  await fetch(SB_URL + '/auth/v1/user', {
+    method: 'PUT', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + tk },
+    body: JSON.stringify({ data: { first: p.first || '', last: p.last || '', username: p.username || '', avatar: p.avatar || '', level: p.level || 'A1' } }),
+  });
+  const body = { full_name: ((p.first || '') + ' ' + (p.last || '')).trim(), goal: (p.goal || '').slice(0, 120) };
+  if (['A1', 'A2', 'B1', 'B2', 'C1'].includes(p.level)) body.level = p.level;
+  await sbRest('PATCH', 'profiles?id=eq.' + uid, body, { Prefer: 'return=minimal' });
+}
+
+/* ---------- tiny DOM + i18n helpers (same spirit as the web's h()/T(), Uzbek by default) ---------- */
+const $ = (id) => document.getElementById(id);
+const UZ = {
+  'Dashboard': 'Boshqaruv', 'Lessons': 'Darslar', 'Vocabulary': 'So‘zlar', 'Exams': 'Imtihonlar', 'Profile': 'Profil',
+  'Words': 'So‘zlar', 'Tests': 'Testlar', 'Streak': 'Ketma-ketlik', 'day': 'kun', 'days': 'kun',
+  'Continue learning': 'O‘qishni davom ettirish', 'Review': 'Takrorlash', 'Add word': 'So‘z qo‘shish',
+  'Loading…': 'Yuklanmoqda…', 'Something went wrong.': 'Xatolik yuz berdi.', 'Try again': 'Qayta urinish',
+  'Sign out': 'Chiqish', 'Save': 'Saqlash', 'Saved': 'Saqlandi', 'Cancel': 'Bekor qilish', 'Level': 'Daraja',
+  'Learning goal': 'O‘qish maqsadi', 'First name': 'Ism', 'Last name': 'Familiya',
+  'No words yet': 'Hali so‘z yo‘q', 'Add your first word to start a collection.': 'Birinchi so‘zingizni qo‘shing.',
+  'German': 'Nemischa', 'Uzbek': 'O‘zbekcha', 'All caught up!': 'Hammasi takrorlandi!',
+  'Nothing to review right now. Add more words or come back later.': 'Hozircha takrorlash uchun so‘z yo‘q. Keyinroq qayting.',
+  'Show answer': 'Javobni ko‘rsatish', 'Again': 'Qaytadan', 'Good': 'Yaxshi', 'Easy': 'Oson',
+  'Correct': 'To‘g‘ri', 'Keep going': 'Davom eting', 'My collections': 'Mening to‘plamlarim',
+  'No lessons available yet.': 'Hali darslar yo‘q.', 'No exams available yet.': 'Hali imtihonlar yo‘q.',
+  'Signing you in…': 'Tizimga kirilmoqda…', 'Could not sign in through Telegram.': 'Telegram orqali kirib bo‘lmadi.',
+  'Open this app from Telegram.': 'Bu ilovani Telegram orqali oching.', 'words': 'ta so‘z',
+  'Your progress is synced with deutschkompass.uz': 'Progressingiz deutschkompass.uz bilan sinxronlangan',
+  'lessons': 'ta dars', 'Start': 'Boshlash', 'Due today': 'Bugun takrorlash', 'Words learned': 'O‘rganilgan so‘zlar',
+  'Back': 'Orqaga', 'Email': 'Email', 'Password': 'Parol', 'Log in': 'Kirish',
+};
+function T(s) { const ui = (store.get('prefs', {}) || {}).ui; return (ui === 'en') ? s : (UZ[s] || s); }
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k === 'html') e.innerHTML = attrs[k];
+    else if (k === 'text') e.textContent = T(attrs[k]);
+    else if (k.slice(0, 2) === 'on' && typeof attrs[k] === 'function') e.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  }
+  kids.flat().forEach((c) => { if (c != null) e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ===== srs.js ===== */
+/* ---------- Flashcards + SRS (copied VERBATIM from the web) ----------
+   These functions are an exact copy of the scheduling and stats logic in frontend/t/index.html
+   (the SM-2 schedule, card shape via mk(), the fc/log data model, computeStats, streakInfo, poolFor,
+   record, ...). They are copied rather than re-invented so that flashcards the Mini App creates or reviews
+   write EXACTLY the same fc/log structure the website expects — the shared user_data row never corrupts.
+   Keep this in sync with the web source if that SRS ever changes. */
+
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const now = () => new Date().toISOString();
+
+let fd = store.get('fc', { cols: [] });
+const fsave = () => store.set('fc', fd);
+const colOf = (id) => fd.cols.find((c) => c.id === id);
+
+const mk = (de, uz) => ({ id: uid(), de: de.slice(0, 120), uz: uz || '', en: '', type: '', article: '', plural: '', praet: '', part2: '', pres: '', aux: '', comp: '', sup: '', syn: '', ant: '', ex: '', exUz: '', note: '', src: {}, created: now(), updated: now() });
+
+const dstr = (d) => { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function addDays(s, n) { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return dstr(d); }
+function schedule(s0, g, today) {
+  const s = Object.assign({ ease: 2.5, interval: 0, reps: 0, lapses: 0, tries: 0 }, s0);
+  s.tries++; let iv;
+  if (g === 'again') { if (s.reps > 0) s.lapses++; s.reps = 0; s.interval = 0; s.ease = Math.max(1.3, s.ease - .2); s.due = today; s.last = today; return s; }
+  if (g === 'hard') { iv = s.reps === 0 ? 1 : Math.max(s.interval + 1, Math.round(s.interval * 1.2)); s.ease = Math.max(1.3, s.ease - .15); }
+  else if (g === 'good') { iv = s.reps === 0 ? 2 : s.reps === 1 ? 4 : Math.max(s.interval + 1, Math.round(s.interval * s.ease)); }
+  else { iv = s.reps === 0 ? 4 : Math.max(s.interval + 2, Math.round(s.interval * s.ease * 1.3)); s.ease += .15; }
+  s.reps++; s.interval = iv; s.due = addDays(today, iv); s.last = today; return s;
+}
+function isWeak(k) {
+  const h = k.hist || [], s = k.srs || {};
+  if (h.length >= 3 && h.slice(-3).every((x) => x)) return false;
+  const rec = h.slice(-6);
+  if (rec.length >= 4 && rec.filter((x) => !x).length >= 3) return true;
+  if ((s.lapses || 0) >= 3) return true;
+  if ((s.tries || 0) >= 7 && (s.interval || 0) < 6) return true;
+  return false;
+}
+function streakInfo(days, today) {
+  const set = new Set(days); let cur = 0, d = set.has(today) ? today : addDays(today, -1);
+  while (set.has(d)) { cur++; d = addDays(d, -1); }
+  let best = 0, run = 0, prev = null;
+  [...set].sort().forEach((x) => { run = prev && addDays(prev, 1) === x ? run + 1 : 1; best = Math.max(best, run); prev = x; });
+  return { cur, best };
+}
+function computeStats(cards, log, today) {
+  const st = { total: cards.length, learned: 0, practicing: 0, fresh: 0, due: 0, weak: 0 };
+  cards.forEach((k) => {
+    const s = k.srs; if (!s || !s.tries) { st.fresh++; return; }
+    if (s.interval >= 21) st.learned++; else st.practicing++;
+    if (s.due <= today) st.due++;
+    if (isWeak(k)) st.weak++;
+  });
+  const ids = new Set(cards.map((k) => k.id)), L = log.filter((e) => ids.has(e.k));
+  st.attempts = L.length; st.correct = L.filter((e) => e.ok).length;
+  st.accuracy = L.length ? Math.round(st.correct / L.length * 100) : null;
+  st.days = []; for (let i = 6; i >= 0; i--) { const d = addDays(today, -i); st.days.push({ d, n: L.filter((e) => e.d === d).length }); }
+  st.week = st.days.reduce((a, x) => a + x.n, 0);
+  return st;
+}
+const shuf = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+const getLog = () => store.get('log', []);
+function pushLog(e) { const l = getLog(); l.push(e); store.set('log', l.slice(-5000)); }
+const getTests = () => store.get('tests', []);
+function ensure(k) {
+  if (!k.srs) k.srs = { ease: 2.5, interval: 0, reps: 0, lapses: 0, tries: 0, due: dstr(), last: null };
+  if (!k.hist) k.hist = []; if (!k.art) k.art = { n: 0, wrong: 0 }; return k;
+}
+const allCards = (cid) => fd.cols.filter((c) => !cid || c.id === cid).flatMap((c) => c.cards.map((k) => ({ c, k: ensure(k) })));
+function poolFor(mode, cs, T) {
+  if (mode === 'srs') {
+    const rev = cs.filter((x) => x.k.srs.tries > 0 && x.k.srs.due <= T).sort((a, b) => a.k.srs.due < b.k.srs.due ? -1 : 1);
+    return rev.concat(cs.filter((x) => !x.k.srs.tries)).slice(0, 20);
+  }
+  if (mode === 'weak') return shuf(cs.filter((x) => isWeak(x.k))).slice(0, 20);
+  return shuf(cs).slice(0, 20);
+}
+function record(item, mode, ok, grade) {
+  const k = item.k, T = dstr(); ensure(k);
+  k.hist = k.hist.concat(ok ? 1 : 0).slice(-8);
+  if (mode === 'srs' || !ok || k.srs.due <= T) k.srs = schedule(k.srs, grade || (ok ? 'good' : 'again'), T);
+  k.updated = now();
+  pushLog({ d: T, t: Date.now(), k: k.id, c: item.c.id, m: mode, ok: ok ? 1 : 0, g: grade || '' });
+  fsave();
+}
+const dispDe = (k) => k.type === 'Nomen' && k.article ? k.article + ' ' + k.de : k.de;
+
+/* Add a word to a collection (creating a default collection if none exists). Returns the card. */
+function addWord(de, uz, colId) {
+  de = (de || '').trim(); if (!de) return null;
+  let col = colId ? colOf(colId) : fd.cols[0];
+  if (!col) { col = { id: uid(), name: 'Mening so‘zlarim', desc: '', owner: 'local', created: now(), updated: now(), cards: [] }; fd.cols.unshift(col); }
+  const card = mk(de, (uz || '').trim().slice(0, 300));
+  col.cards.push(card); col.updated = now();
+  fsave();
+  return card;
+}
+
+/* ===== syncmerge.js (shared) ===== */
+/* ---------- Pure merge rules for synced data (no DOM, no network: testable on its own) ----------
+   Deletions are recorded as tombstones: a map  "kind:id" -> time it was deleted (ISO string).
+   kinds: "col" (flashcard collection), "card" (flashcard), "goal" (learning goal).
+   A tombstoned id is removed on every device and never comes back, even if an older copy still exists
+   somewhere. Deletion wins over a concurrent edit. Nothing is ever removed without a tombstone. */
+
+function smAllFc(fc){
+  const cols=[];const cards=[];
+  ((fc&&fc.cols)||[]).forEach(c=>{if(!c||c.id==null)return;cols.push(String(c.id));(c.cards||[]).forEach(k=>{if(k&&k.id!=null)cards.push(String(k.id))})});
+  return {cols,cards};
+}
+
+/* Ids removed between an old and a new value of a synced key. Moving a card keeps its id, so it is not a deletion. */
+function smRemovedIds(key,oldVal,newVal){
+  const out=[];
+  if(key==='fc'){
+    const a=smAllFc(oldVal),b=smAllFc(newVal);
+    const nc=new Set(b.cols),nk=new Set(b.cards);
+    a.cols.forEach(id=>{if(!nc.has(id))out.push(['col',id])});
+    a.cards.forEach(id=>{if(!nk.has(id))out.push(['card',id])});
+  }else if(key==='goals'){
+    const ids=v=>new Set(Array.isArray(v)?v.filter(x=>x&&x.id!=null).map(x=>String(x.id)):[]);
+    const nb=ids(newVal);
+    ids(oldVal).forEach(id=>{if(!nb.has(id))out.push(['goal',id])});
+  }
+  return out;
+}
+
+function smTombMerge(a,b){
+  const out=Object.assign({},a||{});
+  Object.keys(b||{}).forEach(k=>{if(!out[k]||String(b[k])<String(out[k]))out[k]=b[k]});
+  return out;
+}
+
+/* Merge two fc values (flashcard collections) under the tombstones. */
+function smMergeFc(local,remote,tomb){
+  const dead=new Set(Object.keys(tomb||{}));
+  const isDeadCol=id=>dead.has('col:'+id);
+  const isDeadCard=id=>dead.has('card:'+id);
+  const lc=((local&&local.cols)||[]),rc=((remote&&remote.cols)||[]);
+  const rmap=new Map(rc.map(c=>[String(c.id),c]));
+  const seen=new Set();const out=[];
+  const newer=(x,y)=>{if(!x)return y;if(!y)return x;return String(y.updated||'')>String(x.updated||'')?y:x};
+  const mergeCol=(lcol,rcol)=>{
+    const base=newer(lcol,rcol);
+    const cards=new Map();
+    [...((rcol&&rcol.cards)||[]),...((lcol&&lcol.cards)||[])].forEach(k=>{
+      if(!k||k.id==null||isDeadCard(String(k.id)))return;
+      const id=String(k.id),prev=cards.get(id);
+      cards.set(id,newer(prev,k));
+    });
+    // keep the local order first, then remote-only cards
+    const order=[];const added=new Set();
+    [...((lcol&&lcol.cards)||[]),...((rcol&&rcol.cards)||[])].forEach(k=>{if(!k)return;const id=String(k.id);if(cards.has(id)&&!added.has(id)){added.add(id);order.push(cards.get(id))}});
+    return Object.assign({},base,{cards:order});
+  };
+  lc.forEach(l=>{
+    if(!l||l.id==null)return;const id=String(l.id);if(isDeadCol(id))return;
+    seen.add(id);out.push(mergeCol(l,rmap.get(id)));
+  });
+  rc.forEach(r=>{
+    if(!r||r.id==null)return;const id=String(r.id);if(isDeadCol(id)||seen.has(id))return;
+    seen.add(id);out.push(mergeCol(null,r));
+  });
+  return {cols:out};
+}
+
+/* Merge arrays of objects with ids (goals): union, newer copy wins, tombstones removed. */
+function smMergeById(local,remote,tomb,kind){
+  const dead=new Set(Object.keys(tomb||{}).filter(k=>k.startsWith(kind+':')).map(k=>k.slice(kind.length+1)));
+  const map=new Map();
+  [...(remote||[]),...(local||[])].forEach(x=>{
+    if(!x||x.id==null||dead.has(String(x.id)))return;
+    const id=String(x.id),prev=map.get(id);
+    if(!prev||String(x.updated||x.t||'')>=String(prev.updated||prev.t||''))map.set(id,x);
+  });
+  return [...map.values()];
+}
+
+/* Generic merge for the other synced keys (no tombstones needed: they are additive or scalar). */
+function smMergeGeneric(local,remote){
+  if(remote===undefined||remote===null)return local;
+  if(local===undefined||local===null)return remote;
+  if(Array.isArray(local)&&Array.isArray(remote)){
+    const withId=local.every(x=>x&&typeof x==='object'&&'id' in x)&&remote.every(x=>x&&typeof x==='object'&&'id' in x);
+    if(withId){const map=new Map();remote.forEach(x=>map.set(String(x.id),x));local.forEach(x=>map.set(String(x.id),x));return [...map.values()]}
+    const seen=new Set(),out=[];
+    [...local,...remote].forEach(x=>{const k=JSON.stringify(x);if(!seen.has(k)){seen.add(k);out.push(x)}});
+    return out;
+  }
+  if(local&&remote&&typeof local==='object'&&typeof remote==='object'&&!Array.isArray(local)&&!Array.isArray(remote)){
+    const out=Object.assign({},remote);
+    Object.keys(local).forEach(k=>{out[k]=smMergeGeneric(local[k],remote[k])});
+    return out;
+  }
+  return local;
+}
+
+/* Build the payload written to user_data: our keys replace only themselves; every other field stays as it was. */
+function smBuildPayload(remoteData,merged){
+  return Object.assign({},(remoteData&&typeof remoteData==='object')?remoteData:{},merged);
+}
+
+/* ===== sync.js (shared) ===== */
+/* ---------- Cloud sync for vocabulary and learning statistics ----------
+   One row per user in public.user_data (existing table; RLS: each user reads and writes only their own row).
+   - Pull + merge + push: remote and local are merged with the rules in syncmerge.js and written back.
+   - Deletions are tombstones (key "sync_tomb"), so a deleted card or collection never comes back.
+   - Only our keys are written. Any other field already in user_data is kept as it is.
+   - Offline: local changes are kept; the sync retries on the next change, when the device comes back online,
+     and every 30 s while there is something pending. Nothing is lost while offline. */
+const SYNC={keys:['fc','goals','lprog','tests','ach','log','sync_tomb'],timer:null,retry:null,running:null,dirty:false};
+const syncUid=()=>{const u=curUser();return u?u.id:null};
+
+function syncReadLocal(){
+  const out={};
+  SYNC.keys.forEach(k=>{const v=localStorage.getItem('dl_'+k);if(v!==null){try{out[k]=JSON.parse(v)}catch(e){}}});
+  return out;
+}
+
+/* Write merged values locally. Refresh the page's in-memory flashcard data, or the next save would write stale data back. */
+function syncWriteLocal(merged){
+  Object.keys(merged).forEach(k=>{
+    if(merged[k]===undefined)return;
+    try{localStorage.setItem('dl_'+k,JSON.stringify(merged[k]))}catch(e){}
+  });
+  if(merged.fc!==undefined&&typeof fd!=='undefined')fd=merged.fc;
+}
+
+/* Merge the local data with a server copy and return the result, without writing anything yet. */
+function syncCompute(local,remoteAll){
+  const tomb=smTombMerge(local.sync_tomb,remoteAll.sync_tomb);
+  const merged={};
+  if(local.fc!==undefined||remoteAll.fc!==undefined)merged.fc=smMergeFc(local.fc,remoteAll.fc,tomb);
+  if(local.goals!==undefined||remoteAll.goals!==undefined)merged.goals=smMergeById(local.goals,remoteAll.goals,tomb,'goal');
+  ['lprog','tests','ach','log'].forEach(k=>{
+    if(local[k]!==undefined||remoteAll[k]!==undefined)merged[k]=smMergeGeneric(local[k],remoteAll[k]);
+  });
+  merged.sync_tomb=tomb;
+  return merged;
+}
+
+async function syncRun(){
+  const uid=syncUid();if(!uid)return;
+  // Compare-and-set: the row is replaced only if nobody else changed it since we read it.
+  // Another device that wrote in between makes this write fail, and the whole merge runs again.
+  for(let attempt=0;attempt<3;attempt++){
+    const rows=await sbRest('GET','user_data?select=data,updated_at&user_id=eq.'+uid);
+    const row=rows&&rows[0]||null;
+    const remoteAll=(row&&row.data&&typeof row.data==='object')?row.data:{};
+    // Read local after the server answer; compute and write in the same tick (no await in between).
+    const merged=syncCompute(syncReadLocal(),remoteAll);
+    syncWriteLocal(merged);
+    const payload=smBuildPayload(remoteAll,merged);
+    const stamp=new Date().toISOString();
+    if(!row){
+      try{await sbRest('POST','user_data',[{user_id:uid,data:payload,updated_at:stamp}],{Prefer:'return=minimal'});return}
+      catch(e){if(e&&e.message==='db 409')continue;throw e}
+    }
+    const out=await sbRest('PATCH','user_data?user_id=eq.'+uid+'&updated_at=eq.'+encodeURIComponent(row.updated_at),{data:payload,updated_at:stamp},{Prefer:'return=representation'});
+    if(Array.isArray(out)&&out.length)return;
+    // 0 rows: the row changed while we were merging. Try again with the newer copy.
+  }
+  throw new Error('sync_conflict');
+}
+
+function syncNow(){
+  if(SYNC.running)return SYNC.running;
+  clearTimeout(SYNC.retry);
+  SYNC.dirty=false;
+  SYNC.running=syncRun().catch(e=>{
+    // Keep the change pending and try again later. A sign-in problem is not retried in a loop.
+    if(!(e&&e.message==='signin')){SYNC.dirty=true;SYNC.retry=setTimeout(()=>{syncNow()},30000)}
+  }).finally(()=>{
+    SYNC.running=null;
+    if(SYNC.dirty)syncSchedule();
+  });
+  return SYNC.running;
+}
+
+function syncSchedule(){
+  SYNC.dirty=true;
+  clearTimeout(SYNC.timer);
+  SYNC.timer=setTimeout(()=>{syncNow()},2500);
+}
+
+/* Hooks: every write to a synced key marks it pending; deletions also create tombstones. */
+(function(){
+  const orig=store.set.bind(store);
+  const cloudSet=cloud.set.bind(cloud);
+  store.set=(k,v)=>{
+    let removed=[];
+    if(k==='fc'||k==='goals'){removed=smRemovedIds(k,store.get(k,null),v)}
+    orig(k,v);
+    if(removed.length){
+      const t=Object.assign({},store.get('sync_tomb',{})||{});
+      const at=new Date().toISOString();
+      removed.forEach(([kind,id])=>{const key=kind+':'+id;if(!t[key])t[key]=at});
+      orig('sync_tomb',t);
+    }
+    if(SYNC.keys.includes(k))syncSchedule();
+  };
+  cloud.set=(s)=>{cloudSet(s);if(s&&s.access_token)setTimeout(()=>{syncNow()},800)};
+  window.addEventListener('load',()=>setTimeout(()=>{if(syncUid())syncNow()},1500));
+  window.addEventListener('online',()=>{if(syncUid())syncNow()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncUid()&&SYNC.dirty)syncNow()});
+})();
+
+/* ===== levels (from web source) ===== */
+const LEVELS={
+ A1:{name:'Boshlang‘ich',desc:'Asosiy bilimlar va oddiy muloqot',lessons:[
+  {t:'Salomlashish va tanishuv',v:'',q:[
+   {q:'„Guten Morgen“ nima degani?',o:['Xayrli tong','Xayrli tun','Xayr'],a:0},
+   {q:'Ismni so‘rash:',o:['Wie heißt du?','Wo wohnst du?','Wie alt bist du?'],a:0},
+   {q:'„Auf Wiedersehen“ nima degani?',o:['Salom','Xayr','Rahmat'],a:1}]},
+  {t:'Sonlar 1–20',v:'',q:[
+   {q:'5 nemischa:',o:['drei','fünf','sieben'],a:1},
+   {q:'„zehn“ nechta?',o:['10','12','20'],a:0}]},
+  {t:'Oila',v:'',q:[
+   {q:'„die Mutter“ kim?',o:['Ota','Ona','Opa'],a:1},
+   {q:'„der Bruder“ kim?',o:['Aka yoki uka','Singil','Amaki'],a:0}]},
+  {t:'Kundalik fe’llar',v:'',q:[]},
+  {t:'Artikllar: der, die, das',v:'',q:[]}]},
+ A2:{name:'Elementar',desc:'Kundalik hayot uchun zarur iboralar',lessons:[
+  {t:'Perfekt zamoni',v:'',q:[]},{t:'Sayohat va transport',v:'',q:[]},
+  {t:'Xarid qilish',v:'',q:[]},{t:'Modal fe’llar',v:'',q:[]},{t:'Salomatlik va shifokor',v:'',q:[]}]},
+ B1:{name:'O‘rta',desc:'Murakkab mavzular va erkin muloqot',lessons:[
+  {t:'Nebensätze: weil, dass, wenn',v:'',q:[]},{t:'Ish va kasb',v:'',q:[]},
+  {t:'Konjunktiv II',v:'',q:[]},{t:'Passiv',v:'',q:[]},{t:'Fikr bildirish',v:'',q:[]}]},
+ B2:{name:'Yuqori',desc:'Professional daraja va imtihon tayyorgarligi',lessons:[
+  {t:'Konjunktiv I',v:'',q:[]},{t:'Murakkab bog‘lovchilar',v:'',q:[]},
+  {t:'Ilmiy va rasmiy matnlar',v:'',q:[]},{t:'Jamiyat va media',v:'',q:[]},{t:'Rasmiy xat yozish',v:'',q:[]}]},
+ C1:{name:'Ilg‘or',desc:'Erkin, aniq va akademik nemis tili',lessons:[
+  {t:'Nominalstil',v:'',q:[]},{t:'Idiomalar va ifodalar',v:'',q:[]},
+  {t:'Akademik yozuv',v:'',q:[]},{t:'Munozara va argument',v:'',q:[]},{t:'Adabiy matnlar',v:'',q:[]}]}
+};
+
+/* ===== tg.js ===== */
+/* ---------- Telegram WebApp bridge ----------
+   Thin wrapper over window.Telegram.WebApp. When the page is opened OUTSIDE Telegram (e.g. a browser during
+   development) TG.inside is false and these calls are safe no-ops, so the app still renders. */
+const TG = (() => {
+  const wa = (window.Telegram && window.Telegram.WebApp) || null;
+  const inside = !!(wa && wa.initData);
+  return {
+    wa, inside,
+    initData: wa ? wa.initData : '',
+    initDataUnsafe: (wa && wa.initDataUnsafe) || {},
+    ready() { try { wa && wa.ready(); } catch (e) {} },
+    expand() { try { wa && wa.expand(); } catch (e) {} },
+    disableVertical() { try { wa && wa.disableVerticalSwipes && wa.disableVerticalSwipes(); } catch (e) {} },
+    colorScheme() { return (wa && wa.colorScheme) || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); },
+    themeParams() { return (wa && wa.themeParams) || {}; },
+    onTheme(fn) { try { wa && wa.onEvent && wa.onEvent('themeChanged', fn); } catch (e) {} },
+    haptic(kind) {
+      try {
+        if (!wa || !wa.HapticFeedback) return;
+        if (kind === 'light' || kind === 'medium' || kind === 'heavy') wa.HapticFeedback.impactOccurred(kind);
+        else if (kind === 'error' || kind === 'success' || kind === 'warning') wa.HapticFeedback.notificationOccurred(kind);
+        else wa.HapticFeedback.selectionChanged();
+      } catch (e) {}
+    },
+    back: {
+      _fn: null,
+      show(fn) {
+        this._fn = fn;
+        try {
+          if (!wa || !wa.BackButton) return;
+          wa.BackButton.offClick && wa.BackButton.offClick();
+          wa.BackButton.onClick(() => { TG.haptic('light'); fn && fn(); });
+          wa.BackButton.show();
+        } catch (e) {}
+      },
+      hide() {
+        this._fn = null;
+        try { wa && wa.BackButton && wa.BackButton.hide(); } catch (e) {}
+      },
+    },
+    close() { try { wa && wa.close(); } catch (e) {} },
+  };
+})();
+
+/* Map Telegram's theme params onto our CSS variables so the Mini App blends with the user's Telegram theme
+   while keeping the Deutsch Kompass brand (navy / red / gold stay fixed; only surfaces follow Telegram). */
+function applyTgTheme() {
+  const root = document.documentElement;
+  root.setAttribute('data-theme', TG.colorScheme() === 'dark' ? 'dark' : 'light');
+  const tp = TG.themeParams();
+  if (tp && tp.bg_color) root.style.setProperty('--tg-bg', tp.bg_color);
+  if (tp && tp.secondary_bg_color) root.style.setProperty('--tg-bg2', tp.secondary_bg_color);
+  // Keep our own brand tokens for ink/accents; only adopt Telegram's background when present.
+  if (tp && tp.bg_color) root.style.setProperty('--bg', tp.bg_color);
+  if (tp && tp.secondary_bg_color) root.style.setProperty('--card', tp.secondary_bg_color);
+}
+
+/* ===== auth.js ===== */
+/* ---------- Auth: Telegram initData -> real Supabase session ----------
+   Inside Telegram we send the signed initData to the tg-auth edge function, which verifies the signature on
+   the server (the bot token never reaches us) and returns a real Supabase session. We store it in the same
+   'dl_cloud' slot the web uses, so sbRest / sync.js / profiles all work with the shared account and progress.
+
+   Outside Telegram (development only) a small email/password form uses the web's Supabase Auth so the UI can
+   be tested; this path is never shown inside Telegram. */
+
+async function tgSignIn() {
+  if (!TG.inside || !TG.initData) throw new Error('no_init_data');
+  const r = await fetch(TG_AUTH_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SB_KEY },
+    body: JSON.stringify({ initData: TG.initData }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.access_token) throw new Error(d.error || 'tg_auth_failed');
+  cloud.set(d);              // store the real Supabase session (dl_cloud)
+  await loadMe();            // populate dl_me from profiles + metadata
+  return true;
+}
+
+/* Returns true once we hold a usable session. Reuses an existing session if still valid. */
+async function ensureSession() {
+  if (cloud.get() && (await cloud.token())) {
+    if (!curUser()) await loadMe();
+    return true;
+  }
+  if (TG.inside) { await tgSignIn(); return true; }
+  return false; // dev: caller shows the email fallback
+}
+
+/* Dev-only email sign-in (outside Telegram). */
+async function devEmailSignIn(email, password) {
+  await cloud.signIn(email, password);
+  await loadMe();
+  return true;
+}
+
+/* ===== views.js ===== */
+/* ---------- Mini App views + router ----------
+   Five tabs (Boshqaruv, Darslar, So‘zlar, Imtihonlar, Profil) plus a flashcard review screen.
+   Everything reads/writes the SHARED Supabase account and the SHARED progress (fc/log/tests via sync.js),
+   so what the learner does here shows up on deutschkompass.uz and vice versa. LEVELS (the lesson quiz data)
+   is sliced verbatim from the web source at build time — single source of truth, no drift. */
+
+const LV5 = ['A1', 'A2', 'B1', 'B2', 'C1'];
+let CURRENT = { tab: 'home', depth: 0 };
+
+/* ----- shared layout helpers ----- */
+function app() { return $('view'); }
+function setTab(tab) {
+  CURRENT = { tab, depth: 0 };
+  document.querySelectorAll('#bar button').forEach((b) => b.classList.toggle('on', b.dataset.t === tab));
+  TG.back.hide();
+}
+function screen(nodes, onBack) {
+  const a = app(); a.innerHTML = ''; a.scrollTop = 0;
+  (Array.isArray(nodes) ? nodes : [nodes]).forEach((n) => n && a.append(n));
+  if (onBack) { CURRENT.depth++; TG.back.show(onBack); } else if (CURRENT.depth === 0) TG.back.hide();
+}
+const card = (...k) => el('div', { class: 'card' }, ...k);
+const ptitle = (t, sub) => el('div', { class: 'ptitle' }, el('h1', { text: t }), sub ? el('p', { text: sub }) : null);
+const skeleton = (n) => el('div', { class: 'card' }, ...Array.from({ length: n || 3 }, () => el('span', { class: 'skel' })));
+function emptyState(title, body, cta, onCta) {
+  return el('div', { class: 'empty' }, el('div', { class: 'empty-ic', html: ICON.empty }),
+    el('h3', { text: title }), el('p', { class: 'tr', text: body }),
+    cta ? el('button', { class: 'b', text: cta, onclick: onCta }) : null);
+}
+function errorState(onRetry) {
+  return el('div', { class: 'empty' }, el('div', { class: 'empty-ic', html: ICON.warn }),
+    el('h3', { text: 'Something went wrong.' }),
+    el('button', { class: 'b alt', text: 'Try again', onclick: onRetry }));
+}
+const ICON = {
+  empty: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  chev: '›',
+};
+
+/* ===================== DASHBOARD ===================== */
+function vHome() {
+  setTab('home');
+  const u = curUser(), T0 = dstr();
+  const cs = allCards(null).map((x) => x.k), log = getLog(), S = computeStats(cs, log, T0);
+  const streak = streakInfo(log.map((e) => e.d), T0).cur;
+  const name = (u && (u.profile.first || u.name)) || 'Xush kelibsiz';
+  const tile = (n, label) => el('div', { class: 'tile' }, el('b', { text: String(n) }), el('small', { text: label }));
+  const nodes = [
+    el('div', { class: 'hero' },
+      el('div', { class: 'hero-row' }, el('div', {}, el('small', { class: 'hero-eyebrow', text: 'DEUTSCH KOMPASS' }), el('h1', { text: 'Salom, ' + name + '!' })),
+        el('span', { class: 'level-badge', text: (u && u.profile.level) || 'A1' })),
+      el('p', { class: 'hero-sub', text: T('Your progress is synced with deutschkompass.uz') })),
+    el('div', { class: 'tiles' }, tile(S.total, T('Words')), tile(S.learned, T('Words learned')), tile(S.due, T('Due today')), tile(streak, T('Streak') + ' · ' + T('days'))),
+  ];
+  if (S.due > 0 || S.fresh > 0) {
+    nodes.push(card(
+      el('div', { class: 'cta-row' }, el('div', {}, el('b', { text: S.due > 0 ? T('Due today') + ': ' + S.due : T('Keep going') }),
+        el('small', { class: 'tr', text: S.due > 0 ? (S.due + ' ' + T('words')) : (S.fresh + ' ' + T('words')) })),
+        el('button', { class: 'b', text: T('Review'), onclick: () => vFlash('srs') }))));
+  }
+  // real last-7-days bar from synced log
+  const max = Math.max(1, ...S.days.map((d) => d.n));
+  nodes.push(card(el('div', { class: 'k', text: 'So‘nggi 7 kun' }),
+    el('div', { class: 'spark' }, ...S.days.map((d) => el('span', { class: 'spark-bar', style: 'height:' + Math.round(6 + d.n / max * 46) + 'px', title: d.d + ': ' + d.n })))));
+  screen(nodes);
+}
+
+/* ===================== LESSONS ===================== */
+let LEVEL_OPEN = { A1: true, A2: false, B1: false, B2: false, C1: false };
+async function loadLevelLocks() {
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/course_levels?select=code,is_unlocked', { headers: { apikey: SB_KEY } });
+    if (!r.ok) return;
+    const rows = await r.json();
+    if (Array.isArray(rows) && rows.length) rows.forEach((x) => { LEVEL_OPEN[x.code] = !!x.is_unlocked; });
+  } catch (e) {}
+}
+async function vLessons() {
+  setTab('lessons');
+  screen([ptitle(T('Lessons'), 'Deutsch lernen'), skeleton(2)]);
+  await loadLevelLocks();
+  const rows = LV5.map((code) => {
+    const L = LEVELS[code], open = !!LEVEL_OPEN[code];
+    return el('button', { class: 'lvl' + (open ? '' : ' locked'), type: 'button', 'aria-disabled': String(!open), onclick: () => open ? vLevel(code) : TG.haptic('warning') },
+      el('div', { class: 'lvl-badge', text: code }),
+      el('div', { class: 'lvl-main' }, el('b', { text: L ? L.name : code }), el('small', { text: (L && L.desc) || '' })),
+      el('span', { class: 'lvl-end', html: open ? ICON.chev : ICON.lock }));
+  });
+  screen([ptitle(T('Lessons'), 'Deutsch lernen'), el('div', { class: 'lvl-list' }, ...rows)]);
+}
+function vLevel(code) {
+  const L = LEVELS[code]; if (!L) return vLessons();
+  const items = (L.lessons || []).map((ls, i) => el('button', { class: 'lrow', onclick: () => ls.q && ls.q.length ? vQuiz(code, i) : TG.haptic('light') },
+    el('span', { class: 'lrow-no', text: String(i + 1) }),
+    el('span', { class: 'lrow-main' }, el('b', { text: ls.t }), el('small', { text: ls.q && ls.q.length ? (ls.q.length + ' ta savol') : 'Tez orada' })),
+    el('span', { class: 'lrow-end', html: ICON.chev })));
+  screen([ptitle(code + ' · ' + L.name, L.desc), el('div', { class: 'lrow-list' }, ...items)], vLessons);
+}
+function vQuiz(code, li) {
+  const ls = LEVELS[code].lessons[li], qs = ls.q || [];
+  let i = 0, correct = 0, answered = false;
+  const box = el('div', {});
+  function draw() {
+    box.innerHTML = '';
+    if (i >= qs.length) {
+      const pct = Math.round(correct / qs.length * 100);
+      // record to the SHARED tests + log so the website sees it too
+      const tests = getTests(); tests.push({ d: dstr(), t: Date.now(), kind: 'lesson', level: code, lesson: ls.t, score: correct, total: qs.length, pct });
+      store.set('tests', tests.slice(-2000));
+      pushLog({ d: dstr(), t: Date.now(), k: 'lesson:' + code + ':' + li, c: 'lesson', m: 'test', ok: pct >= 60 ? 1 : 0, g: '' });
+      TG.haptic(pct >= 60 ? 'success' : 'warning');
+      box.append(card(el('div', { class: 'quiz-done' }, el('div', { class: 'quiz-score', text: pct + '%' }),
+        el('p', { text: correct + ' / ' + qs.length + ' ' + T('Correct') }),
+        el('div', { class: 'row' }, el('button', { class: 'b', text: T('Try again'), onclick: () => { i = 0; correct = 0; answered = false; draw(); } }),
+          el('button', { class: 'b alt', text: T('Back'), onclick: () => vLevel(code) })))));
+      return;
+    }
+    const q = qs[i]; answered = false;
+    const opts = el('div', { class: 'opts' });
+    q.o.forEach((o, k) => {
+      const btn = el('button', { class: 'opt', text: o, onclick: () => {
+        if (answered) return; answered = true;
+        const ok = k === q.a;
+        [...opts.children].forEach((c, ci) => { if (ci === q.a) c.classList.add('right'); else if (ci === k) c.classList.add('wrong'); c.disabled = true; });
+        if (ok) correct++; TG.haptic(ok ? 'success' : 'error');
+        next.hidden = false;
+      } });
+      opts.append(btn);
+    });
+    const next = el('button', { class: 'b', text: T('Keep going'), hidden: '', onclick: () => { i++; draw(); } });
+    box.append(card(el('div', { class: 'k' }, (i + 1) + ' / ' + qs.length), el('p', { class: 'quiz-q', text: q.q }), opts, next));
+  }
+  draw();
+  screen([ptitle(ls.t, code), box], () => vLevel(code));
+}
+
+/* ===================== VOCABULARY ===================== */
+function vVocab() {
+  setTab('vocab');
+  fd = store.get('fc', { cols: [] }); // pick up any cloud-merged data
+  const cs = allCards(null);
+  const head = el('div', { class: 'ptitle row-between' }, el('div', {}, el('h1', { text: T('Vocabulary') }), el('p', { text: 'Wortschatz' })),
+    el('button', { class: 'b sm', text: '+ ' + T('Add word'), onclick: () => vAddWord() }));
+  const nodes = [head];
+  if (cs.length) {
+    const T0 = dstr(), S = computeStats(cs.map((x) => x.k), getLog(), T0);
+    nodes.push(el('div', { class: 'tiles' },
+      el('div', { class: 'tile' }, el('b', { text: String(S.total) }), el('small', { text: T('Words') })),
+      el('div', { class: 'tile' }, el('b', { text: String(S.due) }), el('small', { text: T('Due today') })),
+      el('div', { class: 'tile' }, el('b', { text: String(S.learned) }), el('small', { text: T('Words learned') }))));
+    if (S.due + S.fresh > 0) nodes.push(card(el('div', { class: 'cta-row' },
+      el('div', {}, el('b', { text: S.due > 0 ? T('Due today') + ': ' + S.due : 'Yangi: ' + S.fresh }),
+        el('small', { class: 'tr', text: S.due > 0 ? 'Takrorlash vaqti keldi' : 'O‘rganishni boshlang' })),
+      el('button', { class: 'b', text: T('Review'), onclick: () => vFlash('srs') }))));
+    nodes.push(el('div', { class: 'k', text: T('My collections') }));
+    fd.cols.forEach((c) => nodes.push(el('button', { class: 'lrow', onclick: () => vCollection(c.id) },
+      el('span', { class: 'lrow-main' }, el('b', { text: c.name }), el('small', { text: c.cards.length + ' ' + T('words') })),
+      el('span', { class: 'lrow-end', html: ICON.chev }))));
+  } else {
+    nodes.push(emptyState(T('No words yet'), T('Add your first word to start a collection.'), T('Add word'), () => vAddWord()));
+  }
+  screen(nodes);
+}
+function vAddWord(colId) {
+  const de = el('input', { type: 'text', placeholder: 'Haus', autocomplete: 'off' });
+  const uz = el('input', { type: 'text', placeholder: 'uy', autocomplete: 'off' });
+  const msg = el('div', { class: 'res' });
+  const save = () => {
+    const d = de.value.trim(); if (!d) { de.focus(); return; }
+    addWord(d, uz.value, colId);
+    TG.haptic('success'); de.value = ''; uz.value = ''; de.focus();
+    msg.className = 'res good'; msg.textContent = T('Saved');
+  };
+  de.addEventListener('keydown', (e) => { if (e.key === 'Enter') uz.focus(); });
+  uz.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
+  screen([ptitle(T('Add word')),
+    card(el('div', { class: 'fld' }, el('label', { text: T('German') }), de),
+      el('div', { class: 'fld' }, el('label', { text: T('Uzbek') }), uz),
+      el('div', { class: 'row' }, el('button', { class: 'b', text: T('Save'), onclick: save }),
+        el('button', { class: 'b alt', text: T('Back'), onclick: () => vVocab() })), msg)],
+    () => vVocab());
+}
+function vCollection(id) {
+  fd = store.get('fc', { cols: [] });
+  const c = colOf(id); if (!c) return vVocab();
+  const cards = c.cards.map((k) => el('div', { class: 'wrow' }, el('b', { text: dispDe(k) }), el('span', { class: 'tr', text: k.uz || '—' })));
+  screen([ptitle(c.name, c.cards.length + ' ' + T('words')),
+    el('div', { class: 'row' }, el('button', { class: 'b', text: T('Review'), onclick: () => vFlash('srs', id) }),
+      el('button', { class: 'b alt', text: '+ ' + T('Add word'), onclick: () => vAddWord(id) })),
+    cards.length ? el('div', { class: 'wlist' }, ...cards) : emptyState(T('No words yet'), T('Add your first word to start a collection.'), T('Add word'), () => vAddWord(id))],
+    () => vVocab());
+}
+
+/* ===================== FLASHCARDS (SRS review) ===================== */
+function vFlash(mode, colId) {
+  fd = store.get('fc', { cols: [] });
+  const pool = poolFor(mode || 'srs', allCards(colId || null), dstr());
+  if (!pool.length) { screen([ptitle('Flashcards'), emptyState(T('All caught up!'), T('Nothing to review right now. Add more words or come back later.'), T('Add word'), () => vAddWord(colId))], () => (colId ? vCollection(colId) : vVocab())); return; }
+  let i = 0, shown = false, done = 0;
+  const box = el('div', {});
+  function draw() {
+    box.innerHTML = '';
+    if (i >= pool.length) {
+      TG.haptic('success');
+      box.append(card(el('div', { class: 'quiz-done' }, el('div', { class: 'quiz-score', text: done + '' }),
+        el('p', { text: T('Review') + ' ✓' }),
+        el('button', { class: 'b', text: T('Back'), onclick: () => (colId ? vCollection(colId) : vVocab()) }))));
+      return;
+    }
+    const it = pool[i], k = it.k;
+    const face = el('div', { class: 'fc-face' + (shown ? ' flipped' : '') },
+      el('div', { class: 'fc-de', text: dispDe(k) }),
+      shown ? el('div', { class: 'fc-uz', text: k.uz || '—' }) : el('small', { class: 'tr', text: 'Javobni ko‘rish uchun bosing' }));
+    face.addEventListener('click', () => { if (!shown) { shown = true; TG.haptic('light'); draw(); } });
+    box.append(el('div', { class: 'k' }, (i + 1) + ' / ' + pool.length), card(face));
+    if (shown) {
+      const grade = (g, ok) => { record(it, 'srs', ok, g); done += ok ? 1 : 0; i++; shown = false; TG.haptic(ok ? 'success' : 'warning'); draw(); };
+      box.append(el('div', { class: 'grades' },
+        el('button', { class: 'b grade again', text: T('Again'), onclick: () => grade('again', false) }),
+        el('button', { class: 'b grade good', text: T('Good'), onclick: () => grade('good', true) }),
+        el('button', { class: 'b grade easy', text: T('Easy'), onclick: () => grade('easy', true) })));
+    }
+  }
+  draw();
+  screen([ptitle('Flashcards'), box], () => (colId ? vCollection(colId) : vVocab()));
+}
+
+/* ===================== EXAMS (Prüfungen) ===================== */
+async function vExams() {
+  setTab('exams');
+  screen([ptitle(T('Exams'), 'Prüfungen'), skeleton(2)]);
+  let attempts = [];
+  try { attempts = (await sbRest('GET', 'exam_attempts?select=id,level,status,started_at,finished_at,exam_results(percent)&order=created_at.desc&limit=20')) || []; }
+  catch (e) { if (e.message !== 'signin') { screen([ptitle(T('Exams'), 'Prüfungen'), errorState(vExams)]); return; } }
+  const nodes = [ptitle(T('Exams'), 'Prüfungen')];
+  // real past results (shared with web)
+  if (attempts.length) {
+    nodes.push(el('div', { class: 'k', text: 'Natijalaringiz' }));
+    attempts.forEach((a) => {
+      const pct = (a.exam_results && a.exam_results[0] && a.exam_results[0].percent);
+      nodes.push(el('div', { class: 'wrow' }, el('b', { text: (a.level || '—') + ' · ' + (a.status === 'finished' ? 'Yakunlangan' : 'Jarayonda') }),
+        el('span', { class: 'tr', text: (pct != null ? Math.round(pct) + '%' : '—') + ' · ' + String(a.started_at || '').slice(0, 10) })));
+    });
+  } else {
+    nodes.push(emptyState('Hali imtihon topshirilmagan', 'Mock testni to‘liq web ilovada topshiring — natija shu yerda ko‘rinadi.'));
+  }
+  nodes.push(card(el('b', { text: 'To‘liq Mock Test' }), el('p', { class: 'tr', text: 'telc uslubidagi to‘liq imtihon web ilovada. Bitta akkaunt — natijalar shu yerga sinxronlanadi.' }),
+    el('a', { class: 'b', href: 'https://deutschkompass.uz/', target: '_blank', rel: 'noopener', text: 'Web ilovada ochish' })));
+  screen(nodes);
+}
+
+/* ===================== PROFILE ===================== */
+function vProfile() {
+  setTab('profile');
+  const u = curUser();
+  if (!u) { screen([ptitle(T('Profile')), card(el('p', { text: T('Signing you in…') }))]); return; }
+  const p = u.profile;
+  const first = el('input', { type: 'text', value: p.first || '' });
+  const last = el('input', { type: 'text', value: p.last || '' });
+  const level = el('select', {}, ...LV5.map((x) => el('option', { value: x, text: x, ...(x === p.level ? { selected: '' } : {}) })));
+  const goal = el('textarea', { rows: '2', maxlength: '120' }); goal.value = p.goal || '';
+  const msg = el('div', { class: 'res' });
+  const save = async () => {
+    msg.className = 'res'; msg.textContent = T('Loading…');
+    try {
+      await saveProfile({ first: first.value.trim(), last: last.value.trim(), username: p.username, avatar: p.avatar, level: level.value, goal: goal.value.trim() });
+      await loadMe(); TG.haptic('success'); msg.className = 'res good'; msg.textContent = T('Saved');
+    } catch (e) { msg.className = 'res bad'; msg.textContent = T('Something went wrong.'); }
+  };
+  const initials = ((p.first || u.email || '?')[0] || '?').toUpperCase();
+  screen([
+    el('div', { class: 'prof-head' }, el('div', { class: 'avatar', text: initials }),
+      el('div', {}, el('b', { text: (p.first + ' ' + p.last).trim() || u.name }), el('small', { class: 'tr', text: u.email }),
+        u.telegram_id ? el('small', { class: 'tr', text: 'Telegram · ' + u.telegram_id }) : null)),
+    card(el('div', { class: 'fld' }, el('label', { text: T('First name') }), first),
+      el('div', { class: 'fld' }, el('label', { text: T('Last name') }), last),
+      el('div', { class: 'fld' }, el('label', { text: T('Level') }), level),
+      el('div', { class: 'fld' }, el('label', { text: T('Learning goal') }), goal),
+      el('div', { class: 'row' }, el('button', { class: 'b', text: T('Save'), onclick: save })), msg),
+    card(el('div', { class: 'cta-row' }, el('div', {}, el('b', { text: T('Sign out') }), el('small', { class: 'tr', text: u.email })),
+      el('button', { class: 'b alt', text: T('Sign out'), onclick: () => { cloud.signOut(); boot(); } }))),
+  ]);
+}
+
+/* ----- router ----- */
+const ROUTES = { home: vHome, lessons: vLessons, vocab: vVocab, exams: vExams, profile: vProfile };
+function go(tab) { TG.haptic('selection'); (ROUTES[tab] || vHome)(); }
+
+/* ===== app.js ===== */
+/* ---------- Boot + shell ----------
+   1) init Telegram, adopt theme, 2) obtain a session (Telegram initData -> tg-auth, or dev email),
+   3) draw the bottom tab bar and route to the dashboard, 4) kick an initial progress sync. */
+
+function showBooting(text) {
+  app().innerHTML = '';
+  app().append(el('div', { class: 'boot' }, el('div', { class: 'boot-logo', text: 'DK' }),
+    el('div', { class: 'spinner' }), el('p', { class: 'tr', text: text || T('Signing you in…') })));
+  $('bar').hidden = true;
+}
+function showAuthError(retry) {
+  app().innerHTML = '';
+  const nodes = [el('div', { class: 'empty' }, el('div', { class: 'empty-ic', html: ICON.warn }),
+    el('h3', { text: T('Could not sign in through Telegram.') }),
+    el('button', { class: 'b', text: T('Try again'), onclick: retry }))];
+  if (!TG.inside) nodes.push(devLogin()); // outside Telegram: offer the dev email form
+  app().append(el('div', { class: 'wrap' }, ...nodes));
+  $('bar').hidden = true;
+}
+function devLogin() {
+  const email = el('input', { type: 'email', placeholder: 'you@example.com', autocomplete: 'email' });
+  const pass = el('input', { type: 'password', placeholder: '••••••', autocomplete: 'current-password' });
+  const msg = el('div', { class: 'res' });
+  const run = async () => {
+    msg.className = 'res'; msg.textContent = T('Loading…');
+    try { await devEmailSignIn(email.value.trim().toLowerCase(), pass.value); afterAuth(); }
+    catch (e) { msg.className = 'res bad'; msg.textContent = 'Email yoki parol noto‘g‘ri.'; }
+  };
+  return el('div', { class: 'card', style: 'margin-top:18px;text-align:left' },
+    el('p', { class: 'tr', text: T('Open this app from Telegram.') + ' (dev: email bilan kirish)' }),
+    el('div', { class: 'fld' }, el('label', { text: T('Email') }), email),
+    el('div', { class: 'fld' }, el('label', { text: T('Password') }), pass),
+    el('button', { class: 'b', text: T('Log in'), onclick: run }), msg);
+}
+
+function renderBar() {
+  const bar = $('bar'); bar.hidden = false; bar.innerHTML = '';
+  const TABS = [['home', T('Dashboard'), 'home'], ['lessons', T('Lessons'), 'book'], ['vocab', T('Vocabulary'), 'cards'], ['exams', T('Exams'), 'exam'], ['profile', T('Profile'), 'user']];
+  TABS.forEach(([t, label, ic]) => bar.append(el('button', { 'data-t': t, onclick: () => go(t) },
+    el('span', { class: 'bar-ic', html: BAR_ICON[ic] }), el('span', { class: 'bar-l', text: label }))));
+}
+const BAR_ICON = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M18 3v16"/></svg>',
+  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h11a2 2 0 0 1 2 2v11"/></svg>',
+  exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l5 5v13H6z"/><path d="M9 12h6M9 16h6"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+};
+
+// Which tab to open first: ?s= query (set by the bot's inline buttons) or Telegram start_param.
+// Accepts both English tab ids and the bot's section names.
+function startTab() {
+  let s = '';
+  try { s = new URLSearchParams(location.search).get('s') || ''; } catch (e) {}
+  if (!s && TG.initDataUnsafe && TG.initDataUnsafe.start_param) s = TG.initDataUnsafe.start_param;
+  const map = {
+    home: 'home', dashboard: 'home', progress: 'home',
+    lessons: 'lessons', kurslar: 'lessons', lernen: 'lessons',
+    vocab: 'vocab', wortschatz: 'vocab', words: 'vocab',
+    exams: 'exams', imtihonlar: 'exams', pruefungen: 'exams',
+    profile: 'profile', profil: 'profile',
+  };
+  return map[String(s).toLowerCase()] || 'home';
+}
+
+function afterAuth() {
+  renderBar();
+  go(startTab());
+  // initial sync (pull remote progress, merge, refresh the dashboard once done)
+  if (typeof syncNow === 'function') {
+    try {
+      syncNow().then(() => { fd = store.get('fc', { cols: [] }); if (CURRENT.tab === 'home') vHome(); }).catch(() => {});
+    } catch (e) {}
+  }
+}
+
+async function boot() {
+  TG.ready(); TG.expand(); TG.disableVertical(); applyTgTheme(); TG.onTheme(applyTgTheme);
+  showBooting();
+  try {
+    const ok = await ensureSession();
+    if (!ok) { showAuthError(boot); return; }
+    afterAuth();
+  } catch (e) {
+    showAuthError(boot);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+
+</script>
+</body>
+</html>

@@ -8,11 +8,19 @@
 # Verify reproducibility:
 #   python3 frontend/tg/build.py /tmp/tg.html && cmp /tmp/tg.html public/tg/index.html && echo OK
 
-import sys, os
+import sys, os, base64
 
 B = os.path.dirname(os.path.abspath(__file__)) + '/'
 ROOT = os.path.abspath(B + '../../') + '/'
 rd = lambda p: open(p, encoding='utf8').read()
+
+
+def inline_favicon(html):
+    """Make the page self-contained: replace the relative favicon link with an inlined data URI, so the
+    Mini App works served from ANY path/host (Netlify /tg OR a Vercel subdomain root) with no extra files."""
+    svg = rd(ROOT + 'public/assets/brand/dk-favicon.svg')
+    data = 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode('utf8')).decode('ascii')
+    return html.replace('href="../assets/brand/dk-favicon.svg"', 'href="' + data + '"')
 
 
 def slice_levels():
@@ -42,6 +50,7 @@ def main(out_path):
     html = rd(B + 'index.html')
     html = html.replace('<!-- __STYLE__ -->', '<style>\n' + style + '\n</style>')
     html = html.replace('<!-- __SCRIPT__ -->', '<script>\n' + body + '\n</script>')
+    html = inline_favicon(html)  # self-contained: no external asset files needed
 
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     open(out_path, 'w', encoding='utf8').write(html)
