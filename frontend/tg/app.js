@@ -75,7 +75,6 @@ function afterAuth() {
 }
 
 async function boot() {
-  TG.ready(); TG.expand(); TG.disableVertical(); applyTgTheme(); TG.onTheme(applyTgTheme);
   showBooting();
   try {
     const ok = await ensureSession();
@@ -86,4 +85,7 @@ async function boot() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', boot);
+document.addEventListener('DOMContentLoaded', () => {
+  TG.ready(); TG.expand(); TG.disableVertical(); applyTgTheme(); TG.onTheme(applyTgTheme);
+  boot();
+});

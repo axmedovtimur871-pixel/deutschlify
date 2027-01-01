@@ -5,8 +5,8 @@ progress** with the production website (deutschkompass.uz). The production site 
 
 ## What it is
 
-- Entry point: `public/tg/index.html` (generated — do not edit by hand). Firebase Hosting serves it at
-  `https://deutschkompass.uz/tg` (`cleanUrls` is on).
+- Entry point: `public/tg/index.html` (generated — do not edit by hand). `https://deutschkompass.uz/tg` returned 404 on
+  2027-01-01, so the Mini App is hosted by the separate Vercel project (`vercel/`).
 - Sources live here in `frontend/tg/`:
   | file | role |
   |---|---|
@@ -53,25 +53,16 @@ Boshqaruv (Dashboard), Darslar (Lessons — real `course_levels` locks + lesson 
 flashcards, real synced data), Imtihonlar (Prüfungen — real `exam_attempts` results + web hand-off), Profil
 (real `profiles` edit, sign out). Telegram Back Button, safe areas, loading/empty/error states are covered.
 
-## Go-live status
+## Go-live
 
-Done:
-- **`TELEGRAM_BOT_TOKEN`** set by owner as a Supabase function secret (confirmed name-only).
-- **`tg-auth` deployed** (`verify_jwt=false`, ACTIVE); live smoke test returns `401 invalid_init_data` for an
-  unsigned request, confirming the secret is wired and signatures are enforced.
-- **profiles migration applied** and verified (`20261230153959_profiles_telegram_id.sql`).
+See `docs/telegram-bot-start.md`.
 
-Remaining owner steps (external; not done from the dev session):
-1. Deploy hosting so `public/tg/` is live: `firebase deploy --only hosting` → `https://deutschkompass.uz/tg`
-   (needs Firebase credentials, which the Claude Cloud session does not have — run where you are logged in).
-2. In **@BotFather**, set the bot's Menu Button / Mini App URL to `https://deutschkompass.uz/tg`.
+## Account linking
 
-See `docs/telegram-mini-app-deploy.md` for the detailed runbook.
+A Telegram user starts with a Telegram-only account. In Profil they can link their existing deutschkompass.uz
+account (email + password); local progress is merged by `syncmerge.js`. Accounts are never merged automatically.
+Trust model and tests: `supabase/functions/tg-auth/core.mjs`.
 
 ## Known follow-ups
 
-- **Account linking**: a Telegram user currently gets an account keyed by `telegram_id`. Linking it to an
-  existing email/Google account (so a web user and their Telegram are literally the same row) needs a verified
-  linking step — deliberately not auto-merged, to avoid hijacking an account.
-- Lesson content and the full telc mock exam flow remain the richest in the web app; the Mini App reuses the
-  shared progress and hands those deep flows off to the web under the same account.
+- The full telc mock exam flow lives in the web app; the Mini App shows its results and links to it.

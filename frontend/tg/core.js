@@ -41,6 +41,9 @@ const cloud = {
   signOut() { this.set(null); store.set('me', null); },
 };
 
+/* A Telegram-only account has a generated address; a linked website account has the learner's own. */
+const isTgOnly = (email) => /@telegram\.deutschkompass\.uz$/i.test(email || '');
+
 /* Same 'me' cache + curUser as frontend/build/accounts.js. */
 const curUser = () => { if (!cloud.get()) return null; const m = store.get('me', null); return m && m.id ? m : null; };
 
@@ -127,6 +130,7 @@ function el(tag, attrs, ...kids) {
     if (k === 'class') e.className = attrs[k];
     else if (k === 'html') e.innerHTML = attrs[k];
     else if (k === 'text') e.textContent = T(attrs[k]);
+    else if (k === 'raw') e.textContent = attrs[k]; // learning content and user data: never translated
     else if (k.slice(0, 2) === 'on' && typeof attrs[k] === 'function') e.addEventListener(k.slice(2), attrs[k]);
     else if (attrs[k] != null) e.setAttribute(k, attrs[k]);
   }

@@ -1,97 +1,65 @@
-// Token-free unit test for the Telegram bot's routing/rendering (no network, no DB, no deploy).
-// Run: node supabase/functions/tg-bot/reply.test.js
-import { makeRenderers, route, quickStats, buildEntities } from "./lib.mjs";
-import assert from "node:assert";
+// Routing and rendering of the Telegram bot (no network, no DB).
+// Run: node --test supabase/functions/tg-bot/
+import test from "node:test";
+import assert from "node:assert/strict";
+import { MENU, makeRenderers, premium, quickStats, route } from "./lib.mjs";
 
-const APP = "https://deutschkompass.uz/tg";
+const APP = "https://app.example/";
 const R = makeRenderers(APP);
-let pass = 0, fail = 0;
-const t = (name, fn) => { try { fn(); pass++; console.log("ok  -", name); } catch (e) { fail++; console.log("FAIL-", name, "\n   ", e.message); } };
+const chat = { id: 9, type: "private" }, from = { id: 777, first_name: "Aziza" };
+const msg = (text) => ({ message: { chat, from, text } });
+const press = (data) => ({ callback_query: { id: "q", from, data, message: { chat, from: { id: 1, first_name: "Bot" } } } });
 
-const msg = (text, first = "Timur", id = 12345) => ({ message: { chat: { id: 999 }, from: { id, first_name: first }, text } });
-
-// routing
-t("/start routed", () => assert.equal(route(msg("/start")).intent, "start"));
-t("/start@bot routed", () => assert.equal(route(msg("/start@DeutschKompassBot")).intent, "start"));
-t("Kurslar button routed", () => assert.equal(route(msg("📚 Kurslar")).intent, "kurslar"));
-t("Wortschatz routed", () => assert.equal(route(msg("🗂 Wortschatz")).intent, "wortschatz"));
-t("Imtihonlar routed", () => assert.equal(route(msg("📝 Imtihonlar")).intent, "imtihonlar"));
-t("Progress routed", () => assert.equal(route(msg("📊 Progress")).intent, "progress"));
-t("Profil routed", () => assert.equal(route(msg("👤 Profil")).intent, "profil"));
-t("plain text -> unknown", () => assert.equal(route(msg("salom")).intent, "unknown"));
-t("non-message ignored", () => assert.equal(route({ my_chat_member: {} }), null));
-t("carries fromId + firstName", () => { const r = route(msg("/start", "Aziza", 777)); assert.equal(r.fromId, 777); assert.equal(r.firstName, "Aziza"); });
-
-// start message
-t("start greets by name", () => assert.ok(R.renderStart("Aziza", {}).payload.text.includes("Aziza")));
-t("start escapes HTML in name", () => assert.ok(R.renderStart("<b>x", {}).payload.text.includes("&lt;b&gt;x")));
-t("start has reply keyboard with 4 rows", () => assert.equal(R.renderStart("T", {}).payload.reply_markup.keyboard.length, 4));
-t("start has web_app Open button -> app url", () => {
-  const kb = R.renderStart("T", {}).payload.reply_markup.keyboard;
-  const open = kb.flat().find((b) => b.web_app);
-  assert.equal(open.web_app.url, APP);
-  assert.ok(open.text.includes("Ilovani ochish"));
-});
-t("start keyboard is persistent + resized", () => {
-  const rm = R.renderStart("T", {}).payload.reply_markup;
-  assert.equal(rm.is_persistent, true); assert.equal(rm.resize_keyboard, true);
-});
-t("start default uses HTML parse_mode, no entities", () => {
-  const p = R.renderStart("T", {}).payload;
-  assert.equal(p.parse_mode, "HTML"); assert.ok(!p.entities);
+test("commands, typed words and menu labels reach their section", () => {
+  for (const t of ["/start", "/start@DkBot", "/start ref", "/menu", "/help"]) assert.equal(route(msg(t)).intent, "start");
+  for (const m of MENU) {
+    assert.equal(route(msg(m.text)).intent, m.intent);
+    assert.equal(route(msg(m.text.replace(/^\S+\s/, ""))).intent, m.intent);
+  }
+  assert.equal(route(msg("/progress")).intent, "progress");
+  assert.equal(route(msg("/startx")).intent, "unknown");
+  assert.equal(route(msg("salom")).intent, "unknown");
+  assert.equal(route({ message: { chat, from } }).intent, "unknown");
 });
 
-// custom emoji entities
-t("custom emoji map -> entities, drops parse_mode", () => {
-  const p = R.renderStart("T", { "🧭": "5370870893167698944" }).payload;
-  assert.ok(Array.isArray(p.entities) && p.entities.length >= 1);
-  assert.equal(p.entities[0].type, "custom_emoji");
-  assert.equal(p.entities[0].custom_emoji_id, "5370870893167698944");
-  assert.ok(!p.parse_mode, "parse_mode must be removed when sending entities");
-});
-t("entity offset is correct UTF-16 index", () => {
-  const text = "ab🧭cd🧭";
-  const ents = buildEntities(text, { "🧭": "id" });
-  assert.equal(ents.length, 2);
-  assert.equal(ents[0].offset, 2);
-  assert.equal(ents[0].length, 2); // 🧭 is a surrogate pair
-  assert.equal(text.indexOf("🧭"), ents[0].offset);
-});
-t("empty map -> no entities", () => assert.equal(buildEntities("🧭x", {}).length, 0));
-
-// section buttons open the right tab via web_app
-for (const [intent, s] of [["kurslar", "lessons"], ["wortschatz", "vocab"], ["imtihonlar", "exams"]]) {
-  t(`${intent} opens ?s=${s}`, () => {
-    const btn = R.renderSection(intent).payload.reply_markup.inline_keyboard[0][0];
-    assert.equal(btn.web_app.url, `${APP}?s=${s}`);
-  });
-}
-
-// progress / profile
-t("progress(null) prompts to open app", () => assert.ok(R.renderProgress(null).payload.text.includes("Ilovani oching")));
-t("progress shows stats", () => {
-  const txt = R.renderProgress({ words: 12, learned: 3, due: 4, streak: 5 }).payload.text;
-  assert.ok(txt.includes("12") && txt.includes("5"));
-});
-t("profile(null) prompts open", () => assert.ok(R.renderProfile(null).payload.reply_markup.inline_keyboard[0][0].web_app.url.includes("s=profile")));
-t("profile shows name/level", () => {
-  const txt = R.renderProfile({ name: "Aziza", level: "B1", goal: "" }).payload.text;
-  assert.ok(txt.includes("Aziza") && txt.includes("B1"));
+test("groups, edits and other updates are ignored", () => {
+  assert.equal(route({ message: { chat: { id: 1, type: "group" }, from, text: "/start" } }), null);
+  assert.equal(route({ edited_message: { chat, from, text: "/start" } }), null);
+  assert.equal(route({ my_chat_member: {} }), null);
 });
 
-// quickStats from a user_data row (matches web fc/log shape)
-t("quickStats counts words/learned/due", () => {
-  const today = new Date().toISOString().slice(0, 10);
-  const data = { fc: { cols: [{ cards: [
-    { srs: { tries: 2, interval: 30, due: today } },      // learned + due
-    { srs: { tries: 1, interval: 2, due: today } },        // due, not learned
-    { srs: { tries: 0 } },                                  // fresh
-    {},                                                     // fresh
-  ] }] }, log: [{ d: today }] };
-  const s = quickStats(data);
-  assert.equal(s.words, 4); assert.equal(s.learned, 1); assert.equal(s.due, 2); assert.equal(s.streak, 1);
+test("every main-menu button does something the bot or the app handles", () => {
+  const buttons = R.renderStart("T").payload.reply_markup.inline_keyboard.flat();
+  assert.deepEqual(buttons.map((b) => b.text).sort(), MENU.map((m) => m.text).sort());
+  for (const b of buttons) {
+    if (b.web_app) assert.match(b.web_app.url, /^https:\/\/app\.example\/\?s=(home|lessons|vocab|exams)$/);
+    else assert.equal(route(press(b.callback_data)).intent, b.callback_data);
+  }
 });
-t("quickStats empty safe", () => { const s = quickStats({}); assert.deepEqual(s, { words: 0, learned: 0, due: 0, streak: 0 }); });
 
-console.log("\n" + (fail === 0 ? "ALL PASS" : "FAILURES: " + fail) + ` (${pass}/${pass + fail})`);
-process.exit(fail === 0 ? 0 : 1);
+test("a button press identifies the person who pressed, not the bot", () => {
+  const r = route(press("progress"));
+  assert.equal(r.fromId, 777); assert.equal(r.callbackId, "q");
+  assert.equal(route(press("menu")).intent, "start");
+  assert.equal(route(press("bogus")).intent, "unknown");
+});
+
+test("user text is escaped", () => {
+  assert.ok(R.renderStart("<b>x").payload.text.includes("&lt;b&gt;x"));
+  assert.ok(R.renderProfile({ name: "<i>", level: "A1", goal: "a&b" }).payload.text.includes("a&amp;b"));
+});
+
+test("premium emoji keep the HTML formatting; bad ids are ignored", () => {
+  const html = premium("🧭 <b>Hi</b>", { "🧭": "123" });
+  assert.equal(html, '<tg-emoji emoji-id="123">🧭</tg-emoji> <b>Hi</b>');
+  assert.equal(premium("🧭", { "🧭": '"><x' }), "🧭");
+});
+
+test("quickStats counts like the web, with Tashkent days", () => {
+  const now = new Date("2027-01-01T20:30:00Z"); // already 2 January in Tashkent
+  const s = quickStats({ fc: { cols: [{ cards: [
+    { srs: { tries: 2, interval: 30, due: "2027-01-02" } }, { srs: { tries: 1, interval: 2, due: "2027-01-03" } }, { srs: { tries: 0 } }, {},
+  ] }] }, log: [{ d: "2027-01-02" }, { d: "2027-01-01" }, { d: "2026-12-30" }] }, now);
+  assert.deepEqual(s, { words: 4, learned: 1, due: 1, streak: 2 });
+  assert.deepEqual(quickStats({}), { words: 0, learned: 0, due: 0, streak: 0 });
+});

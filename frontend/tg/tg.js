@@ -24,12 +24,14 @@ const TG = (() => {
     },
     back: {
       _fn: null,
+      _on() { const fn = TG.back._fn; if (fn) { TG.haptic('light'); fn(); } },
       show(fn) {
         this._fn = fn;
         try {
           if (!wa || !wa.BackButton) return;
-          wa.BackButton.offClick && wa.BackButton.offClick();
-          wa.BackButton.onClick(() => { TG.haptic('light'); fn && fn(); });
+          // offClick needs the same function that was registered, so one fixed handler is used for every screen.
+          wa.BackButton.offClick(TG.back._on);
+          wa.BackButton.onClick(TG.back._on);
           wa.BackButton.show();
         } catch (e) {}
       },
@@ -38,6 +40,7 @@ const TG = (() => {
         try { wa && wa.BackButton && wa.BackButton.hide(); } catch (e) {}
       },
     },
+    openLink(url) { try { if (inside && wa.openLink) { wa.openLink(url); return; } } catch (e) {} window.open(url, '_blank', 'noopener'); },
     close() { try { wa && wa.close(); } catch (e) {} },
   };
 })();

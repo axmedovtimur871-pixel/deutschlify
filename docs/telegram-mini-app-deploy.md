@@ -86,14 +86,8 @@ listed. (The dashboard Secrets page shows the same: name present, value hidden.)
 - [ ] **Hosting deploy** of `public/tg/` — pending (needs Firebase credentials; see note).
 - [ ] **BotFather Mini App URL** — pending (manual owner step; see note).
 
-## Remaining steps (still NOT done)
-1. **Deploy hosting** so `public/tg/` is live. This repo deploys via Firebase Hosting (`firebase.json`, serves
-   `public/`). It needs Firebase credentials, which are **not** available in the Claude Cloud session, so run it
-   from a machine that is logged in: `firebase deploy --only hosting` → serves `https://deutschkompass.uz/tg`.
-   (Do not paste a `FIREBASE_TOKEN` into chat; run the deploy where you are already authenticated.)
-2. **Point the bot** at the Mini App URL in **@BotFather** (manual, keeps the token off any machine here):
-   `/mybots` → select the bot → **Bot Settings → Menu Button** (or **Configure Mini App**) → set URL to
-   `https://deutschkompass.uz/tg`. Do this after step 2 so the URL resolves.
+## Remaining steps
+Hosting is the Vercel project (`vercel/README.md`); bot and functions: `docs/telegram-bot-start.md`.
 
 ## Quick smoke test after deploy (does not expose the token)
 ```bash

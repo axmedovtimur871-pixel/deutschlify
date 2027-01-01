@@ -20,7 +20,7 @@ function screen(nodes, onBack) {
   if (onBack) { CURRENT.depth++; TG.back.show(onBack); } else if (CURRENT.depth === 0) TG.back.hide();
 }
 const card = (...k) => el('div', { class: 'card' }, ...k);
-const ptitle = (t, sub) => el('div', { class: 'ptitle' }, el('h1', { text: t }), sub ? el('p', { text: sub }) : null);
+const ptitle = (t, sub) => el('div', { class: 'ptitle' }, el('h1', { raw: t }), sub ? el('p', { raw: sub }) : null);
 const skeleton = (n) => el('div', { class: 'card' }, ...Array.from({ length: n || 3 }, () => el('span', { class: 'skel' })));
 function emptyState(title, body, cta, onCta) {
   return el('div', { class: 'empty' }, el('div', { class: 'empty-ic', html: ICON.empty }),
@@ -49,9 +49,10 @@ function vHome() {
   const tile = (n, label) => el('div', { class: 'tile' }, el('b', { text: String(n) }), el('small', { text: label }));
   const nodes = [
     el('div', { class: 'hero' },
-      el('div', { class: 'hero-row' }, el('div', {}, el('small', { class: 'hero-eyebrow', text: 'DEUTSCH KOMPASS' }), el('h1', { text: 'Salom, ' + name + '!' })),
+      el('div', { class: 'hero-row' }, el('div', {}, el('small', { class: 'hero-eyebrow', text: 'DEUTSCH KOMPASS' }), el('h1', { raw: 'Salom, ' + name + '!' })),
         el('span', { class: 'level-badge', text: (u && u.profile.level) || 'A1' })),
-      el('p', { class: 'hero-sub', text: T('Your progress is synced with deutschkompass.uz') })),
+      u && !isTgOnly(u.email) ? el('p', { class: 'hero-sub', text: T('Your progress is synced with deutschkompass.uz') })
+        : el('button', { class: 'hero-link', text: 'Sayt hisobingizni ulang ›', onclick: () => vLink() })),
     el('div', { class: 'tiles' }, tile(S.total, T('Words')), tile(S.learned, T('Words learned')), tile(S.due, T('Due today')), tile(streak, T('Streak') + ' · ' + T('days'))),
   ];
   if (S.due > 0 || S.fresh > 0) {
@@ -94,7 +95,7 @@ function vLevel(code) {
   const L = LEVELS[code]; if (!L) return vLessons();
   const items = (L.lessons || []).map((ls, i) => el('button', { class: 'lrow', onclick: () => ls.q && ls.q.length ? vQuiz(code, i) : TG.haptic('light') },
     el('span', { class: 'lrow-no', text: String(i + 1) }),
-    el('span', { class: 'lrow-main' }, el('b', { text: ls.t }), el('small', { text: ls.q && ls.q.length ? (ls.q.length + ' ta savol') : 'Tez orada' })),
+    el('span', { class: 'lrow-main' }, el('b', { raw: ls.t }), el('small', { text: ls.q && ls.q.length ? (ls.q.length + ' ta savol') : 'Tez orada' })),
     el('span', { class: 'lrow-end', html: ICON.chev })));
   screen([ptitle(code + ' · ' + L.name, L.desc), el('div', { class: 'lrow-list' }, ...items)], vLessons);
 }
@@ -120,7 +121,7 @@ function vQuiz(code, li) {
     const q = qs[i]; answered = false;
     const opts = el('div', { class: 'opts' });
     q.o.forEach((o, k) => {
-      const btn = el('button', { class: 'opt', text: o, onclick: () => {
+      const btn = el('button', { class: 'opt', raw: o, onclick: () => {
         if (answered) return; answered = true;
         const ok = k === q.a;
         [...opts.children].forEach((c, ci) => { if (ci === q.a) c.classList.add('right'); else if (ci === k) c.classList.add('wrong'); c.disabled = true; });
@@ -130,7 +131,7 @@ function vQuiz(code, li) {
       opts.append(btn);
     });
     const next = el('button', { class: 'b', text: T('Keep going'), hidden: '', onclick: () => { i++; draw(); } });
-    box.append(card(el('div', { class: 'k' }, (i + 1) + ' / ' + qs.length), el('p', { class: 'quiz-q', text: q.q }), opts, next));
+    box.append(card(el('div', { class: 'k' }, (i + 1) + ' / ' + qs.length), el('p', { class: 'quiz-q', raw: q.q }), opts, next));
   }
   draw();
   screen([ptitle(ls.t, code), box], () => vLevel(code));
@@ -156,7 +157,7 @@ function vVocab() {
       el('button', { class: 'b', text: T('Review'), onclick: () => vFlash('srs') }))));
     nodes.push(el('div', { class: 'k', text: T('My collections') }));
     fd.cols.forEach((c) => nodes.push(el('button', { class: 'lrow', onclick: () => vCollection(c.id) },
-      el('span', { class: 'lrow-main' }, el('b', { text: c.name }), el('small', { text: c.cards.length + ' ' + T('words') })),
+      el('span', { class: 'lrow-main' }, el('b', { raw: c.name }), el('small', { text: c.cards.length + ' ' + T('words') })),
       el('span', { class: 'lrow-end', html: ICON.chev }))));
   } else {
     nodes.push(emptyState(T('No words yet'), T('Add your first word to start a collection.'), T('Add word'), () => vAddWord()));
@@ -185,7 +186,7 @@ function vAddWord(colId) {
 function vCollection(id) {
   fd = store.get('fc', { cols: [] });
   const c = colOf(id); if (!c) return vVocab();
-  const cards = c.cards.map((k) => el('div', { class: 'wrow' }, el('b', { text: dispDe(k) }), el('span', { class: 'tr', text: k.uz || '—' })));
+  const cards = c.cards.map((k) => el('div', { class: 'wrow' }, el('b', { raw: dispDe(k) }), el('span', { class: 'tr', raw: k.uz || '—' })));
   screen([ptitle(c.name, c.cards.length + ' ' + T('words')),
     el('div', { class: 'row' }, el('button', { class: 'b', text: T('Review'), onclick: () => vFlash('srs', id) }),
       el('button', { class: 'b alt', text: '+ ' + T('Add word'), onclick: () => vAddWord(id) })),
@@ -211,8 +212,8 @@ function vFlash(mode, colId) {
     }
     const it = pool[i], k = it.k;
     const face = el('div', { class: 'fc-face' + (shown ? ' flipped' : '') },
-      el('div', { class: 'fc-de', text: dispDe(k) }),
-      shown ? el('div', { class: 'fc-uz', text: k.uz || '—' }) : el('small', { class: 'tr', text: 'Javobni ko‘rish uchun bosing' }));
+      el('div', { class: 'fc-de', raw: dispDe(k) }),
+      shown ? el('div', { class: 'fc-uz', raw: k.uz || '—' }) : el('small', { class: 'tr', text: 'Javobni ko‘rish uchun bosing' }));
     face.addEventListener('click', () => { if (!shown) { shown = true; TG.haptic('light'); draw(); } });
     box.append(el('div', { class: 'k' }, (i + 1) + ' / ' + pool.length), card(face));
     if (shown) {
@@ -246,8 +247,8 @@ async function vExams() {
   } else {
     nodes.push(emptyState('Hali imtihon topshirilmagan', 'Mock testni to‘liq web ilovada topshiring — natija shu yerda ko‘rinadi.'));
   }
-  nodes.push(card(el('b', { text: 'To‘liq Mock Test' }), el('p', { class: 'tr', text: 'telc uslubidagi to‘liq imtihon web ilovada. Bitta akkaunt — natijalar shu yerga sinxronlanadi.' }),
-    el('a', { class: 'b', href: 'https://deutschkompass.uz/', target: '_blank', rel: 'noopener', text: 'Web ilovada ochish' })));
+  nodes.push(card(el('b', { text: 'To‘liq Mock Test' }), el('p', { class: 'tr', text: 'telc uslubidagi to‘liq imtihon web ilovada. Sayt hisobingiz ulangan bo‘lsa, natija shu yerda ko‘rinadi.' }),
+    el('button', { class: 'b', text: 'Web ilovada ochish', onclick: () => TG.openLink('https://deutschkompass.uz/') })));
   screen(nodes);
 }
 
@@ -272,16 +273,66 @@ function vProfile() {
   const initials = ((p.first || u.email || '?')[0] || '?').toUpperCase();
   screen([
     el('div', { class: 'prof-head' }, el('div', { class: 'avatar', text: initials }),
-      el('div', {}, el('b', { text: (p.first + ' ' + p.last).trim() || u.name }), el('small', { class: 'tr', text: u.email }),
-        u.telegram_id ? el('small', { class: 'tr', text: 'Telegram · ' + u.telegram_id }) : null)),
+      el('div', {}, el('b', { raw: (p.first + ' ' + p.last).trim() || u.name }),
+        el('small', { class: 'tr', raw: isTgOnly(u.email) ? 'Telegram hisobi' : u.email }))),
     card(el('div', { class: 'fld' }, el('label', { text: T('First name') }), first),
       el('div', { class: 'fld' }, el('label', { text: T('Last name') }), last),
       el('div', { class: 'fld' }, el('label', { text: T('Level') }), level),
       el('div', { class: 'fld' }, el('label', { text: T('Learning goal') }), goal),
       el('div', { class: 'row' }, el('button', { class: 'b', text: T('Save'), onclick: save })), msg),
-    card(el('div', { class: 'cta-row' }, el('div', {}, el('b', { text: T('Sign out') }), el('small', { class: 'tr', text: u.email })),
-      el('button', { class: 'b alt', text: T('Sign out'), onclick: () => { cloud.signOut(); boot(); } }))),
+    accountCard(u),
   ]);
+}
+
+/* Inside Telegram sign-in is automatic, so instead of "sign out" the learner links or releases a website account. */
+function accountCard(u) {
+  const row = (title, sub, btn, fn) => card(el('div', { class: 'cta-row' },
+    el('div', { class: 'grow' }, el('b', { text: title }), el('small', { class: 'tr', raw: sub })),
+    el('button', { class: 'b alt', text: btn, onclick: fn })));
+  if (!TG.inside) return row('Sign out', u.email, 'Sign out', () => { cloud.signOut(); boot(); });
+  if (isTgOnly(u.email)) return row('deutschkompass.uz hisobi', 'Ulang — progress ikkala joyda bitta bo‘ladi.', 'Ulash', () => vLink());
+  return row('deutschkompass.uz hisobi', 'Ulangan: ' + u.email, 'Uzish', () => vUnlink(u));
+}
+const LINK_ERR = {
+  invalid_credentials: 'Email yoki parol noto‘g‘ri.',
+  email_not_confirmed: 'Avval saytda emailingizni tasdiqlang.',
+  linked_to_other_telegram: 'Bu hisob boshqa Telegram foydalanuvchisiga ulangan.',
+  unlink_first: 'Sizga boshqa sayt hisobi ulangan. Avval uni uzing.',
+  invalid_init_data: 'Sessiya eskirdi. Ilovani yopib, botdan qayta oching.',
+};
+/* Runs an account action once at a time, with its message and haptics. */
+function accountAction(btn, msg, fn) {
+  return async () => {
+    if (btn.disabled) return;
+    btn.disabled = true; msg.className = 'res'; msg.textContent = T('Loading…');
+    try { await fn(); TG.haptic('success'); vProfile(); }
+    catch (e) { TG.haptic('error'); msg.className = 'res bad'; msg.textContent = LINK_ERR[e.message] || T('Something went wrong.'); btn.disabled = false; }
+  };
+}
+function vLink() {
+  const email = el('input', { type: 'email', placeholder: 'email@example.com', autocomplete: 'username', autocapitalize: 'none', inputmode: 'email' });
+  const pass = el('input', { type: 'password', autocomplete: 'current-password' });
+  const msg = el('div', { class: 'res', role: 'status' });
+  const btn = el('button', { class: 'b', text: 'Hisobni ulash' });
+  btn.addEventListener('click', accountAction(btn, msg, async () => {
+    if (!email.value.trim() || !pass.value) throw new Error('invalid_credentials');
+    await linkWebAccount(email.value.trim().toLowerCase(), pass.value);
+  }));
+  screen([ptitle('Sayt hisobini ulash', 'deutschkompass.uz'),
+    card(el('p', { class: 'tr', text: 'Saytdagi email va parolingizni kiriting. Telegramdagi so‘z va natijalaringiz o‘sha hisobga qo‘shiladi.' }),
+      el('div', { class: 'fld' }, el('label', { text: T('Email') }), email),
+      el('div', { class: 'fld' }, el('label', { text: T('Password') }), pass),
+      el('div', { class: 'row' }, btn, el('button', { class: 'b alt', text: T('Back'), onclick: () => vProfile() })), msg)],
+    () => vProfile());
+}
+function vUnlink(u) {
+  const msg = el('div', { class: 'res', role: 'status' });
+  const btn = el('button', { class: 'b', text: 'Ha, uzish' });
+  btn.addEventListener('click', accountAction(btn, msg, unlinkWebAccount));
+  screen([ptitle('Hisobni uzish'),
+    card(el('p', { raw: u.email }), el('p', { class: 'tr', text: 'Progress sayt hisobida saqlanib qoladi. Telegramda alohida hisob bilan davom etasiz.' }),
+      el('div', { class: 'row' }, btn, el('button', { class: 'b alt', text: T('Cancel'), onclick: () => vProfile() })), msg)],
+    () => vProfile());
 }
 
 /* ----- router ----- */

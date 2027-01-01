@@ -1,75 +1,87 @@
-// DEUTSCH KOMPASS · Telegram bot webhook (Supabase Edge Function)
+// DEUTSCH KOMPASS · Telegram bot webhook (Supabase Edge Function), deployed with verify_jwt=false.
+// Telegram sends no Supabase JWT; each request is authenticated by the secret header set in setWebhook.
 //
-// Handles /start and the reply-keyboard menu. Netlify is static and cannot run a bot backend, so the webhook
-// lives here (Deno can reach api.telegram.org). Deploy with verify_jwt=false (Telegram sends no Supabase JWT);
-// every request is instead authenticated by a shared secret header that Telegram echoes back.
-//
-// POST (Telegram update)   header X-Telegram-Bot-Api-Secret-Token: <TELEGRAM_WEBHOOK_SECRET>
-//
-// Env / secrets on the function:
-//   TELEGRAM_BOT_TOKEN        the bot token (already set for tg-auth; reused)
-//   TELEGRAM_WEBHOOK_SECRET   a random string; the same value is passed to setWebhook(secret_token=...)
-//   SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY   (auto-injected) — read the user's OWN profile/progress by telegram_id
-//   TG_MINI_APP_URL           optional, default https://deutschkompass.uz/tg
-//   TG_PREMIUM_EMOJI_MAP      optional JSON {"🧭":"<custom_emoji_id>", ...}; when set those emoji are sent as
-//                             Telegram custom_emoji entities. Unset = normal emoji (always safe). custom_emoji ids
-//                             must belong to a sticker set the bot owns, else the API rejects them. Never used in
-//                             setMyDescription / bio (Telegram does not support custom emoji there).
-//
-// Pure routing/rendering lives in ./lib.mjs (unit-tested in reply.test.js). Nothing here touches the website or
-// existing functions. DRAFT: deploy + setWebhook are production steps, done with approval.
+// Secrets / env:
+//   TELEGRAM_BOT_TOKEN     shared with tg-auth
+//   TG_MINI_APP_URL        optional Mini App address
+//   TG_PREMIUM_EMOJI_MAP   optional JSON {"🧭":"<custom_emoji_id>"}; needs a bot owner with Telegram Premium.
+//                          If Telegram refuses such a message, it is sent again with normal emoji.
+// The webhook secret is derived from the bot token (tg-setup derives the same one), so there is nothing to store.
+// Texts, buttons and routing live in lib.mjs (tested by reply.test.js).
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { makeRenderers, route, quickStats, buildEntities } from "./lib.mjs";
+import { makeRenderers, premium, quickStats, route } from "./lib.mjs";
 
-const APP_URL = Deno.env.get("TG_MINI_APP_URL") ?? "https://deutschkompass.uz/tg";
-const R = makeRenderers(APP_URL);
+const R = makeRenderers(Deno.env.get("TG_MINI_APP_URL") ?? "https://deutsch-kompass-tg.vercel.app/");
+const enc = new TextEncoder();
+
+async function webhookSecret(token: string) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(token), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, enc.encode("dk-webhook-v1"));
+  return [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 async function tgCall(token: string, method: string, payload: Record<string, unknown>) {
-  await fetch(`https://api.telegram.org/bot${token}/${method}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  }).catch(() => {});
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    });
+    if (r.ok) return true;
+    const d = await r.json().catch(() => ({}));
+    console.error("telegram", method, r.status, d.description); // never log the URL: it contains the token
+  } catch { console.error("telegram", method, "network error"); }
+  return false;
+}
+
+// The user's own account. app_metadata is the proof of the link; see tg-auth/core.mjs.
+async function account(telegramId: number) {
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  const { data: prof, error } = await admin.from("profiles").select("id, full_name, level, goal").eq("telegram_id", telegramId).maybeSingle();
+  if (error) throw new Error("profiles");
+  if (!prof) return null;
+  const { data, error: uErr } = await admin.auth.admin.getUserById(prof.id);
+  if (uErr) throw new Error("user");
+  if (Number(data.user?.app_metadata?.telegram_id) !== telegramId) return null;
+  return { admin, prof, linked: data.user?.user_metadata?.provider !== "telegram" };
+}
+
+async function render(r: { intent: string; fromId: number; firstName: string }) {
+  if (r.intent === "start") return R.renderStart(r.firstName);
+  if (r.intent === "unknown") return R.renderUnknown();
+  if (r.intent !== "progress" && r.intent !== "profil") return R.renderSection(r.intent);
+  try {
+    const a = await account(r.fromId);
+    if (r.intent === "profil") {
+      return R.renderProfile(a && { name: a.prof.full_name || "—", level: a.prof.level || "A1", goal: a.prof.goal || "", linked: a.linked });
+    }
+    if (!a) return R.renderProgress(null);
+    const { data, error } = await a.admin.from("user_data").select("data").eq("user_id", a.prof.id).maybeSingle();
+    if (error) throw new Error("user_data");
+    return R.renderProgress(quickStats(data?.data ?? {}));
+  } catch (e) {
+    console.error("render", r.intent, (e as Error).message);
+    return R.renderError();
+  }
 }
 
 Deno.serve(async (req) => {
-  if (req.method !== "POST") return new Response("ok", { status: 200 });
-
+  if (req.method !== "POST") return new Response("ok");
   const token = Deno.env.get("TELEGRAM_BOT_TOKEN");
-  const secret = Deno.env.get("TELEGRAM_WEBHOOK_SECRET");
-  if (!token || !secret || req.headers.get("x-telegram-bot-api-secret-token") !== secret) {
+  if (!token || req.headers.get("x-telegram-bot-api-secret-token") !== await webhookSecret(token)) {
     return new Response("forbidden", { status: 401 });
   }
-
-  let update: Record<string, unknown>;
-  try { update = await req.json(); } catch { return new Response("ok", { status: 200 }); }
-
+  let update;
+  try { update = await req.json(); } catch { return new Response("ok"); }
   const r = route(update);
-  if (!r || !r.chatId) return new Response("ok", { status: 200 }); // ack so Telegram does not retry
+  if (!r) return new Response("ok"); // acknowledge, so Telegram does not retry
 
-  let emojiMap: Record<string, string> = {};
-  try { emojiMap = JSON.parse(Deno.env.get("TG_PREMIUM_EMOJI_MAP") ?? "{}"); } catch { emojiMap = {}; }
-  void buildEntities; // (used inside renderStart via lib)
-
-  let action: { method: string; payload: Record<string, unknown> } | null = null;
-  if (r.intent === "start") action = R.renderStart(r.firstName ?? "", emojiMap);
-  else if (r.intent === "kurslar" || r.intent === "wortschatz" || r.intent === "imtihonlar") action = R.renderSection(r.intent);
-  else if (r.intent === "open") action = { method: "sendMessage", payload: { text: "🚀 Yuqoridagi “Ilovani ochish” tugmasini bosing yoki /start — menyudan oching." } };
-  else if (r.intent === "progress" || r.intent === "profil") {
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-    const { data: prof } = await admin.from("profiles").select("id, full_name, level, goal").eq("telegram_id", r.fromId).maybeSingle();
-    if (!prof) action = r.intent === "progress" ? R.renderProgress(null) : R.renderProfile(null);
-    else if (r.intent === "profil") action = R.renderProfile({ name: prof.full_name || "—", level: prof.level || "A1", goal: prof.goal || "" });
-    else {
-      const { data: ud } = await admin.from("user_data").select("data").eq("user_id", prof.id).maybeSingle();
-      action = R.renderProgress(quickStats(ud?.data || {}));
-    }
-  } else {
-    action = { method: "sendMessage", payload: { text: "Menyudan tanlang yoki /start 👇", reply_markup: R.mainKeyboard() } };
-  }
-
-  if (action) await tgCall(token, action.method, { chat_id: r.chatId, ...action.payload });
-  return new Response("ok", { status: 200 });
+  if (r.callbackId) await tgCall(token, "answerCallbackQuery", { callback_query_id: r.callbackId });
+  const { method, payload } = await render(r);
+  let map = {};
+  try { map = JSON.parse(Deno.env.get("TG_PREMIUM_EMOJI_MAP") ?? "{}"); } catch { console.error("TG_PREMIUM_EMOJI_MAP is not JSON"); }
+  const text = premium(payload.text, map);
+  const sent = await tgCall(token, method, { chat_id: r.chatId, ...payload, text });
+  if (!sent && text !== payload.text) await tgCall(token, method, { chat_id: r.chatId, ...payload });
+  return new Response("ok");
 });

@@ -3,138 +3,127 @@
 
 export const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
-// Telegram custom_emoji entities for every mapped emoji occurrence. UTF-16 offsets = JS string indices,
-// exactly what the Bot API expects. Empty map -> [] (plain emoji, always valid for all users).
-export function buildEntities(text, map) {
-  const ents = [];
+// Wrap mapped emoji in <tg-emoji>, Telegram's HTML form of a custom (animated, premium) emoji. It lives inside the
+// HTML text, so bold and links keep working. Ids are digits only; anything else is ignored.
+export function premium(html, map) {
+  let out = html;
   for (const [emoji, id] of Object.entries(map || {})) {
-    if (!id) continue;
-    let from = 0;
-    for (;;) {
-      const i = text.indexOf(emoji, from);
-      if (i < 0) break;
-      ents.push({ type: "custom_emoji", offset: i, length: emoji.length, custom_emoji_id: id });
-      from = i + emoji.length;
-    }
+    if (emoji && /^\d+$/.test(String(id))) out = out.split(emoji).join(`<tg-emoji emoji-id="${id}">${emoji}</tg-emoji>`);
   }
-  return ents.sort((a, b) => a.offset - b.offset);
+  return out;
 }
+
+export const MENU = [
+  { intent: "kurslar", text: "📚 Kurslar", s: "lessons" },
+  { intent: "wortschatz", text: "🧠 Wortschatz", s: "vocab" },
+  { intent: "imtihonlar", text: "🎯 Imtihonlar", s: "exams" },
+  { intent: "progress", text: "📊 Progress" },
+  { intent: "profil", text: "👤 Profil" },
+  { intent: "open", text: "🚀 Ilovani ochish", s: "home" },
+];
 
 export function makeRenderers(appUrl) {
   const tabUrl = (s) => `${appUrl}?s=${s}`;
-  const mainKeyboard = () => ({
-    keyboard: [
-      [{ text: "📚 Kurslar" }, { text: "🗂 Wortschatz" }],
-      [{ text: "📝 Imtihonlar" }, { text: "📊 Progress" }],
-      [{ text: "👤 Profil" }],
-      [{ text: "🚀 Ilovani ochish", web_app: { url: appUrl } }],
-    ],
-    resize_keyboard: true,
-    is_persistent: true,
-    input_field_placeholder: "Menyudan tanlang yoki /start",
-  });
-  const openBtn = (label, s) => ({ inline_keyboard: [[{ text: label, web_app: { url: tabUrl(s) } }]] });
+  const app = (text, s, extra) => ({ text, web_app: { url: tabUrl(s) }, ...extra });
+  const say = (text, rows) => ({ method: "sendMessage", payload: { text, parse_mode: "HTML", reply_markup: { inline_keyboard: rows } } });
+  const back = { text: "⬅️ Menyu", callback_data: "menu" };
 
-  function renderStart(firstName, emojiMap) {
+  // INLINE buttons on purpose: Telegram gives a Mini App the signed user identity when it is opened from an inline
+  // button or the menu button, but not from a reply-keyboard button, and sign-in depends on that identity.
+  const mainKeyboard = () => {
+    const b = MENU.map((m) => (m.s ? app(m.text, m.s) : { text: m.text, callback_data: m.intent }));
+    return [[{ ...b[5], style: "primary" }], [b[0], b[1]], [b[2], b[3]], [b[4]]];
+  };
+
+  function renderStart(firstName) {
     const name = esc(firstName) || "do‘stim";
-    const text =
-      `👋 Salom, <b>${name}</b>!\n\n` +
-      `🧭 <b>Deutsch Kompass</b> — nemis tilini o‘rganishning aqlli yo‘li.\n\n` +
-      `📚 <b>Kurslar</b> — A1’dan C1’gacha darslar\n` +
-      `🗂 <b>Wortschatz</b> — shaxsiy so‘z boyligingiz va flashcardlar\n` +
-      `📝 <b>Imtihonlar</b> — telc uslubidagi mock testlar\n` +
-      `📊 <b>Progress</b> — har kungi o‘sishingiz\n\n` +
-      `Hisobingiz va progressingiz <b>deutschkompass.uz</b> bilan bitta — hamma joyda sinxron. 🔄\n\n` +
-      `Pastdagi menyudan boshlang yoki ilovani oching 👇`;
-    const entities = buildEntities(text, emojiMap || {});
-    const payload = { text, parse_mode: "HTML", reply_markup: mainKeyboard() };
-    if (entities.length) { payload.entities = entities; delete payload.parse_mode; }
-    return { method: "sendMessage", payload };
+    return say(
+      `👋 <b>Salom, ${name}!</b>\n\n` +
+      `🧭 <b>Deutsch Kompass</b> — nemis tilini tartibli o‘rganish uchun yo‘l ko‘rsatkichingiz.\n\n` +
+      `📚 <b>Kurslar</b> — darajalar bo‘yicha darslar va testlar\n` +
+      `🧠 <b>Wortschatz</b> — so‘zlaringiz va aqlli takrorlash\n` +
+      `🎯 <b>Imtihonlar</b> — mock test natijalaringiz\n` +
+      `📊 <b>Progress</b> — so‘zlar va kunlik ketma-ketlik\n` +
+      `👤 <b>Profil</b> — daraja, maqsad va hisob\n\n` +
+      `<i>deutschkompass.uz’da hisobingiz bormi? Ilovada Profil bo‘limidan ulang — progress ikkala joyda bitta bo‘ladi.</i>`,
+      mainKeyboard(),
+    );
   }
 
-  function renderSection(intent) {
-    const M = {
-      kurslar: { s: "lessons", btn: "📚 Kurslarni ochish", text: "📚 <b>Kurslar</b>\n\nA1’dan C1’gacha bosqichma-bosqich darslar, har darsda qisqa viktorina. Daraja ochilishi web bilan bir xil." },
-      wortschatz: { s: "vocab", btn: "🗂 Wortschatz’ni ochish", text: "🗂 <b>Wortschatz</b>\n\nShaxsiy so‘zlaringiz, to‘plamlar va SM-2 bo‘yicha aqlli takrorlash (flashcardlar). Hammasi hisobingizga sinxron." },
-      imtihonlar: { s: "exams", btn: "📝 Imtihonlarni ochish", text: "📝 <b>Imtihonlar</b>\n\ntelc uslubidagi mock testlar va natijalaringiz tarixi." },
-    };
-    const m = M[intent];
-    return { method: "sendMessage", payload: { text: m.text, parse_mode: "HTML", reply_markup: openBtn(m.btn, m.s) } };
-  }
+  const SECTION = {
+    kurslar: ["📚 <b>Kurslar</b>\n\nDarajalar bo‘yicha darslar, har birida qisqa test.", "📚 Kurslarni ochish", "lessons"],
+    wortschatz: ["🧠 <b>Wortschatz</b>\n\nSo‘zlaringiz, to‘plamlar va aqlli takrorlash.", "🧠 Wortschatz’ni ochish", "vocab"],
+    imtihonlar: ["🎯 <b>Imtihonlar</b>\n\nMock test natijalaringiz tarixi.", "🎯 Imtihonlarni ochish", "exams"],
+    open: ["🚀 <b>Deutsch Kompass</b>\n\nIlova Telegram ichida ochiladi, kirish avtomatik.", "🚀 Ilovani ochish", "home"],
+  };
+  const renderSection = (intent) => { const [text, btn, s] = SECTION[intent]; return say(text, [[app(btn, s)], [back]]); };
+
+  const noAccount = (title, s) =>
+    say(`${title}\n\nHali hisobingiz yo‘q. Ilovani oching — hisob avtomatik yaratiladi.`, [[app("🚀 Ilovani ochish", s)], [back]]);
 
   function renderProgress(stats) {
-    if (!stats) {
-      return { method: "sendMessage", payload: {
-        text: "📊 <b>Progress</b>\n\nHali ma’lumot yo‘q. Ilovani oching — avtomatik ro‘yxatdan o‘tasiz va birinchi so‘zlaringizni qo‘shasiz. 👇",
-        parse_mode: "HTML", reply_markup: openBtn("🚀 Ilovani ochish", "home"),
-      } };
-    }
-    const text =
+    if (!stats) return noAccount("📊 <b>Progress</b>", "home");
+    return say(
       `📊 <b>Sizning progressingiz</b>\n\n` +
-      `🗂 So‘zlar: <b>${stats.words}</b>\n` +
+      `🧠 So‘zlar: <b>${stats.words}</b>\n` +
       `✅ O‘rganilgan: <b>${stats.learned}</b>\n` +
       `⏰ Bugun takrorlash: <b>${stats.due}</b>\n` +
-      `🔥 Ketma-ketlik: <b>${stats.streak}</b> kun\n\n` +
-      `Davom eting — har kuni oz-ozdan. 💪`;
-    return { method: "sendMessage", payload: { text, parse_mode: "HTML", reply_markup: openBtn("📊 Batafsil ko‘rish", "home") } };
+      `🔥 Ketma-ketlik: <b>${stats.streak}</b> kun`,
+      [[stats.due > 0 ? app("⏰ Takrorlashni boshlash", "vocab") : app("📊 Batafsil ko‘rish", "home")], [back]],
+    );
   }
 
-  function renderProfile(profile) {
-    if (!profile) {
-      return { method: "sendMessage", payload: {
-        text: "👤 <b>Profil</b>\n\nHali profilingiz yo‘q. Ilovani oching — avtomatik hisob ochiladi. 👇",
-        parse_mode: "HTML", reply_markup: openBtn("🚀 Ilovani ochish", "profile"),
-      } };
-    }
-    const text =
+  function renderProfile(p) {
+    if (!p) return noAccount("👤 <b>Profil</b>", "profile");
+    return say(
       `👤 <b>Profil</b>\n\n` +
-      `Ism: <b>${esc(profile.name)}</b>\n` +
-      `Daraja: <b>${esc(profile.level)}</b>\n` +
-      (profile.goal ? `🎯 Maqsad: ${esc(profile.goal)}\n` : "") +
-      `\nProfilni ilovada tahrirlashingiz mumkin.`;
-    return { method: "sendMessage", payload: { text, parse_mode: "HTML", reply_markup: openBtn("👤 Profilni ochish", "profile") } };
+      `Ism: <b>${esc(p.name)}</b>\nDaraja: <b>${esc(p.level)}</b>\n` +
+      (p.goal ? `Maqsad: ${esc(p.goal)}\n` : "") +
+      (p.linked ? `🔗 deutschkompass.uz hisobi ulangan` : `🔗 Sayt hisobi ulanmagan. Uni ilovadagi Profil bo‘limida ulash mumkin.`),
+      [[app("👤 Profilni ochish", "profile")], [back]],
+    );
   }
 
-  return { tabUrl, mainKeyboard, openBtn, renderStart, renderSection, renderProgress, renderProfile };
+  const renderError = () => say("⚠️ Ma’lumotni hozir olib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.", [[back]]);
+  const renderUnknown = () => say("Kerakli bo‘limni tanlang 👇", mainKeyboard());
+
+  return { tabUrl, mainKeyboard, renderStart, renderSection, renderProgress, renderProfile, renderError, renderUnknown };
 }
 
-// Classify an incoming update into an intent. null = ignore.
+// Classify an incoming update. null = ignore. Private chats only: web_app buttons and personal data belong there.
 export function route(update) {
-  const msg = update?.message ?? update?.edited_message;
-  if (!msg || !msg.chat) return null;
-  const chatId = msg.chat.id;
-  const fromId = msg.from?.id;
-  const firstName = msg.from?.first_name ?? "";
+  const cb = update?.callback_query;
+  const msg = cb ? cb.message : update?.message;
+  if (!msg?.chat || msg.chat.type !== "private") return null;
+  const from = (cb ?? msg).from ?? {};
+  const base = { chatId: msg.chat.id, fromId: from.id, firstName: from.first_name ?? "" };
+  if (cb) {
+    const known = cb.data === "menu" || MENU.some((m) => m.intent === cb.data);
+    return { ...base, callbackId: cb.id, intent: cb.data === "menu" ? "start" : known ? cb.data : "unknown" };
+  }
   const t = (msg.text ?? "").trim();
-  if (!t) return null;
-  if (/^\/start\b/.test(t)) return { intent: "start", chatId, firstName, fromId };
-  const map = {
-    "📚 Kurslar": "kurslar", "Kurslar": "kurslar",
-    "🗂 Wortschatz": "wortschatz", "Wortschatz": "wortschatz",
-    "📝 Imtihonlar": "imtihonlar", "Imtihonlar": "imtihonlar",
-    "📊 Progress": "progress", "Progress": "progress",
-    "👤 Profil": "profil", "Profil": "profil",
-    "🚀 Ilovani ochish": "open", "Ilovani ochish": "open",
-  };
-  const intent = map[t];
-  if (intent) return { intent, chatId, firstName, fromId };
-  if (/^\/(help|menu)\b/.test(t)) return { intent: "start", chatId, firstName, fromId };
-  return { intent: "unknown", chatId, firstName, fromId };
+  const cmd = /^\/([a-z]+)(?:@\w+)?(?:\s|$)/i.exec(t)?.[1].toLowerCase();
+  if (cmd) {
+    if (["start", "menu", "help"].includes(cmd)) return { ...base, intent: "start" };
+    return { ...base, intent: MENU.some((m) => m.intent === cmd) ? cmd : "unknown" };
+  }
+  const word = t.toLowerCase();
+  const hit = MENU.find((m) => word === m.text.toLowerCase() || word === m.text.toLowerCase().replace(/^\S+\s/, ""));
+  return { ...base, intent: hit ? hit.intent : "unknown" };
 }
 
-// Lightweight progress from a user_data JSON row (same fields as the web SRS, no import).
-export function quickStats(data) {
-  const today = new Date().toISOString().slice(0, 10);
-  const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
-  const cols = (data?.fc?.cols) || [];
+// Progress from a user_data row, same fields and rules as the web SRS. Days are Tashkent days, like the app's users.
+export function quickStats(data, now = new Date()) {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tashkent" }).format(now);
+  const prev = (s) => new Date(Date.parse(s + "T00:00:00Z") - 864e5).toISOString().slice(0, 10);
   let words = 0, learned = 0, due = 0;
-  for (const c of cols) for (const k of (c.cards || [])) {
+  for (const c of data?.fc?.cols || []) for (const k of c.cards || []) {
     words++;
     const s = k.srs;
     if (s && s.tries) { if (s.interval >= 21) learned++; if (s.due <= today) due++; }
   }
-  const days = new Set(((data?.log) || []).map((e) => e.d));
-  let streak = 0, d = days.has(today) ? today : addDays(today, -1);
-  while (days.has(d)) { streak++; d = addDays(d, -1); }
+  const days = new Set((data?.log || []).map((e) => e.d));
+  let streak = 0, d = days.has(today) ? today : prev(today);
+  while (days.has(d)) { streak++; d = prev(d); }
   return { words, learned, due, streak };
 }
