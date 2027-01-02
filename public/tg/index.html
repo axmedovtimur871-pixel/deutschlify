@@ -171,6 +171,112 @@ textarea{resize:vertical}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .row+.wlist{margin-top:12px}
 
+/* ===================== Premium dashboard redesign ===================== */
+.dash-hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#0B1E3D 0%,#14294f 55%,#1d2f63 100%);
+  color:#fff;border-radius:22px;padding:14px 16px 26px;margin-bottom:14px;box-shadow:var(--sh-2)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}
+.hero-ic{appearance:none;border:0;width:40px;height:40px;flex:0 0 auto;display:grid;place-items:center;
+  border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.hero-ic svg{width:22px;height:22px}
+.hero-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.hero-logo{width:30px;height:30px;flex:0 0 auto}
+.hero-logo svg{width:100%;height:100%}
+.hero-word{display:flex;flex-direction:column;line-height:1.02}
+.hero-word b{font-size:1rem;font-weight:800;letter-spacing:-.01em}
+.hero-flag{font-size:1.15rem;margin-left:2px}
+.hero-gate{position:absolute;right:-6px;top:34px;width:180px;max-width:52%;z-index:0;opacity:.9;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to left,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent)}
+.hero-gate svg{width:100%;height:auto;display:block}
+.hero-welcome{position:relative;z-index:2;display:flex;align-items:center;gap:14px;margin-top:16px}
+.hero-wt h1{color:#fff;font-size:1.5rem;font-weight:800;margin:0;line-height:1.1}
+.hero-wt p{color:rgba(255,255,255,.85);font-size:.9rem;margin:5px 0 0;max-width:15em}
+.hero-flagwave{position:absolute;left:0;right:0;bottom:0;height:20px;z-index:1;opacity:.92}
+.hero-flagwave svg{width:100%;height:100%;display:block}
+.avatar{object-fit:cover;overflow:hidden}
+.avatar.lg{width:66px;height:66px;font-size:1.6rem;border:3px solid rgba(255,255,255,.9);box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+.hero-link2{display:block;width:100%;appearance:none;border:0;background:var(--cta-soft);color:var(--cta);
+  font:inherit;font-weight:700;border-radius:12px;padding:12px;margin-bottom:12px;cursor:pointer}
+
+/* continue-learning card */
+.cont-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:14px;margin-bottom:16px;box-shadow:var(--sh-2)}
+.cont-badge{width:54px;height:54px;flex:0 0 auto;display:grid;place-items:center;border-radius:14px;
+  background:#FFF1C6;color:var(--navy);font-weight:800;font-size:1.25rem}
+:root[data-theme="dark"] .cont-badge{background:rgba(255,193,7,.2);color:var(--hl)}
+.cont-main{flex:1;min-width:150px}
+.cont-title{display:block;font-size:1.05rem;font-weight:800}
+.cont-sub{color:var(--muted);font-size:.85rem;margin-top:1px}
+.cont-prog{display:flex;align-items:center;gap:10px;margin-top:10px}
+.cont-pct{flex:0 0 auto;font-weight:800;font-size:.9rem;color:var(--ink-2)}
+.cont-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.cont-play{width:24px;height:24px;display:grid;place-items:center;background:rgba(255,255,255,.22);border-radius:50%}
+.cont-play svg{width:14px;height:14px;color:#fff;margin-left:1px}
+@media (max-width:360px){.cont-go{width:100%;justify-content:center;margin-left:0}}
+
+/* progress bars (shared) */
+.pbar{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.pbar>span{display:block;height:100%;background:var(--hl);border-radius:999px;transition:width .45s ease}
+.pbar.ok>span{background:var(--ok)}
+
+/* module grid */
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 10px}
+.mod{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:14px;min-height:116px;cursor:pointer;color:var(--ink);box-shadow:var(--sh-1);transition:transform .08s}
+.mod:active{transform:scale(.98)}
+.mod-ic{font-size:1.7rem;line-height:1}
+.mod-main b{display:block;font-size:1.02rem;font-weight:700}
+.mod-main small{display:block;color:var(--muted);font-size:.79rem;line-height:1.25;margin-top:3px}
+.mod-chev{position:absolute;top:12px;right:14px;color:var(--line-2);font-size:1.3rem;line-height:1}
+.mod.prem{background:linear-gradient(135deg,#FFF6E0,#F1E9FF);border-color:#ECE0C8}
+:root[data-theme="dark"] .mod.prem{background:linear-gradient(135deg,rgba(255,193,7,.12),rgba(167,139,250,.14));border-color:#34578A}
+
+/* daily goals */
+.goal-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--sh-1);margin-bottom:12px}
+.goal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+.goal-head h3{margin:0;font-size:1.05rem}
+.goal-all{appearance:none;border:0;background:var(--card-2);color:var(--ink-2);font:inherit;font-size:.8rem;font-weight:600;
+  border-radius:999px;padding:7px 12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.goal-all svg{width:14px;height:14px}
+.goal-row{display:flex;align-items:center;gap:12px;padding:9px 0}
+.goal-row.card{padding:12px 14px;margin-bottom:8px}
+.goal-check{width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:2px solid var(--line-2);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem}
+.goal-check.on{background:var(--ok);border-color:var(--ok)}
+.goal-main{flex:1;min-width:0}
+.goal-main b{display:block;font-size:.9rem;font-weight:600;margin-bottom:7px}
+.goal-count{flex:0 0 auto;font-weight:800;color:var(--muted);font-size:.85rem}
+
+/* progress page spark labels */
+.spark-x{display:flex;gap:6px;margin-top:4px}
+.spark-x small{flex:1;text-align:center;color:var(--muted);font-size:.66rem}
+
+/* premium page */
+.prem-hero{text-align:center;padding:22px;border-radius:18px;margin-bottom:14px;color:#fff;
+  background:linear-gradient(140deg,#0B1E3D,#3a2a6a)}
+.prem-crown{font-size:2.4rem}
+.prem-hero h1{color:#fff;margin:6px 0 2px}
+.prem-hero p{color:rgba(255,255,255,.85);margin:0}
+.prem-feat{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
+.prem-feat span:first-child{color:var(--ok);font-weight:800}
+
+/* bottom sheet / drawer */
+.sheet-back{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(5,12,28,0);transition:background .2s}
+.sheet-back.show{background:rgba(5,12,28,.5)}
+.sheet{width:100%;max-width:560px;background:var(--card);border-radius:20px 20px 0 0;
+  padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s;max-height:82vh;overflow:auto}
+.sheet-back.show .sheet{transform:translateY(0)}
+.sheet-grip{width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 10px}
+.sheet-title{margin:0 0 6px}
+.drawer-item{display:flex;justify-content:space-between;align-items:center;width:100%;background:transparent;border:0;
+  border-bottom:1px solid var(--line);font:inherit;color:var(--ink);padding:15px 4px;cursor:pointer;font-weight:600}
+.drawer-item:last-child{border-bottom:0}
+
+/* 6-item bottom bar fits narrow screens */
+#bar button{padding:6px 1px}
+.bar-l{font-size:.62rem}
+.bar-ic{width:23px;height:23px}
+
 </style>
 </head>
 <body class="app">
@@ -833,33 +939,219 @@ const ICON = {
   chev: '›',
 };
 
+/* ===================== Brand assets (inline SVG — self-contained) ===================== */
+const ASSETS = {
+  // Compass mark (gold on transparent) for the header wordmark.
+  compass: '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="#FFC107" stroke-width="2.5"/><polygon points="20,8 24,20 20,32 16,20" fill="#FFC107"/><polygon points="20,8 24,20 20,20" fill="#E5333F"/><circle cx="20" cy="20" r="2.4" fill="#fff"/></svg>',
+  // Brandenburg Gate silhouette for the hero (warm gold, sits behind the text on the right).
+  gate: '<svg viewBox="0 0 220 150" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMax meet">' +
+    '<g fill="#F6C65B" opacity="0.92">' +
+    '<rect x="14" y="120" width="192" height="12" rx="1"/>' +
+    '<rect x="10" y="108" width="200" height="10"/>' +
+    '<rect x="22" y="96" width="176" height="12"/>' +
+    [30, 58, 86, 114, 142, 170].map((x) => '<rect x="' + x + '" y="40" width="14" height="56"/>').join('') +
+    '<rect x="18" y="30" width="184" height="12" rx="2"/>' +
+    '<rect x="26" y="22" width="168" height="8"/>' +
+    // quadriga hint
+    '<rect x="96" y="6" width="28" height="12" rx="2"/>' +
+    '<rect x="100" y="2" width="4" height="6"/><rect x="108" y="2" width="4" height="6"/><rect x="116" y="2" width="4" height="6"/>' +
+    '</g></svg>',
+  // German flag ribbon wave for the hero bottom.
+  flag: '<svg viewBox="0 0 400 60" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
+    '<path d="M0,20 Q100,2 200,20 T400,20 V60 H0 Z" fill="#1a1a1a"/>' +
+    '<path d="M0,32 Q100,14 200,32 T400,32 V60 H0 Z" fill="#E5333F"/>' +
+    '<path d="M0,44 Q100,26 200,44 T400,44 V60 H0 Z" fill="#FFC107"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+};
+
+/* Avatar: Telegram photo if we have one, else the saved avatar URL, else initials. */
+function avatarNode(u, cls) {
+  const tgPhoto = (TG.initDataUnsafe.user && TG.initDataUnsafe.user.photo_url) || '';
+  const url = tgPhoto || (u && u.profile && u.profile.avatar) || '';
+  if (url) return el('img', { class: 'avatar ' + (cls || ''), src: url, alt: '', referrerpolicy: 'no-referrer' });
+  const ini = ((u && (u.profile.first || u.name || u.email)) || '?').trim()[0].toUpperCase();
+  return el('div', { class: 'avatar ' + (cls || '') }, el('span', { raw: ini }));
+}
+
+/* Real course progress for the learner's current level, from the SHARED lesson test results. */
+function courseProgress(u) {
+  const level = (u && u.profile.level) || 'A1';
+  const L = (typeof LEVELS !== 'undefined' && LEVELS[level]) || null;
+  const lessons = (L && L.lessons) || [];
+  const passed = new Set(getTests().filter((t) => t.kind === 'lesson' && t.level === level && t.pct >= 60).map((t) => t.lesson));
+  const done = lessons.filter((ls) => passed.has(ls.t)).length;
+  let idx = lessons.findIndex((ls) => !passed.has(ls.t));
+  if (idx < 0) idx = Math.max(0, lessons.length - 1);
+  const total = lessons.length || 1;
+  return { level, idx, lessons, done, total, pct: Math.round(done / total * 100), title: lessons[idx] ? lessons[idx].t : '' };
+}
+
+/* Real daily goals from today's synced activity (no fabricated numbers). */
+function dailyGoals() {
+  const today = dstr(), log = getLog();
+  const lessonsToday = log.filter((e) => e.d === today && e.m === 'test' && e.c === 'lesson').length;
+  const wordsToday = new Set(log.filter((e) => e.d === today && e.c !== 'lesson').map((e) => e.k)).size;
+  return [
+    { label: '1 darsni yakunlash', have: Math.min(lessonsToday, 1), need: 1 },
+    { label: '10 ta yangi so‘z o‘rganish', have: wordsToday, need: 10 },
+  ];
+}
+
+const moduleCard = (icon, title, sub, onClick, cls) => el('button', { class: 'mod ' + (cls || ''), type: 'button', onclick: onClick },
+  el('span', { class: 'mod-ic', raw: icon }),
+  el('span', { class: 'mod-main' }, el('b', { raw: title }), el('small', { raw: sub })),
+  el('span', { class: 'mod-chev', html: ICON.chev }));
+
 /* ===================== DASHBOARD ===================== */
 function vHome() {
   setTab('home');
-  const u = curUser(), T0 = dstr();
+  const u = curUser();
+  const name = (u && (u.profile.first || u.name)) || 'do‘stim';
+  const level = (u && u.profile.level) || 'A1';
+  const cp = courseProgress(u);
+
+  // Header + hero (matches the premium reference: menu / brand+flag / bell, then avatar + greeting + gate).
+  const hero = el('div', { class: 'dash-hero' },
+    el('div', { class: 'hero-top' },
+      el('button', { class: 'hero-ic', 'aria-label': 'Menyu', onclick: openDrawer, html: ASSETS.menu }),
+      el('div', { class: 'hero-brand' }, el('span', { class: 'hero-logo', html: ASSETS.compass }),
+        el('span', { class: 'hero-word' }, el('b', { raw: 'Deutsch' }), el('b', { raw: 'Kompass' })), el('span', { class: 'hero-flag', raw: '🇩🇪' })),
+      el('button', { class: 'hero-ic', 'aria-label': 'Bildirishnomalar', onclick: bellSheet, html: ASSETS.bell })),
+    el('div', { class: 'hero-gate', html: ASSETS.gate }),
+    el('div', { class: 'hero-welcome' }, avatarNode(u, 'lg'),
+      el('div', { class: 'hero-wt' }, el('h1', { raw: '👋 Salom, ' + name + '!' }),
+        el('p', { raw: 'Bugun ham nemis tiliga bir qadam yaqinlashing! 🇩🇪' }))),
+    el('div', { class: 'hero-flagwave', html: ASSETS.flag }));
+
+  // Continue-learning card (real progress).
+  const cont = el('div', { class: 'cont-card' },
+    el('div', { class: 'cont-badge' }, el('b', { raw: cp.level })),
+    el('div', { class: 'cont-main' },
+      el('b', { class: 'cont-title', raw: cp.level + '.1 kursi' }),
+      el('div', { class: 'cont-sub', raw: (cp.idx + 1) + '-dars: ' + (cp.title || '—') }),
+      el('div', { class: 'cont-prog' }, el('div', { class: 'pbar' }, el('span', { style: 'width:' + cp.pct + '%' })),
+        el('span', { class: 'cont-pct', raw: cp.pct + '%' }))),
+    el('button', { class: 'b cont-go', 'aria-label': 'Davom ettirish', onclick: () => {
+      const ls = cp.lessons[cp.idx];
+      if (ls && ls.q && ls.q.length) vQuiz(cp.level, cp.idx); else vLessons();
+    } }, el('span', { class: 'cont-play', html: ASSETS.play }), el('span', { raw: cp.done ? 'Davom ettirish' : 'Boshlash' })));
+
+  // Module grid.
+  const grid = el('div', { class: 'mod-grid' },
+    moduleCard('📚', 'Kurslar', 'A1–C1 bo‘yicha tizimli darslar', () => go('lessons')),
+    moduleCard('🧠', 'Wortschatz', 'So‘zlar, kartochkalar va takrorlash', () => go('vocab')),
+    moduleCard('🎯', 'Imtihonlar', 'Mock testlar va imtihon tayyorgarligi', () => go('exams')),
+    moduleCard('📊', 'Progress', 'Sizning natijangiz va statistikangiz', () => go('progress')),
+    moduleCard('👤', 'Profil', 'Daraja, maqsadlar va sozlamalar', () => go('profile')),
+    moduleCard('👑', 'Premium', 'Cheksiz darslar, testlar va qo‘shimcha imtiyozlar', () => vPremium(), 'prem'));
+
+  // Daily goals (real).
+  const goals = dailyGoals();
+  const goalRows = goals.map((g) => {
+    const done = g.have >= g.need;
+    return el('div', { class: 'goal-row' },
+      el('span', { class: 'goal-check' + (done ? ' on' : '') }, el('span', { raw: done ? '✓' : '' })),
+      el('div', { class: 'goal-main' }, el('b', { raw: g.label }),
+        el('div', { class: 'pbar ' + (done ? 'ok' : '') }, el('span', { style: 'width:' + Math.min(100, Math.round(g.have / g.need * 100)) + '%' }))),
+      el('span', { class: 'goal-count', raw: g.have + '/' + g.need }));
+  });
+  const goalBox = el('div', { class: 'goal-box' },
+    el('div', { class: 'goal-head' }, el('h3', { raw: '🎯 Bugungi maqsad' }),
+      el('button', { class: 'goal-all', onclick: () => vGoals() }, el('span', { raw: 'Barcha maqsadlar' }), el('span', { html: ICON.chev }))),
+    ...goalRows);
+
+  const link = u && isTgOnly(u.email) ? el('button', { class: 'hero-link2', text: 'Sayt hisobingizni ulang ›', onclick: () => vLink() }) : null;
+
+  screen([hero, cont, grid, goalBox, link]);
+}
+
+/* ===================== PROGRESS ===================== */
+function vProgress() {
+  setTab('progress');
+  fd = store.get('fc', { cols: [] });
+  const T0 = dstr();
   const cs = allCards(null).map((x) => x.k), log = getLog(), S = computeStats(cs, log, T0);
-  const streak = streakInfo(log.map((e) => e.d), T0).cur;
-  const name = (u && (u.profile.first || u.name)) || 'Xush kelibsiz';
-  const tile = (n, label) => el('div', { class: 'tile' }, el('b', { text: String(n) }), el('small', { text: label }));
-  const nodes = [
-    el('div', { class: 'hero' },
-      el('div', { class: 'hero-row' }, el('div', {}, el('small', { class: 'hero-eyebrow', text: 'DEUTSCH KOMPASS' }), el('h1', { raw: 'Salom, ' + name + '!' })),
-        el('span', { class: 'level-badge', text: (u && u.profile.level) || 'A1' })),
-      u && !isTgOnly(u.email) ? el('p', { class: 'hero-sub', text: T('Your progress is synced with deutschkompass.uz') })
-        : el('button', { class: 'hero-link', text: 'Sayt hisobingizni ulang ›', onclick: () => vLink() })),
-    el('div', { class: 'tiles' }, tile(S.total, T('Words')), tile(S.learned, T('Words learned')), tile(S.due, T('Due today')), tile(streak, T('Streak') + ' · ' + T('days'))),
-  ];
-  if (S.due > 0 || S.fresh > 0) {
-    nodes.push(card(
-      el('div', { class: 'cta-row' }, el('div', {}, el('b', { text: S.due > 0 ? T('Due today') + ': ' + S.due : T('Keep going') }),
-        el('small', { class: 'tr', text: S.due > 0 ? (S.due + ' ' + T('words')) : (S.fresh + ' ' + T('words')) })),
-        el('button', { class: 'b', text: T('Review'), onclick: () => vFlash('srs') }))));
-  }
-  // real last-7-days bar from synced log
+  const sk = streakInfo(log.map((e) => e.d), T0);
+  const tile = (n, label) => el('div', { class: 'tile' }, el('b', { raw: String(n) }), el('small', { raw: label }));
   const max = Math.max(1, ...S.days.map((d) => d.n));
-  nodes.push(card(el('div', { class: 'k', text: 'So‘nggi 7 kun' }),
-    el('div', { class: 'spark' }, ...S.days.map((d) => el('span', { class: 'spark-bar', style: 'height:' + Math.round(6 + d.n / max * 46) + 'px', title: d.d + ': ' + d.n })))));
-  screen(nodes);
+  const acc = S.accuracy == null ? '—' : S.accuracy + '%';
+  screen([
+    ptitle(T('Progress') || 'Progress', 'Sizning natijangiz'),
+    el('div', { class: 'tiles' }, tile(S.total, 'So‘zlar'), tile(S.learned, 'O‘rganilgan'), tile(S.due, 'Bugun takrorlash'), tile(acc, 'Aniqlik')),
+    el('div', { class: 'tiles' }, tile(sk.cur, 'Ketma-ketlik · kun'), tile(sk.best, 'Eng uzun seriya')),
+    card(el('div', { class: 'k', raw: 'So‘nggi 7 kun' }),
+      el('div', { class: 'spark' }, ...S.days.map((d) => el('span', { class: 'spark-bar', style: 'height:' + Math.round(6 + d.n / max * 46) + 'px', title: d.d + ': ' + d.n }))),
+      el('div', { class: 'spark-x' }, ...S.days.map((d) => el('small', { raw: d.d.slice(8) })))),
+    S.total === 0 ? emptyState('Hali faollik yo‘q', 'So‘z qo‘shing yoki dars yakunlang — statistikangiz shu yerda o‘sib boradi.', T('Add word'), () => vAddWord()) : null,
+  ]);
+}
+
+/* ===================== PREMIUM ===================== */
+function vPremium() {
+  CURRENT.tab = 'home';
+  const feat = (t) => el('div', { class: 'prem-feat' }, el('span', { raw: '✓' }), el('span', { raw: t }));
+  screen([
+    el('div', { class: 'prem-hero' }, el('div', { class: 'prem-crown', raw: '👑' }),
+      el('h1', { raw: 'Deutsch Kompass Premium' }), el('p', { raw: 'Tez orada — to‘liq imkoniyatlar bilan.' })),
+    card(feat('Barcha darajadagi kurslar (A1–C1) to‘liq ochiq'),
+      feat('Cheksiz mock testlar va imtihon tayyorgarligi'),
+      feat('AI Lehrer bilan cheksiz mashg‘ulot'),
+      feat('Reklama yo‘q va ustuvor yangiliklar')),
+    card(el('p', { class: 'tr', raw: 'Premium hozircha tayyorlanmoqda. Obuna ochilganda shu yerda e’lon qilinadi.' }),
+      el('button', { class: 'b', raw: 'Batafsil — saytda', onclick: () => TG.openLink('https://deutschkompass.uz/') })),
+  ], () => vHome());
+}
+
+/* ===================== GOALS (Barcha maqsadlar) ===================== */
+function vGoals() {
+  CURRENT.tab = 'home';
+  const goals = store.get('goals', []);
+  const daily = dailyGoals();
+  const nodes = [ptitle('Barcha maqsadlar', 'Bugungi va shaxsiy maqsadlar'),
+    el('div', { class: 'k', raw: 'Bugungi maqsad' })];
+  daily.forEach((g) => {
+    const done = g.have >= g.need;
+    nodes.push(el('div', { class: 'goal-row card' },
+      el('span', { class: 'goal-check' + (done ? ' on' : '') }, el('span', { raw: done ? '✓' : '' })),
+      el('div', { class: 'goal-main' }, el('b', { raw: g.label }),
+        el('div', { class: 'pbar ' + (done ? 'ok' : '') }, el('span', { style: 'width:' + Math.min(100, Math.round(g.have / g.need * 100)) + '%' }))),
+      el('span', { class: 'goal-count', raw: g.have + '/' + g.need })));
+  });
+  nodes.push(el('div', { class: 'k', raw: 'Shaxsiy maqsadlar' }));
+  if (Array.isArray(goals) && goals.length) {
+    goals.forEach((g) => nodes.push(el('div', { class: 'wrow' },
+      el('b', { raw: (g.title || g.text || g.name || 'Maqsad') }),
+      el('span', { class: 'tr', raw: g.done ? '✓' : '' }))));
+  } else {
+    nodes.push(el('p', { class: 'tr', raw: 'Shaxsiy maqsadlaringizni deutschkompass.uz saytida qo‘shishingiz mumkin — ular shu yerda ko‘rinadi.' }));
+  }
+  screen(nodes, () => vHome());
+}
+
+/* ===================== Drawer + bell ===================== */
+function sheet(title, nodes, onClose) {
+  const back = el('div', { class: 'sheet-back' });
+  const panel = el('div', { class: 'sheet' }, el('div', { class: 'sheet-grip' }),
+    title ? el('h3', { class: 'sheet-title', raw: title }) : null, ...nodes);
+  const close = () => { back.classList.remove('show'); setTimeout(() => back.remove(), 200); if (onClose) onClose(); };
+  back.append(panel);
+  back.addEventListener('click', (e) => { if (e.target === back) close(); });
+  document.body.append(back); requestAnimationFrame(() => back.classList.add('show'));
+  return close;
+}
+function openDrawer() {
+  TG.haptic('light');
+  const items = [['📊 Boshqaruv', () => go('home')], ['📚 Kurslar', () => go('lessons')], ['🧠 Wortschatz', () => go('vocab')],
+    ['🎯 Imtihonlar', () => go('exams')], ['📈 Progress', () => go('progress')], ['👤 Profil', () => go('profile')], ['👑 Premium', () => vPremium()]];
+  const close = sheet('Deutsch Kompass', items.map(([t, fn]) =>
+    el('button', { class: 'drawer-item', onclick: () => { close(); fn(); } }, el('span', { raw: t }), el('span', { class: 'mod-chev', html: ICON.chev }))));
+}
+function bellSheet() {
+  TG.haptic('light');
+  sheet('Bildirishnomalar', [el('div', { class: 'empty', style: 'padding:14px 0' },
+    el('div', { class: 'empty-ic', html: ASSETS.bell }), el('p', { class: 'tr', raw: 'Hozircha yangi bildirishnoma yo‘q.' }))]);
 }
 
 /* ===================== LESSONS ===================== */
@@ -1130,7 +1422,7 @@ function vUnlink(u) {
 }
 
 /* ----- router ----- */
-const ROUTES = { home: vHome, lessons: vLessons, vocab: vVocab, exams: vExams, profile: vProfile };
+const ROUTES = { home: vHome, lessons: vLessons, vocab: vVocab, exams: vExams, progress: vProgress, profile: vProfile, premium: vPremium };
 function go(tab) { TG.haptic('selection'); (ROUTES[tab] || vHome)(); }
 
 /* ===== app.js ===== */
@@ -1171,7 +1463,7 @@ function devLogin() {
 
 function renderBar() {
   const bar = $('bar'); bar.hidden = false; bar.innerHTML = '';
-  const TABS = [['home', T('Dashboard'), 'home'], ['lessons', T('Lessons'), 'book'], ['vocab', T('Vocabulary'), 'cards'], ['exams', T('Exams'), 'exam'], ['profile', T('Profile'), 'user']];
+  const TABS = [['home', 'Bosh sahifa', 'home'], ['lessons', 'Kurslar', 'book'], ['vocab', 'Wortschatz', 'cards'], ['exams', 'Imtihonlar', 'exam'], ['progress', 'Progress', 'chart'], ['profile', 'Profil', 'user']];
   TABS.forEach(([t, label, ic]) => bar.append(el('button', { 'data-t': t, onclick: () => go(t) },
     el('span', { class: 'bar-ic', html: BAR_ICON[ic] }), el('span', { class: 'bar-l', text: label }))));
 }
@@ -1180,6 +1472,7 @@ const BAR_ICON = {
   book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M18 3v16"/></svg>',
   cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h11a2 2 0 0 1 2 2v11"/></svg>',
   exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l5 5v13H6z"/><path d="M9 12h6M9 16h6"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
 };
 
@@ -1190,11 +1483,12 @@ function startTab() {
   try { s = new URLSearchParams(location.search).get('s') || ''; } catch (e) {}
   if (!s && TG.initDataUnsafe && TG.initDataUnsafe.start_param) s = TG.initDataUnsafe.start_param;
   const map = {
-    home: 'home', dashboard: 'home', progress: 'home',
+    home: 'home', dashboard: 'home',
+    progress: 'progress', stats: 'progress',
     lessons: 'lessons', kurslar: 'lessons', lernen: 'lessons',
     vocab: 'vocab', wortschatz: 'vocab', words: 'vocab',
     exams: 'exams', imtihonlar: 'exams', pruefungen: 'exams',
-    profile: 'profile', profil: 'profile',
+    profile: 'profile', profil: 'profile', premium: 'premium',
   };
   return map[String(s).toLowerCase()] || 'home';
 }
